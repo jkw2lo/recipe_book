@@ -1,8 +1,8 @@
 {
   "version": 3,
   "name": "Recipe Book",
-  "tagline": "Recipes without the fluff",
-  "pitch": "Recipes from any site, without the ads and life stories, and with cooking times that count the waiting.",
+  "tagline": "Recipes without the fluff and searching",
+  "pitch": "Recipes from any site, without the ads and life stories, and with accurate time estimates and unified measurements.",
   "accent": "#b9532c",
   "status": "Live",
   "problem": "Recipe sites bury the recipe, then get the time wrong.",
