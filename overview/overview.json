@@ -68,7 +68,7 @@
   "screens": [
     {
       "src": "desktop.png",
-      "alt": "Recipe Book's recipe list next to the What's cooking today? picker",
+      "alt": "Recipe Book's recipe list, with cuisine and type filters, next to the What's cooking today? picker",
       "caption": "The book, with today's suggestions"
     }
   ],
