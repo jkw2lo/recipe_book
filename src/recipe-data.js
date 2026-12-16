@@ -2597,4 +2597,70 @@ const RECIPES = [
     "Sweet crêpes: the 2 Tbsp sugar and 1 tsp vanilla in the batter are a commenters' tweak, not in the original. Leave them out for savoury fillings. Commenters also like Greek yogurt, honey and blueberries to serve."
   ]
 }
+,
+{
+  id: "thaiicedtea-hotthaikitchen",
+  title: "Thai Iced Tea (ชาเย็น)",
+  source: { site: "Hot Thai Kitchen", url: "https://hot-thai-kitchen.com/thai-iced-tea/", author: "Pailin Chongchitnant" },
+  cuisine: "Thai", tags: ["drink", "tea", "iced", "sweet", "make-ahead"],
+  servings: { base: 4, unit: "glasses", min: 1, max: 12 },
+  time: { active: 12, passive: 65, cook: 5 },
+  components: [
+    { id: "base",     label: "Tea base" },
+    { id: "thai",     label: "Thai style" },
+    { id: "american", label: "American style (instead)", optional: true }
+  ],
+  ingredients: [
+    { key: "tea",     comp: "base", name: "Thai tea leaves",          us: { qty: 0.75, unit: "cup" },  metric: { qty: 180, unit: "ml" }, note: "the orange Thai tea blend, not plain black tea" },
+    { key: "water",   comp: "base", name: "Water",                    us: { qty: 4, unit: "cups" },    metric: { qty: 960, unit: "ml" } },
+    { key: "sugar",   comp: "base", name: "Sugar",                    us: { qty: 0.25, unit: "cup" },  metric: { qty: 50, unit: "g" } },
+    { key: "salt",    comp: "base", name: "Salt",                     us: { qty: 0.125, unit: "tsp" }, metric: { qty: 0.75, unit: "g" } },
+
+    { key: "condensed", comp: "thai", name: "Sweetened condensed milk", us: { qty: 6, unit: "Tbsp" }, metric: { qty: 90, unit: "ml" }, note: "1½ Tbsp a glass, or to taste" },
+    { key: "ice",     comp: "thai", name: "Ice",                      scalable: false, us: { qty: 0, unit: "to fill" }, metric: { qty: 0, unit: "to fill" }, note: "a pint glass, packed full" },
+    { key: "evap",    comp: "thai", name: "Evaporated milk",          us: { qty: 0.5, unit: "cup" },   metric: { qty: 120, unit: "ml" }, note: "2–3 Tbsp a glass; up to ¾ cup / 180 ml in all" },
+
+    { key: "sugar2",  comp: "american", name: "Sugar",                optional: true, us: { qty: 0.25, unit: "cup" },  metric: { qty: 50, unit: "g" }, note: "1 Tbsp a glass, to taste" },
+    { key: "ice2",    comp: "american", name: "Ice",                  optional: true, scalable: false, us: { qty: 0, unit: "to fill" }, metric: { qty: 0, unit: "to fill" }, note: "a pint glass, packed full" },
+    { key: "hh",      comp: "american", name: "Half-and-half",        optional: true, us: { qty: 0.75, unit: "cup" },  metric: { qty: 180, unit: "ml" }, note: "about 12% cream; 3–4 Tbsp a glass, up to 1 cup / 240 ml in all" }
+  ],
+  steps: [
+    { comp: "base", text: "Bring the water to a boil.",
+      detail: "Bring the water to a boil, then take it off the heat.",
+      uses: ["water"], mins: 5 },
+    { comp: "base", text: "Steep the tea leaves 5 min, then strain through a fine sieve.",
+      detail: "Steep the tea leaves in the hot, just-off-the-boil water for 5 minutes, then strain through a fine-mesh strainer.",
+      tip: "If you have a French press, steep the tea in it: plunging is much easier than straining loose leaves.",
+      uses: ["tea"], mins: 5, passive: true },
+    { comp: "base", text: "Stir in the sugar and salt until dissolved.",
+      detail: "Add the sugar and salt to the hot tea and stir until dissolved.",
+      uses: ["sugar","salt"], mins: 2 },
+    { comp: "base", text: "Cool to room temperature.",
+      detail: "Let the base cool to room temperature before making drinks, so it doesn't melt the ice too much. Stored in the fridge, it keeps for at least a couple of weeks.",
+      tip: "Make it ahead. Once the base is in the fridge, a glass takes two minutes.",
+      uses: [], mins: 60, passive: true },
+
+    { comp: "thai", text: "For each glass, stir the condensed milk into ¾ cup / 180 ml base until dissolved.",
+      detail: "Pour ¾ cup (180 ml) of the tea base per glass into a mixing glass and stir in the sweetened condensed milk until it dissolves.",
+      tip: "Condensed milk won't dissolve in cold tea. If the base is from the fridge, microwave it briefly to bring it to room temperature first.",
+      uses: ["condensed"], mins: 2 },
+    { comp: "thai", text: "Pack a glass with ice, pour in the tea, drizzle evaporated milk on top.",
+      detail: "Pack a serving glass full of ice and pour in the tea. Drizzle the evaporated milk over the top and serve.",
+      uses: ["ice","evap"], mins: 2 },
+
+    { comp: "american", text: "For each glass, stir sugar to taste into ¾ cup / 180 ml base.",
+      detail: "Pour ¾ cup (180 ml) of the tea base per glass into a mixing glass and stir in more sugar to taste, if needed.",
+      tip: "Sugar dissolves slowly in cold tea. If the base is from the fridge, microwave it briefly to bring it to room temperature first.",
+      uses: ["sugar2"], mins: 2 },
+    { comp: "american", text: "Pack a glass with ice, pour in the tea, drizzle half-and-half on top.",
+      detail: "Pack a serving glass full of ice and pour in the tea. Drizzle the half-and-half over the top and serve.",
+      uses: ["ice2","hh"], mins: 2 }
+  ],
+  notes: [
+    "Two ways to finish the same base. Thai style, with condensed and evaporated milk, is how it's served in Thailand. American style, with sugar and half-and-half, copies the version from Thai restaurants in the US. Each glass takes ¾ cup / 180 ml of base, so you can make all four one way or split them.",
+    "The base is only lightly sweetened so everyone can adjust their own glass. Making it just for yourself? Raise the sugar in the base to ½ cup / 100 g (or to taste) and skip the sugar in the glass.",
+    "No Thai tea leaves? The source's blog post has a workaround.",
+    "The source gives no times. Nearly all of the ~1 hr 20 min is the base cooling. Steeping and dissolving take about 10 minutes, and once the base is made, a glass takes two."
+  ]
+}
 ];

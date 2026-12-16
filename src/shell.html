@@ -1459,7 +1459,11 @@ const NEW_INGREDIENTS = {
   kansui:         { name:"Kansui (Alkaline Water)", category:"Chinese", subcategory:"Sauces & Condiments", side:"pantry" },
   espresso_powder:{ name:"Espresso Powder", category:"Baking", subcategory:"Sweeteners & Flavor", side:"pantry" },
   milk_powder:    { name:"Skim Milk Powder", category:"Dairy & Fats", subcategory:"Milk & Cream", side:"pantry" },
-  black_sesame_seeds:{ name:"Black Sesame Seeds", category:"General Asian", subcategory:"Oils & Seeds", side:"pantry" }
+  black_sesame_seeds:{ name:"Black Sesame Seeds", category:"General Asian", subcategory:"Oils & Seeds", side:"pantry" },
+  thai_tea_leaves:{ name:"Thai Tea Leaves (Cha Thai Mix)", category:"General Asian", subcategory:"Rice, Noodles & Cans", side:"pantry", substitutes:["black_tea"] },
+  sweetened_condensed_milk:{ name:"Sweetened Condensed Milk", category:"Dairy & Fats", subcategory:"Milk & Cream", side:"pantry" },
+  evaporated_milk:{ name:"Evaporated Milk", category:"Dairy & Fats", subcategory:"Milk & Cream", side:"pantry", substitutes:["milk"] },
+  half_and_half:  { name:"Half-and-Half", category:"Dairy & Fats", subcategory:"Milk & Cream", side:"pantry", substitutes:["heavy_cream","milk"] }
 };
 /* our id -> the new-vocabulary id, where our name differed */
 const TO_NEW = { chicken_thighs:"chicken_thigh", soy_sauce_light:"usukuchi_soy_sauce" };
@@ -1480,7 +1484,8 @@ const MEAL_TYPE = {
   "asian-chive-kimchi-buchu-kimchi":"side",    // banchan
   "gamjajorim-koreanbapsang":"side",           // banchan
   "sigeumchinamul-mykoreankitchen":"side",     // banchan
-  "oimuchim-pupswithchopsticks":"side"         // banchan
+  "oimuchim-pupswithchopsticks":"side",        // banchan
+  "thaiicedtea-hotthaikitchen":"dessert"       // a sweet drink; the enum has no drink slot
 };
 
 const cleanName = s => s.toLowerCase().replace(/[éè]/g,'e').replace(/\([^)]*\)/g," ")
@@ -1495,7 +1500,8 @@ function ingId(raw) {
   if (CANON[stripped]) return CANON[stripped];
   return (stripped || noUse || pre).replace(/ /g,"_");
 }
-const isWaterId = id => /^(.*_)?water(_.*)?$/.test(id);
+// Water and ice are never shopped for, so neither goes into the export.
+const isWaterId = id => /^(.*_)?water(_.*)?$/.test(id) || id === "ice";
 
 function mealTypeOf(r) {
   if (MEAL_TYPE[r.id]) return MEAL_TYPE[r.id];

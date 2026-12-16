@@ -1664,6 +1664,59 @@
       ]
     },
     {
+      "name": "Thai Iced Tea (ชาเย็น)",
+      "mealType": "dessert",
+      "difficulty": "easy",
+      "time": 82,
+      "perishables": [],
+      "pantry": [
+        {
+          "id": "thai_tea_leaves",
+          "mandatory": true,
+          "substitutes": [
+            "black_tea"
+          ]
+        },
+        {
+          "id": "sugar",
+          "mandatory": true
+        },
+        {
+          "id": "salt",
+          "mandatory": true
+        },
+        {
+          "id": "sweetened_condensed_milk",
+          "mandatory": true
+        },
+        {
+          "id": "evaporated_milk",
+          "mandatory": true,
+          "substitutes": [
+            "milk"
+          ]
+        },
+        {
+          "id": "half_and_half",
+          "optional": true,
+          "substitutes": [
+            "heavy_cream",
+            "milk"
+          ]
+        }
+      ],
+      "instructions": [
+        "Bring the water to a boil.",
+        "Steep the tea leaves 5 min, then strain through a fine sieve.",
+        "Stir in the sugar and salt until dissolved.",
+        "Cool to room temperature.",
+        "For each glass, stir the condensed milk into ¾ cup / 180 ml base until dissolved.",
+        "Pack a glass with ice, pour in the tea, drizzle evaporated milk on top.",
+        "For each glass, stir sugar to taste into ¾ cup / 180 ml base.",
+        "Pack a glass with ice, pour in the tea, drizzle half-and-half on top."
+      ]
+    },
+    {
       "name": "The Best Chocolate Cake",
       "mealType": "dessert",
       "difficulty": "medium",
@@ -2228,6 +2281,16 @@
       "list": "pantry"
     },
     {
+      "id": "evaporated_milk",
+      "name": "Evaporated Milk",
+      "category": "Dairy & Fats",
+      "subcategory": "Milk & Cream",
+      "list": "pantry",
+      "substitutes": [
+        "milk"
+      ]
+    },
+    {
       "id": "glutinous_rice_flour",
       "name": "Glutinous Rice Flour",
       "category": "Baking",
@@ -2264,6 +2327,17 @@
       "category": "Essentials",
       "subcategory": "Seasonings",
       "list": "pantry"
+    },
+    {
+      "id": "half_and_half",
+      "name": "Half-and-Half",
+      "category": "Dairy & Fats",
+      "subcategory": "Milk & Cream",
+      "list": "pantry",
+      "substitutes": [
+        "heavy_cream",
+        "milk"
+      ]
     },
     {
       "id": "inari_age",
@@ -2410,6 +2484,23 @@
       "list": "pantry",
       "substitutes": [
         "cornstarch"
+      ]
+    },
+    {
+      "id": "sweetened_condensed_milk",
+      "name": "Sweetened Condensed Milk",
+      "category": "Dairy & Fats",
+      "subcategory": "Milk & Cream",
+      "list": "pantry"
+    },
+    {
+      "id": "thai_tea_leaves",
+      "name": "Thai Tea Leaves (Cha Thai Mix)",
+      "category": "General Asian",
+      "subcategory": "Rice, Noodles & Cans",
+      "list": "pantry",
+      "substitutes": [
+        "black_tea"
       ]
     },
     {
