@@ -3286,6 +3286,89 @@ const RECIPES = [
     "The source gives no times. Nearly all of the ~1 hr 20 min is the base cooling. Steeping and dissolving take about 10 minutes, and once the base is made, a glass takes two."
   ]
 }
+,
+{
+  id: "potatochickenwings-goldendennis",
+  title: "Braised Chicken Wings with Potatoes (薯仔炆雞翼)",
+  source: { site: "Cherry & Dennis", url: "https://goldendennis.com/en/recipe-potato-braised-chicken-wings.html", author: "" },
+  cuisine: "Chinese", tags: ["chicken", "braise", "potato", "hong kong", "home-style", "dinner"],
+  servings: { base: 4, unit: "servings", min: 2, max: 8 },
+  time: { active: 20, passive: 0, cook: 41 },
+  claimed: 65,
+  components: [
+    { id: "prep",   label: "Prep" },
+    { id: "fry",    label: "Pan-fry" },
+    { id: "braise", label: "Braise" }
+  ],
+  ingredients: [
+    { key: "wings",   comp: "prep", name: "Chicken wings, mid-joint", us: { qty: 12, unit: "" }, metric: { qty: 12, unit: "" }, note: "fully thawed" },
+    { key: "potato",  comp: "prep", name: "Potatoes",       us: { qty: 2, unit: "" },      metric: { qty: 2, unit: "" }, note: "medium" },
+    { key: "carrot",  comp: "prep", name: "Carrot",         optional: true, us: { qty: 0.5, unit: "" }, metric: { qty: 0.5, unit: "" } },
+    { key: "onion",   comp: "prep", name: "Onion",          optional: true, us: { qty: 0.5, unit: "" }, metric: { qty: 0.5, unit: "" } },
+    { key: "ginger",  comp: "prep", name: "Ginger",         us: { qty: 3, unit: "slices" }, metric: { qty: 3, unit: "slices" } },
+    { key: "garlic",  comp: "prep", name: "Garlic",         us: { qty: 2, unit: "cloves" }, metric: { qty: 2, unit: "cloves" } },
+    { key: "lightsoy",comp: "prep", name: "Light soy sauce", us: { qty: 2, unit: "Tbsp" },  metric: { qty: 30, unit: "ml" } },
+    { key: "oyster",  comp: "prep", name: "Oyster sauce",   us: { qty: 1, unit: "Tbsp" },   metric: { qty: 15, unit: "ml" } },
+    { key: "darksoy", comp: "prep", name: "Dark soy sauce", optional: true, us: { qty: 1.5, unit: "tsp" }, metric: { qty: 7.5, unit: "ml" }, note: "up to ½ Tbsp; mostly for colour" },
+    { key: "sugar",   comp: "prep", name: "Sugar",          us: { qty: 1, unit: "tsp" },    metric: { qty: 4, unit: "g" } },
+    { key: "wpepper", comp: "prep", name: "White pepper",   optional: true, scalable: false, us: { qty: 0, unit: "a little" }, metric: { qty: 0, unit: "a little" } },
+    { key: "water",   comp: "prep", name: "Water, for braising", us: { qty: 1, unit: "cup" }, metric: { qty: 250, unit: "ml" } },
+
+    { key: "oil",     comp: "fry",  name: "Cooking oil",    us: { qty: 1, unit: "Tbsp" },   metric: { qty: 15, unit: "ml" }, note: "half for each batch of wings" },
+
+    { key: "starch",  comp: "braise", name: "Cornstarch",   optional: true, us: { qty: 1, unit: "tsp" }, metric: { qty: 3, unit: "g" }, note: "up to; only if the sauce needs thickening" },
+    { key: "slurry",  comp: "braise", name: "Water, for the slurry", optional: true, us: { qty: 1, unit: "Tbsp" }, metric: { qty: 15, unit: "ml" } }
+  ],
+  steps: [
+    { comp: "prep", text: "Check the wings for bone fragments, then pat them dry.",
+      detail: "Start with fully thawed, cleaned mid-joint wings. Check them over for bone fragments or residue with tongs. Don't rinse them under the tap or soak them; just pat the surface dry with kitchen paper.",
+      tip: "Wet wings splatter in the oil and won't brown. Keep the raw-chicken board and utensils apart from the vegetables and anything cooked.",
+      uses: ["wings"], mins: 5 },
+    { comp: "prep", text: "Peel the potatoes and cut into ~3 cm / 1¼ in chunks.",
+      detail: "Wash and peel the potatoes and cut them into even chunks of roughly 3 cm.",
+      tip: "Don't cut them small, or they break apart during the braise.",
+      uses: ["potato"], mins: 5 },
+    { comp: "prep", text: "Slice the ginger; crush the garlic. Cut the onion and carrot into chunks, if using.",
+      detail: "Wash and scrape the ginger and cut 3 slices. Peel and crush the garlic. If using the onion and carrot, peel both and cut into chunks.",
+      uses: ["ginger","garlic","onion","carrot"], mins: 4 },
+    { comp: "prep", text: "Mix the soy sauces, oyster sauce, sugar, white pepper and the braising water.",
+      detail: "In a small bowl, mix the light soy sauce, oyster sauce, dark soy sauce, sugar, white pepper and the braising water. Set aside.",
+      uses: ["lightsoy","oyster","darksoy","sugar","wpepper","water"], mins: 2 },
+
+    { comp: "fry", text: "Pan-fry the wings in two batches of six, 4–5 min each, until lightly golden.",
+      detail: "Preheat a roughly 30 cm pan over medium heat. Fry six wings in half the oil (1½ tsp), turning, until lightly golden on both sides, about 4–5 minutes, and set them aside on a plate. Fry the other six in the rest of the oil, then return the first batch to the pan.",
+      tip: "They aren't cooked through yet; they finish in the braise, so don't taste them. Keep that plate for the part-cooked wings only.",
+      uses: ["oil"], mins: 10 },
+    { comp: "fry", text: "Add the ginger and garlic; stir-fry until fragrant.",
+      detail: "With all the wings back in the pan, add the ginger slices and garlic and stir-fry until fragrant.",
+      uses: [], mins: 1 },
+    { comp: "fry", text: "Add the potatoes (and onion, carrot); stir gently.",
+      detail: "Add the potatoes and any other vegetables and gently stir everything together.",
+      uses: [], mins: 1 },
+
+    { comp: "braise", text: "Pour in the sauce, bring to a boil, then cover and braise on medium-low 20–25 min.",
+      detail: "Pour in the prepared sauce and bring it to a boil. Turn the heat to medium-low, cover, and braise for about 20 to 25 minutes.",
+      tip: "Medium-low, not high. High heat can burn the sauce, or boil it dry before the potatoes are cooked.",
+      uses: [], mins: 25 },
+    { comp: "braise", text: "Check: wings 75°C / 167°F at the thickest part; potatoes soft right through.",
+      detail: "Probe the thickest part of a large wing, away from the bone, with a clean thermometer: it should hold at least 75°C (167°F) for 30 seconds. The potatoes, and the carrot if used, should have no hard centre. If either isn't there yet, cover, keep braising and check again.",
+      uses: [], mins: 2 },
+    { comp: "braise", text: "Uncover and reduce 2–3 min; thicken with a little slurry if needed.",
+      detail: "Once cooked, uncover and let the sauce reduce for about 2–3 minutes. To thicken it, mix up to 1 tsp cornstarch with 1 Tbsp water separately, stir it in a little at a time, and let it bubble until the starch is cooked. You may not need all of it.",
+      tip: "Keep some sauce for the rice; don't reduce it dry.",
+      uses: ["starch","slurry"], mins: 3 },
+    { comp: "braise", text: "Serve with steamed rice, on a clean plate.",
+      detail: "Serve with some of the sauce on a clean plate, not the one that held the part-cooked wings. For young children, take the meat off the bone, remove any cartilage and cut it small.",
+      uses: [] }
+  ],
+  notes: [
+    "The source's 65 minutes holds up: about 20 minutes of prep, then 40 at the stove, most of it the covered braise. Frozen wings need a separate thaw in the fridge first, which isn't counted.",
+    "The key is a slow braise on medium-low with big potato chunks, and browning the wings first for flavour.",
+    "Cooking it for someone new? Go light on the dark soy and oyster sauce the first time; you can always add more.",
+    "Common mistakes, per the source: potatoes cut too small and breaking up; wings fried wet, so they splatter and don't brown; heat too high, burning the sauce; too little water, so it dries before the potatoes cook; too short a braise, leaving the wings underdone at the centre; and reducing the sauce too far.",
+    "The source is written to teach domestic helpers in Hong Kong and has very detailed food-safety steps; they're condensed here into the tips and the 75°C check."
+  ]
+}
 ];
 
 
@@ -4411,7 +4494,7 @@ const CANON = {
   'glutinous rice':'glutinous_rice','sweet rice flour':'glutinous_rice_flour','dark soy sauce':'dark_soy_sauce',
   'chicken stock':'chicken_stock','scallions':'scallion','cilantro':'cilantro','fish sauce':'fish_sauce',
   'asian chives':'chives','korean hot pepper flakes':'gochugaru','toasted sesame seeds':'sesame_seeds',
-  'potatoes':'potato','minced garlic':'garlic','green chili peppers':'green_chili','corn syrup':'corn_syrup',
+  'potatoes':'potato','light soy sauce':'soy_sauce','minced garlic':'garlic','green chili peppers':'green_chili','corn syrup':'corn_syrup',
   'korean rice cakes':'rice_cake','korean fish cakes':'eomuk','korean soup stock':'dashi','raw sugar':'sugar',
   'english cucumber':'cucumber'
 };
@@ -4454,6 +4537,7 @@ const TO_VOCAB = {
 const NEW_INGREDIENTS = {
   // fresh
   chicken_thigh:  { name:"Chicken Thigh", category:"Protein", subcategory:"Chicken", side:"fresh", substitutes:["chicken_breast"] },
+  chicken_wings:  { name:"Chicken Wings", category:"Protein", subcategory:"Chicken", side:"fresh", substitutes:["chicken_thigh"] },
   inari_age:      { name:"Inari Age (Seasoned Fried Tofu Pouch)", category:"Protein", subcategory:"Tofu & Prepared", side:"fresh", substitutes:["tofu_puff"] },
   narutomaki:     { name:"Narutomaki (Fish Cake)", category:"Protein", subcategory:"Seafood", side:"fresh", substitutes:["fish_balls"] },
   leek:           { name:"Leek", category:"Produce", subcategory:"Peppers & Aromatics", side:"fresh" },

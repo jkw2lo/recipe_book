@@ -171,6 +171,87 @@
       ]
     },
     {
+      "name": "Braised Chicken Wings with Potatoes (薯仔炆雞翼)",
+      "mealType": "meal",
+      "difficulty": "medium",
+      "time": 61,
+      "perishables": [
+        {
+          "id": "chicken_wings",
+          "mandatory": true,
+          "substitutes": [
+            "chicken_thigh"
+          ]
+        },
+        {
+          "id": "potato",
+          "mandatory": true
+        },
+        {
+          "id": "carrot",
+          "optional": true
+        },
+        {
+          "id": "ginger",
+          "mandatory": true
+        }
+      ],
+      "pantry": [
+        {
+          "id": "onion",
+          "optional": true
+        },
+        {
+          "id": "garlic",
+          "mandatory": true
+        },
+        {
+          "id": "soy_sauce",
+          "mandatory": true
+        },
+        {
+          "id": "oyster_sauce",
+          "mandatory": true
+        },
+        {
+          "id": "dark_soy_sauce",
+          "optional": true
+        },
+        {
+          "id": "sugar",
+          "mandatory": true
+        },
+        {
+          "id": "white_pepper",
+          "optional": true,
+          "substitutes": [
+            "black_pepper"
+          ]
+        },
+        {
+          "id": "cooking_oil",
+          "mandatory": true
+        },
+        {
+          "id": "cornstarch",
+          "optional": true
+        }
+      ],
+      "instructions": [
+        "Check the wings for bone fragments, then pat them dry.",
+        "Peel the potatoes and cut into ~3 cm / 1¼ in chunks.",
+        "Slice the ginger; crush the garlic. Cut the onion and carrot into chunks, if using.",
+        "Mix the soy sauces, oyster sauce, sugar, white pepper and the braising water.",
+        "Pan-fry the wings in two batches of six, 4–5 min each, until lightly golden.",
+        "Add the ginger and garlic; stir-fry until fragrant.",
+        "Add the potatoes (and onion, carrot); stir gently.",
+        "Pour in the sauce, bring to a boil, then cover and braise on medium-low 20–25 min.",
+        "Check: wings 75°C / 167°F at the thickest part; potatoes soft right through.",
+        "Uncover and reduce 2–3 min; thicken with a little slurry if needed.",
+        "Serve with steamed rice, on a clean plate."
+      ]
+    },
+    {
       "name": "Chewy Chocolate Chip Cookies",
       "mealType": "dessert",
       "difficulty": "easy",
@@ -2198,6 +2279,16 @@
       "list": "fresh",
       "substitutes": [
         "chicken_breast"
+      ]
+    },
+    {
+      "id": "chicken_wings",
+      "name": "Chicken Wings",
+      "category": "Protein",
+      "subcategory": "Chicken",
+      "list": "fresh",
+      "substitutes": [
+        "chicken_thigh"
       ]
     },
     {
