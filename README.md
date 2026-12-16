@@ -31,6 +31,22 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
 
 ## Features
 
+- **Search by ingredient.** Type `pork` and anything that uses pork shows up. Recipes with it in
+  the title come first, then ingredient matches, each card saying what matched ("Uses pork loin
+  chops"). A query word matches a word that *is* it or *starts* with it: `pork` finds "pork chop" and
+  "porkchop", not a word with "pork" buried in the middle. Plurals fold (`eggs` finds "egg"), a few
+  synonyms are built in (shrimp/prawn, cilantro/coriander…), and run-together words work both ways
+  (`porkchop` finds "pork loin chops"). Press `/` to search, `Enter` to open the top result, `Esc` to clear.
+- **Quick filters.** One cuisine and one type at a time (Drinks, Soups & stews, Baked, Desserts,
+  30 min or less…), combinable with each other and the search. Types come from the tags, so imported
+  recipes fall into them too. The counts follow the search, and greyed-out pills would find nothing.
+- **Your activity.** Every recipe you open, search you settle on, and feature you use (timers,
+  efficient view, scaling, printing…) is logged in this browser. *📊 My activity* turns it into a
+  month, year or all-time review: recipes opened, cooking days, most opened, cuisines, types, time of
+  day, first-timers and never-opened. Below that, for deciding what to build next: searches that found
+  nothing, top searches, how recipes get opened, and which features get used. In December (and early
+  January) the welcome pane offers the year in review. Nothing is sent anywhere; the log is in the
+  backup, can be exported as JSON, and can be cleared.
 - **Two views.** *Full* gives the source's complete instructions; *Efficient* gives one concise line
   per step with its ingredients attached — for when you know the recipe and need reminders, not prose.
 - **Components.** Recipes split into the parts you actually make (Dough / Filling / Frying), with
@@ -46,8 +62,8 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
 - **Add recipes with any AI.** Generate a prompt, paste the JSON back, import.
 - **Exports.** PDF (per recipe or whole book), a full JSON catalogue, and a fridge-oriented
   meal-picker format with canonical ingredient ids.
-- **Backup and restore.** Favourites, your notes, servings, crossed-off steps, removals and imported
-  recipes exist only in your browser's `localStorage`. *Back up my data* writes all of it to a JSON
+- **Backup and restore.** Favourites, your notes, servings, crossed-off steps, removals, imported
+  recipes and your activity exist only in your browser's `localStorage`. *Back up my data* writes all of it to a JSON
   file; restoring **merges** rather than overwrites, and is safe to run twice.
 
 ## Structure
@@ -57,7 +73,7 @@ src/shell.html       markup, styles and all behaviour; contains the /*__RECIPE_D
 src/recipe-data.js   the recipes — the only file you edit to add one by hand
 build.mjs            inlines the data into the shell
 index.html           built output, committed so GitHub Pages can serve it directly
-test/                jsdom tests: render + export, timers, import, backup + wake lock
+test/                jsdom tests: render + search + export, timers, import, backup + wake lock, activity
 ```
 
 ## Build and test
@@ -65,7 +81,7 @@ test/                jsdom tests: render + export, timers, import, backup + wake
 ```bash
 npm install     # jsdom, for tests only
 npm run build   # src/ -> index.html
-npm test        # four suites
+npm test        # five suites
 npm run check   # build then test
 ```
 
@@ -126,6 +142,23 @@ otherwise the grouped view will tell you to dredge a cutlet you haven't seasoned
 `test/render.js` also validates the meal-picker export against a fixed ingredient vocabulary: every id
 must be known, and nothing may cross the fresh/pantry line. That check has caught real bugs — an
 ingredient silently renamed by a normaliser, and a substitute pointing at the wrong side.
+
+`test/activity.js` covers what gets logged (and what's deduplicated: reopening a recipe within 30
+minutes is one cook, tapping + five times is one change of servings), the quick filters, and the
+review's numbers against a fixed history.
+
+## Activity log
+
+`store.log` is an array of `{ t, e, … }` events, oldest first, capped at 20 000:
+
+| `e` | fields | logged when |
+|---|---|---|
+| `open` | `id`, `via` (list, search, idea, surprise, stats), `q` if found by search | a recipe opens; not again for the same recipe within 30 min |
+| `search` | `q`, `n` (results) | you pause on a search for 1.5 s, or open a result |
+| `filter` | `k` (cuisine, cat, tab, sort), `v` | a quick filter, tab or sort is chosen |
+| `use` | `f`, `id`, sometimes `mins` / `n` / `v` | a feature is used: `timer`, `step`, `scale`, `pan`, `units-metric`, `view-eff`, `note`, `fav`, `wake`, `pdf-recipe`, `pdf-book`, `export-json`, `export-picker`, `backup`, `import`, `remove`, `restore`, `shuffle`, `textsize`, `stats` |
+
+*Export activity (JSON)* writes the log with a title for every recipe id, ready to analyse elsewhere.
 
 `test/backup.js` runs the wake lock twice: once under plain jsdom, which has no `navigator.wakeLock`
 and so stands in for a browser without the API, and once with a stub injected, to prove the lock is

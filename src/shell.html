@@ -232,7 +232,7 @@ html.split:not(.collapsed) #detail .tsize { display:none; }   /* the library's c
   .wrap { max-width:none; padding:0; }
   .toolbar, .top .sub, .controls, .back, .foot, .acts, .star, .rm, .dl, .dl-row,
   .danger, .wake, textarea, .saved, #toast-slot, .claimnote, #d-star, #timers, #welcome,
-  #export-panel, #backup-panel { display:none !important; }
+  #export-panel, #backup-panel, #stats, .qf { display:none !important; }
   /* the timer trigger prints as plain text */
   button.tbtn { border:0; background:none; padding:0; color:inherit; }
   h4 { margin:14px 0 6px; }
@@ -342,6 +342,64 @@ h2 .h-emo:last-child { animation-delay:.6s; }
   .byo #add-panel #add-prompt { height:6rem; }
   .byo #add-panel .search { flex:none; }   /* it's a flex item in the toolbar; don't let it grow tall here */
 }
+
+/* ---------- quick filters ---------- */
+.qf { display:flex; flex-direction:column; gap:.4375rem; margin:-.375rem 0 1.125rem; }
+.qf-row { display:flex; gap:.5rem; align-items:baseline; }
+.qf-row > span { font-size:.6875rem; color:var(--ink-3); text-transform:uppercase; letter-spacing:.06em; flex:0 0 4rem; }
+.qf-pills { display:flex; gap:.375rem; flex-wrap:wrap; min-width:0; }
+.pill { border:1px solid var(--line-2); background:var(--card); color:var(--ink-2); border-radius:999px;
+  padding:.1875rem .6875rem; font:inherit; font-size:.75rem; line-height:1.5; cursor:pointer; white-space:nowrap; }
+.pill small { color:var(--ink-3); margin-left:.3125rem; font-size:.6875rem; font-variant-numeric:tabular-nums; }
+.pill:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+.pill[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+.pill[aria-pressed="true"] small { color:#f6dccd; }
+.pill:disabled { opacity:.4; cursor:default; }
+.pill.clear { border-style:dashed; }
+/* why a card matched the search, when it wasn't the title */
+.card .why { font-size:.75rem; color:var(--ink-2); }
+mark { background:var(--accent-soft); color:var(--accent); padding:0 .0625rem; border-radius:.1875rem; }
+.card h3 mark { background:none; color:inherit; text-decoration:underline; text-decoration-color:var(--accent);
+  text-decoration-thickness:2px; text-underline-offset:.1875rem; padding:0; }
+
+/* ---------- activity ---------- */
+.linkish { border:0; background:none; color:var(--accent); font:inherit; font-size:.8125rem; cursor:pointer;
+  margin-top:.875rem; padding:.25rem .375rem; }
+.linkish:hover { text-decoration:underline; }
+.st-nav span { min-width:9.5rem; }
+/* four tiles, never three-and-one: 4 across when there's room, else 2 × 2 */
+#stats { container-type:inline-size; }
+.kpis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.625rem; margin-bottom:.875rem; }
+@container (min-width: 32em) { .kpis { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:.6875rem .875rem; }
+.kpi b { display:block; font-size:1.625rem; font-weight:650; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.15; }
+.kpi span { font-size:.75rem; color:var(--ink-3); }
+.kpi small { display:block; font-size:.7188rem; color:var(--ink-2); margin-top:.125rem; }
+.st-lead { font-size:.9375rem; color:var(--ink-2); margin:0 0 1rem; }
+.st-lead b { color:var(--ink); font-weight:600; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:.875rem 1rem; margin-bottom:.75rem; }
+.panel h4 { margin:0 0 .625rem; display:flex; justify-content:space-between; gap:.5rem; }
+.panel h4 small { text-transform:none; letter-spacing:0; font-weight:400; color:var(--ink-3); }
+.st-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:0 .75rem; }
+.cols { position:relative; display:flex; align-items:flex-end; gap:2px; height:7.5rem; border-bottom:1px solid var(--line-2); }
+.col { flex:1 1 0; height:100%; display:flex; align-items:flex-end; min-width:0; outline:none; }
+.col i { display:block; width:100%; background:var(--accent); border-radius:4px 4px 0 0; }
+.col:hover i, .col:focus-visible i { background:#7d3d20; }
+.col:focus-visible { box-shadow:0 2px 0 var(--accent); }
+.col-axis { display:flex; gap:2px; font-size:.6875rem; color:var(--ink-3); margin-top:.25rem; }
+.col-axis span { flex:1 1 0; min-width:0; text-align:center; white-space:nowrap; overflow:visible; }
+.tip { position:absolute; bottom:100%; transform:translate(-50%,-.375rem); background:var(--ink); color:#fff;
+  font-size:.75rem; padding:.25rem .5rem; border-radius:.375rem; white-space:nowrap; pointer-events:none; z-index:5; }
+.rank { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.4375rem; }
+.rank li { display:grid; grid-template-columns:minmax(0,1fr) minmax(3rem,38%) 2.25rem; gap:.625rem; align-items:center; font-size:.8125rem; }
+.rk-l { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+button.rk-l { border:0; background:none; padding:0; font:inherit; color:var(--ink); text-align:left; cursor:pointer; }
+button.rk-l:hover { color:var(--accent); text-decoration:underline; }
+.rk-bar { height:.5rem; background:#f2eee8; border-radius:4px; overflow:hidden; }
+.rk-bar i { display:block; height:100%; background:var(--accent); border-radius:4px; }
+.rk-n { text-align:right; font-variant-numeric:tabular-nums; color:var(--ink-2); }
+.tagcloud { display:flex; flex-wrap:wrap; gap:.375rem; }
+.st-empty { color:var(--ink-3); font-size:.8125rem; margin:0; }
 </style>
 </head>
 <body>
@@ -358,7 +416,8 @@ h2 .h-emo:last-child { animation-delay:.6s; }
       <button class="collapse" id="collapse" title="Hide the recipe list" aria-label="Hide the recipe list">«</button>
     </div>
     <div class="toolbar">
-      <input class="search" id="q" type="search" placeholder="Search recipes, ingredients, cuisine…" autocomplete="off">
+      <input class="search" id="q" type="search" placeholder="Search recipes or ingredients — try “pork”" autocomplete="off"
+             aria-keyshortcuts="/" title="Press / to search · Enter opens the top result · Esc clears">
       <div class="seg" id="filter">
         <button data-f="all" aria-pressed="true">All</button>
         <button data-f="fav" aria-pressed="false">★ Favorites</button>
@@ -373,6 +432,7 @@ h2 .h-emo:last-child { animation-delay:.6s; }
         </select>
       </label>
     </div>
+    <div class="qf" id="qf"></div>
     <div class="grid" id="grid"></div>
     <div class="empty hidden" id="empty"></div>
     <p class="foot">Add a recipe yourself with the two steps below, or ask in chat —
@@ -383,6 +443,7 @@ h2 .h-emo:last-child { animation-delay:.6s; }
       <button class="dl" id="dl-json">⤓ Export recipes (JSON)</button>
       <button class="dl" id="dl-picker">⤓ Export for meal picker (JSON)</button>
       <button class="dl" id="backup-toggle">⛨ Back up my data</button>
+      <button class="dl" id="stats-toggle">📊 My activity</button>
     </div>
 
     <section id="add-panel" class="hidden">
@@ -462,6 +523,7 @@ h2 .h-emo:last-child { animation-delay:.6s; }
         <button class="dl" id="shuffle">↻ Other ideas</button>
         <button class="dl" id="surprise">🎲 Surprise me</button>
       </div>
+      <button class="linkish" id="w-stats"></button>
     </div>
     <div class="byo" id="byo">
       <h4>Bring your own recipes</h4>
@@ -523,6 +585,31 @@ h2 .h-emo:last-child { animation-delay:.6s; }
       <button class="danger" id="d-remove">Remove from book</button>
     </div>
   </section>
+
+  <!-- what you've opened and used, by month / year; all of it stays in this browser -->
+  <section id="stats" class="hidden">
+    <button class="back" id="stats-back"><span class="m-only">← All recipes</span><span class="d-only">✕ Close</span></button>
+    <h2>Your activity</h2>
+    <div class="byline">What you've opened and used. It stays in this browser — nothing is sent anywhere —
+      and it's included in <i>Back up my data</i>.</div>
+    <div class="controls">
+      <div class="seg" id="st-span" role="group" aria-label="Period">
+        <button data-span="month" aria-pressed="true">Month</button>
+        <button data-span="year" aria-pressed="false">Year</button>
+        <button data-span="all" aria-pressed="false">All time</button>
+      </div>
+      <div class="stepper st-nav">
+        <button id="st-prev" aria-label="Previous period">‹</button><span id="st-label"></span><button id="st-next" aria-label="Next period">›</button>
+      </div>
+    </div>
+    <div id="st-body"></div>
+    <h4>Your activity data</h4>
+    <div class="dl-row">
+      <button class="dl" id="st-export">⤓ Export activity (JSON)</button>
+      <button class="danger" id="st-clear">Clear activity</button>
+      <span class="saved" id="st-msg"></span>
+    </div>
+  </section>
   </div>
 
   <section id="book"></section>
@@ -538,12 +625,48 @@ h2 .h-emo:last-child { animation-delay:.6s; }
 
 /* ---------------- storage ---------------- */
 const LS = "recipebook.v2";
-let store = { units:"us", mode:"full", sort:"name", textSize:1, split:0.5, collapsed:false, favs:[], hidden:[], servings:{}, pans:{}, mynotes:{}, done:{}, timers:[], custom:[] };
+let store = { units:"us", mode:"full", sort:"name", textSize:1, split:0.5, collapsed:false, favs:[], hidden:[], servings:{}, pans:{}, mynotes:{}, done:{}, timers:[], custom:[], log:[] };
 try { Object.assign(store, JSON.parse(localStorage.getItem(LS) || "{}")); } catch(e) { console.warn("prefs read failed", e); }
 const save = () => {
   try { localStorage.setItem(LS, JSON.stringify(store)); } catch(e) { console.warn("prefs write failed", e); }
   publishCatalog();   // keep the shared catalogue in step with removals and favourites
 };
+
+/* ---------------- activity log ----------------
+   What you open and use, kept in store.log so it rides along with backups and is
+   never sent anywhere. Each entry is { t: ms, e: kind, ... }:
+     open   { id, via, q? }   via = list | search | idea | surprise | stats
+     search { q, n }          a search you paused on, and how many it found
+     filter { k, v }          a quick filter, tab or sort you picked
+     use    { f, id?, mins? } a feature: timer, view-eff, units-metric, scale, …
+   Capped, oldest dropped first: at ~60 bytes an entry, 20 000 is about 1.2 MB of
+   localStorage — years of cooking. */
+const LOG_MAX = 20000;
+const OPEN_GAP = 30 * 60 * 1000;   // reopening the same recipe within 30 min is the same cook
+const USE_GAP  = 2 * 60 * 1000;    // and tapping + five times is one change of servings
+function track(e, data) {
+  if (!Array.isArray(store.log)) store.log = [];
+  store.log.push(Object.assign({ t: Date.now(), e }, data));
+  if (store.log.length > LOG_MAX) store.log.splice(0, store.log.length - LOG_MAX);
+  save();
+}
+// The same thing again within `gap` ms? Then it's one event, not two.
+function seenRecently(gap, same) {
+  const now = Date.now(), log = store.log || [];
+  for (let i = log.length - 1; i >= 0 && now - log[i].t < gap; i--) if (same(log[i])) return true;
+  return false;
+}
+function trackOpen(id, via) {
+  if (seenRecently(OPEN_GAP, x => x.e === "open" && x.id === id)) return;
+  const q = $("q").value.trim();
+  track("open", via === "search" && q ? { id, via, q } : { id, via });
+}
+function use(f, extra) {
+  const id = current ? current.id : undefined;
+  const ev = Object.assign({ f }, id ? { id } : {}, extra || {});
+  if (f !== "timer" && seenRecently(USE_GAP, x => x.e === "use" && x.f === f && x.id === ev.id)) { save(); return; }
+  track("use", ev);
+}
 
 /* ---------------- formatting ---------------- */
 function fmtQty(n) {
@@ -619,21 +742,190 @@ const SORTS = {
 };
 
 // Search ignores case and accents, so "crepes" finds "Crêpes".
-const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
+/* ---------------- quick filters ----------------
+   One cuisine and one type at a time, combinable with each other, the search and
+   the Favorites tab. Types are derived from tags (and time), so imported recipes
+   land in them too. Deliberately not saved: coming back to a book still filtered
+   to "Korean" from last week reads as recipes having gone missing. */
+const hasTag = (r, ...want) => (r.tags || []).some(t => want.includes(fold(t)));
+const CATEGORIES = [
+  { id:"drinks",    label:"Drinks",          test: r => hasTag(r, "drink", "drinks", "tea", "coffee", "smoothie", "cocktail", "cheong") },
+  { id:"soups",     label:"Soups & stews",   test: r => hasTag(r, "soup", "stew", "braise", "broth") },
+  { id:"noodles",   label:"Noodles & pasta", test: r => hasTag(r, "noodles", "udon", "soba", "ramen", "pasta") },
+  { id:"rice",      label:"Rice",            test: r => hasTag(r, "rice", "sticky rice", "glutinous rice", "rice cakes") },
+  { id:"baked",     label:"Baked",           test: r => hasTag(r, "baking", "baked", "oven") ||
+                                                       (hasTag(r, "bread") && !hasTag(r, "steamed", "pan-fried")) },
+  { id:"breads",    label:"Breads",          test: r => hasTag(r, "bread", "flatbread", "quick bread") },
+  { id:"desserts",  label:"Desserts",        test: r => hasTag(r, "dessert") },
+  { id:"sides",     label:"Sides & banchan", test: r => hasTag(r, "side", "side dish", "banchan", "salad") },
+  { id:"fried",     label:"Fried",           test: r => hasTag(r, "fried", "pan-fried", "deep-fried") },
+  { id:"breakfast", label:"Breakfast",       test: r => hasTag(r, "breakfast", "brunch") },
+  { id:"quick",     label:"30 min or less",  test: r => totalOf(r) <= 30 },
+  { id:"makeahead", label:"Make-ahead",      test: r => hasTag(r, "make-ahead", "freezer-friendly") }
+];
+const catById = id => CATEGORIES.find(c => c.id === id);
+const catsOf = r => CATEGORIES.filter(c => c.test(r));
+let qf = { cuisine:null, cat:null };
+const passCuisine = r => !qf.cuisine || r.cuisine === qf.cuisine;
+const passCat = r => !qf.cat || !catById(qf.cat) || catById(qf.cat).test(r);
+
+/* pool = what the tab shows (all / favourites / removed), which fixes the pills and
+   their order; matched = the part of it the search finds, which sets the counts. */
+function renderQuickFilters(pool, matched) {
+  const box = $("qf");
+  if (!pool.length && !qf.cuisine && !qf.cat) { box.innerHTML = ""; return; }
+  // Order pills by size across the whole pool, so they don't reshuffle as you
+  // filter; the count on each is what you'd get if you picked it now.
+  const pill = (k, v, label, n) => {
+    const on = qf[k] === v;
+    return '<button class="pill" data-qk="'+k+'" data-qv="'+esc(v)+'" aria-pressed="'+on+'"'+
+      (n || on ? "" : " disabled")+">"+esc(label)+"<small>"+n+"</small></button>";
+  };
+  const size = {}; pool.forEach(r => { size[r.cuisine] = (size[r.cuisine] || 0) + 1; });
+  const cuisines = Object.keys(size).sort((a, b) => size[b] - size[a] || a.localeCompare(b));
+  if (qf.cuisine && !size[qf.cuisine]) cuisines.push(qf.cuisine);
+  const cats = CATEGORIES.filter(c => pool.some(c.test) || qf.cat === c.id);
+  const inCat = matched.filter(passCat), inCuisine = matched.filter(passCuisine);
+  box.innerHTML =
+    '<div class="qf-row" role="group" aria-label="Filter by cuisine"><span>Cuisine</span><div class="qf-pills">'+
+      cuisines.map(c => pill("cuisine", c, c, inCat.filter(r => r.cuisine === c).length)).join("")+"</div></div>"+
+    '<div class="qf-row" role="group" aria-label="Filter by type"><span>Type</span><div class="qf-pills">'+
+      cats.map(c => pill("cat", c.id, c.label, inCuisine.filter(c.test).length)).join("")+
+      (qf.cuisine || qf.cat ? '<button class="pill clear" data-qclear="1">✕ Clear</button>' : "")+"</div></div>";
+}
+
+/* ---------------- search ----------------
+   Word-start matching, ranked. A query word matches a word that IS it or STARTS
+   with it — "pork" finds "Pork Katsu", "pork chop" and "porkchop", but not a word
+   that merely contains it in the middle. Plurals fold ("eggs" finds "egg"). Every
+   query word must match somewhere; WHERE it matched decides the rank: the title,
+   then an ingredient, then a tag / cuisine / type, then the source.              */
+const words = s => fold(String(s)).split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+function stem(w) {
+  if (w.length > 4 && w.endsWith("ies")) return w.slice(0, -3) + "y";
+  if (w.length > 4 && /(oes|sses|xes|ches|shes)$/.test(w)) return w.slice(0, -2);
+  if (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) return w.slice(0, -1);
+  return w;
+}
+// The same ingredient under its other names. One word each side.
+const SYN = { cilantro:["coriander"], coriander:["cilantro"], shrimp:["prawn"], prawn:["shrimp"],
+  eggplant:["aubergine"], aubergine:["eggplant"], zucchini:["courgette"], courgette:["zucchini"],
+  chili:["chilli","chile"], chilli:["chili","chile"], chile:["chili","chilli"], scallion:["scallions"],
+  powdered:["icing"], icing:["powdered"], cornstarch:["cornflour"], cornflour:["cornstarch"] };
+const altsOf = t => [t, ...(SYN[t] || [])];
+const W = { title:[120, 90], ing:[60, 45], tag:[50, 35], src:[15, 10] };   // [whole word, word start]
+
+const searchIndex = new WeakMap();
+function indexFor(r) {
+  let ix = searchIndex.get(r);
+  if (!ix) {
+    ix = { title: words(r.title),
+           ings: r.ingredients.map(i => ({ name: i.name, w: words(i.name) })),
+           tags: words([r.cuisine, ...(r.tags || []), ...catsOf(r).map(c => c.label)].join(" ")),
+           src:  words(r.source.site + " " + (r.source.author || "")) };
+    searchIndex.set(r, ix);
+  }
+  return ix;
+}
+// 2 = whole word (or the same word, singular/plural), 1 = a word starts with it, 0 = no
+function wordHit(ws, t) {
+  const ts = stem(t);
+  let best = 0;
+  for (const w of ws) {
+    if (w === t || stem(w) === ts) return 2;
+    if (w.startsWith(t)) best = 1;
+  }
+  return best;
+}
+// The best place one query word lands in a recipe: { best, where, ing, whole }.
+function termScore(ix, t) {
+  let best = 0, where = null, ing = null, whole = false;
+  const consider = (ws, weights, kind, name) => {
+    for (const a of altsOf(t)) {
+      const h = wordHit(ws, a), sc = h === 2 ? weights[0] : h === 1 ? weights[1] : 0;
+      if (sc > best) { best = sc; where = kind; ing = name || null; whole = h === 2; }
+    }
+  };
+  consider(ix.title, W.title, "title");
+  ix.ings.forEach(i => consider(i.w, W.ing, "ing", i.name));
+  consider(ix.tags, W.tag, "tag");
+  consider(ix.src, W.src, "src");
+  return { best, where, ing, whole };
+}
+/* Every word must land somewhere. A run-together word the recipe spells as two
+   ("porkchop" vs "pork loin chops") is tried split, as long as the first half is
+   a whole word there — so "porkchop" finds it, but random fragments don't. */
+function matchTerms(ix, terms) {
+  let score = 0, inTitle = true, hint = null;
+  const used = [];
+  for (const t of terms) {
+    let res = termScore(ix, t), parts = [t];
+    if (!res.best && t.length >= 6) {
+      for (let k = 3; k <= t.length - 3 && !res.best; k++) {
+        const a = termScore(ix, t.slice(0, k)), b = termScore(ix, t.slice(k));
+        if (a.best && a.whole && b.best) {
+          res = { best: Math.min(a.best, b.best) - 5, where: a.where === "title" && b.where === "title" ? "title" : a.where === "ing" ? "ing" : b.where,
+                  ing: a.ing || b.ing };
+          parts = [t.slice(0, k), t.slice(k)];
+        }
+      }
+    }
+    if (!res.best) return null;
+    score += res.best; used.push(...parts);
+    if (res.where !== "title") inTitle = false;
+    if (!hint && res.where === "ing") hint = { kind: "ing", text: res.ing };
+    if (!hint && res.where === "tag") hint = { kind: "tag" };
+  }
+  return { score, inTitle, hint, terms: used };
+}
+/* null when the recipe doesn't match; otherwise its score, whether every word was
+   found in the title, a hint for the card ("Uses pork loin chops"), and the words
+   that actually matched (for highlighting). Two query words the recipe writes as
+   one ("pork chop" vs "porkchop") are tried joined if they don't match apart.    */
+function matchRecipe(r, terms) {
+  if (!terms.length) return { score: 0, inTitle: true, hint: null, terms: [] };
+  const ix = indexFor(r);
+  let m = matchTerms(ix, terms);
+  for (let i = 0; !m && i < terms.length - 1; i++)
+    m = matchTerms(ix, [...terms.slice(0, i), terms[i] + terms[i + 1], ...terms.slice(i + 2)]);
+  if (!m) return null;
+  // the whole query, in order, at the start of the title or of a word in it
+  const tw = " " + ix.title.join(" "), phrase = " " + terms.join(" ");
+  if (tw.startsWith(phrase)) m.score += 40; else if (tw.includes(phrase)) m.score += 25;
+  return m;
+}
+// Does this (folded) word match any query word? The same rule as wordHit, for display.
+const wordMatches = (w, terms) => terms.some(t => altsOf(t).some(a => w.startsWith(a) || stem(w) === stem(a)));
+// Wrap the words a query matched in <mark>; everything else escaped.
+function highlight(text, terms) {
+  if (!terms.length) return esc(text);
+  return String(text).split(/([^\p{L}\p{M}\p{N}]+)/u).map(part => {
+    const f = fold(part);
+    return f && wordMatches(f, terms) ? "<mark>" + esc(part) + "</mark>" : esc(part);
+  }).join("");
+}
+
+let lastResults = [];
 function renderLibrary() {
-  const q = fold($("q").value.trim());
+  const raw = $("q").value.trim(), terms = words(raw);
   const goneCount = RECIPES.filter(r => isGone(r.id)).length;
   const showingGone = filter === "gone";
 
-  const list = RECIPES.filter(r => {
-    if (showingGone) { if (!isGone(r.id)) return false; }
-    else if (isGone(r.id)) return false;
-    if (filter === "fav" && !store.favs.includes(r.id)) return false;
-    if (!q) return true;
-    return fold([r.title, r.cuisine, r.source.site, ...(r.tags||[]), ...r.ingredients.map(i=>i.name)]
-      .join(" ")).includes(q);
-  }).sort(SORTS[store.sort] || byName);
+  const pool = RECIPES.filter(r => (showingGone ? isGone(r.id) : !isGone(r.id)) &&
+                                   (filter !== "fav" || store.favs.includes(r.id)));
+  const hits = new Map();
+  const matched = pool.filter(r => {
+    const m = matchRecipe(r, terms);
+    if (m) hits.set(r.id, m);
+    return !!m;
+  });
+  renderQuickFilters(pool, matched);
+  const sorter = SORTS[store.sort] || byName;
+  const list = matched.filter(r => passCuisine(r) && passCat(r))
+    .sort((a, b) => (terms.length ? hits.get(b.id).score - hits.get(a.id).score : 0) || sorter(a, b));
+  lastResults = list;
 
   const live = RECIPES.length - goneCount;
   $("count").textContent = showingGone
@@ -653,18 +945,35 @@ function renderLibrary() {
            aria-label="Favorite ${esc(r.title)}" aria-pressed="${store.favs.includes(r.id)}">★</button>
          <button class="rm" data-rm="${r.id}" title="Remove from book" aria-label="Remove ${esc(r.title)}">×</button>`;
     const sel = current && current.id === r.id ? " sel" : "";
+    // Matched on something other than the title? Say what, so the card explains itself.
+    const m = hits.get(r.id);
+    const mt = m ? m.terms : [];
+    let why = "";
+    if (m && !m.inTitle && m.hint && m.hint.kind === "ing")
+      why = '<div class="why">Uses ' + highlight(m.hint.text.toLowerCase(), mt) + "</div>";
+    else if (m && !m.inTitle && m.hint) {
+      const seen = new Set(), tags = [];
+      [...catsOf(r).map(c => c.label), r.cuisine, ...(r.tags || [])].forEach(x => {
+        const k = words(x).map(stem).join(" ");
+        if (!seen.has(k) && words(x).some(w => wordMatches(w, mt))) { seen.add(k); tags.push(x.toLowerCase()); }
+      });
+      if (tags.length) why = '<div class="why">Tagged ' + highlight(tags.slice(0, 3).join(", "), mt) + "</div>";
+    }
     return `<div class="card ${showingGone?"gone":""}${sel}" data-id="${r.id}" role="button" tabindex="0">
-      <div class="card-head"><h3>${esc(r.title)}</h3><span class="acts">${actions}</span></div>
+      <div class="card-head"><h3>${highlight(r.title, mt)}</h3><span class="acts">${actions}</span></div>
       <div class="meta"><span>${esc(r.cuisine)}</span><span>·</span><span>${fmtMins(totalOf(r))} total</span>
         <span>·</span><span>${fmtMins(r.time.active)} hands-on</span></div>
-      <div class="src">${esc(r.source.site)}</div></div>`;
+      ${why}<div class="src">${esc(r.source.site)}</div></div>`;
   }).join("");
 
   const e = $("empty");
+  const filtered = qf.cuisine || qf.cat;
   if (!list.length) {
     e.classList.remove("hidden");
     e.innerHTML = showingGone ? "<p>Nothing removed.</p>"
-      : q ? "<p>Nothing matches that.</p>"
+      : raw || filtered ? "<p>Nothing matches " + (raw ? "“" + esc(raw) + "”" : "") +
+          (raw && filtered ? " with these filters" : filtered ? "these filters" : "") + ".</p>" +
+          (filtered ? '<p><button class="restore" data-qclear="1">Clear filters</button></p>' : "")
       : filter === "fav" ? "<p>No favorites yet — tap ★ on a recipe.</p>"
       : "<p>Your book is empty.</p><p>Ask in chat: <code>add pork katsu from justonecookbook</code></p>";
   } else e.classList.add("hidden");
@@ -688,7 +997,7 @@ function removeRecipe(id) {
 }
 function restoreRecipe(id) {
   const i = store.hidden.indexOf(id);
-  if (i >= 0) { store.hidden.splice(i,1); save(); }
+  if (i >= 0) { store.hidden.splice(i,1); track("use", { f: "restore", id }); }
   if (filter === "gone" && !RECIPES.some(r => isGone(r.id))) filter = "all";
   syncFilterButtons();
   if (current && current.id === id) renderDetail();
@@ -807,10 +1116,11 @@ function renderDetail() {
   document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.m===mode)));
 }
 
-function openRecipe(id) {
+function openRecipe(id, via) {
   current = RECIPES.find(r=>r.id===id); if (!current) return;
+  trackOpen(id, via || "list");
   $("library").classList.add("hidden"); $("detail").classList.remove("hidden");
-  $("welcome").classList.add("hidden");
+  $("welcome").classList.add("hidden"); $("stats").classList.add("hidden");
   renderDetail(); renderLibrary();
   window.scrollTo(0,0); $("side").scrollTop = 0;
 }
@@ -834,6 +1144,18 @@ function renderWelcome() {
   $("ideas").innerHTML = picks.map(r =>
     '<button class="idea" data-open="'+esc(r.id)+'" title="'+esc(r.title)+'"><b>'+esc(r.title)+"</b><small>"+fmtMins(totalOf(r))+"</small></button>").join("");
   $("surprise").disabled = $("shuffle").disabled = !live.length;
+
+  const now = new Date(), opens = (store.log || []).filter(x => x.e === "open");
+  const reviewYear = now.getMonth() === 11 ? now.getFullYear() : now.getMonth() === 0 && now.getDate() <= 15 ? now.getFullYear() - 1 : null;
+  const yearOpens = reviewYear && opens.filter(x => new Date(x.t).getFullYear() === reviewYear).length;
+  const monthOpens = opens.filter(x => x.t >= new Date(now.getFullYear(), now.getMonth(), 1).getTime()).length;
+  const w = $("w-stats");
+  if (yearOpens) { w.textContent = "✨ Your " + reviewYear + " in review →"; w.dataset.year = reviewYear; }
+  else {
+    w.textContent = monthOpens ? "📊 " + plural(monthOpens, "recipe", "recipes") + " opened this month — see your activity →"
+                               : "📊 See your activity →";
+    delete w.dataset.year;
+  }
 }
 
 // On desktop the import steps live permanently in the welcome pane; on mobile
@@ -867,6 +1189,7 @@ function applyTextSize() {
 document.querySelectorAll(".tsize").forEach(g => g.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   store.textSize = Number(b.dataset.ts); save(); applyTextSize();
+  if (store.textSize !== 1) use("textsize", { v: store.textSize });
 }));
 window.addEventListener("resize", updateLayout);
 
@@ -881,6 +1204,7 @@ function applyPanes() {
   $("divider").setAttribute("aria-valuenow", String(Math.round(store.split * 100)));
 }
 function setCollapsed(on) {
+  if (!!store.collapsed === on) return;
   store.collapsed = on; save(); applyPanes();
   (on ? $("expand") : $("collapse")).focus();
 }
@@ -1253,23 +1577,77 @@ $("grid").addEventListener("click", e => {
   if (fav) { e.stopPropagation();
     const i = store.favs.indexOf(fav.dataset.fav);
     if (i>=0) store.favs.splice(i,1); else store.favs.push(fav.dataset.fav);
-    save(); renderLibrary(); return; }
-  const card = e.target.closest(".card"); if (card) openRecipe(card.dataset.id);
+    track("use", { f: i >= 0 ? "unfav" : "fav", id: fav.dataset.fav });
+    renderLibrary(); return; }
+  const card = e.target.closest(".card"); if (card) openFromList(card.dataset.id);
 });
+// From the list: if a search is showing, the search found it — log both.
+function openFromList(id) {
+  const searching = !!$("q").value.trim();
+  if (searching) flushSearchLog();
+  openRecipe(id, searching ? "search" : "list");
+}
 // The card is a div now, so Enter/Space have to be wired up by hand.
 $("grid").addEventListener("keydown", e => {
   if (e.key !== "Enter" && e.key !== " ") return;
   const card = e.target.closest(".card");
   if (!card || e.target !== card) return;   // let the inner buttons handle their own keys
   e.preventDefault();
-  openRecipe(card.dataset.id);
+  openFromList(card.dataset.id);
 });
-$("q").addEventListener("input", renderLibrary);
-$("sort").addEventListener("change", e => { store.sort = e.target.value; save(); renderLibrary(); });
+
+/* Searches are logged once you pause on one (or open a result), not per keystroke —
+   "p", "po", "por" aren't searches. Searches that find nothing are the most useful
+   thing in the log: they're the recipes and words the book is missing. */
+let searchTimer, lastLoggedQ = "";
+function flushSearchLog() {
+  clearTimeout(searchTimer);
+  const q = $("q").value.trim();
+  if (!q) { lastLoggedQ = ""; return; }
+  if (fold(q) === lastLoggedQ) return;
+  lastLoggedQ = fold(q);
+  track("search", { q, n: lastResults.length });
+}
+$("q").addEventListener("input", () => {
+  renderLibrary();
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(flushSearchLog, 1500);
+});
+$("q").addEventListener("keydown", e => {
+  if (e.key === "Enter" && lastResults.length) { e.preventDefault(); openFromList(lastResults[0].id); }
+  else if (e.key === "Escape" && $("q").value) { e.preventDefault(); $("q").value = ""; flushSearchLog(); renderLibrary(); }
+});
+// "/" jumps to the search from anywhere that isn't already a text field.
+document.addEventListener("keydown", e => {
+  if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+  const a = document.activeElement;
+  if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return;
+  e.preventDefault();
+  if (!isDesk() && current) closeRecipe();   // on a phone the list is a different screen
+  if (!isDesk() && !$("stats").classList.contains("hidden")) closeStats();
+  setCollapsed(false);
+  $("q").focus(); $("q").select();
+});
+$("sort").addEventListener("change", e => {
+  store.sort = e.target.value; track("filter", { k: "sort", v: store.sort }); renderLibrary();
+});
 $("filter").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   filter = b.dataset.f; syncFilterButtons(); renderLibrary();
+  if (filter !== "all") track("filter", { k: "tab", v: filter });
 });
+function onQuickFilter(e) {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.qclear) qf = { cuisine:null, cat:null };
+  else if (b.dataset.qk) {
+    const k = b.dataset.qk, v = b.dataset.qv;
+    qf[k] = qf[k] === v ? null : v;
+    if (qf[k]) track("filter", { k, v });
+  } else return;
+  renderLibrary();
+}
+$("qf").addEventListener("click", onQuickFilter);
+$("empty").addEventListener("click", onQuickFilter);
 /* Export a lean, stable shape for other apps to consume — enough to pick a meal,
    filter by time, or check the fridge, without the full step-by-step payload. */
 function exportPayload() {
@@ -1569,10 +1947,12 @@ function showExport(mode, label, obj) {
   if (panel.scrollIntoView) panel.scrollIntoView({ block:"nearest" });
 }
 $("dl-json").addEventListener("click", () => {
+  use("export-json");
   const d = exportPayload();
   showExport("full", d.length + " recipes · full catalogue", d);
 });
 $("dl-picker").addEventListener("click", () => {
+  use("export-picker");
   const d = mealPickerPayload();
   showExport("picker", d.recipes.length + " recipes · " + d.newIngredients.length +
     " new ingredients to add" +
@@ -1594,7 +1974,7 @@ $("export-copy").addEventListener("click", async () => {
    Timers are deliberately left out. A countdown restored next week would come
    back already expired; it's session state, not data worth keeping.            */
 const BACKUP_KIND = "recipebook-backup";
-const BACKUP_FIELDS = ["units","mode","sort","favs","hidden","servings","pans","mynotes","done","custom"];
+const BACKUP_FIELDS = ["units","mode","sort","favs","hidden","servings","pans","mynotes","done","custom","log"];
 
 function backupPayload() {
   const data = {};
@@ -1609,7 +1989,8 @@ function backupTally() {
     [ len(store.mynotes),        plural(len(store.mynotes), "note", "notes") ],
     [ (store.hidden||[]).length, (store.hidden||[]).length + " removed" ],
     [ (store.custom||[]).length, plural((store.custom||[]).length, "imported recipe", "imported recipes") ],
-    [ len(store.servings) + len(store.pans), (len(store.servings) + len(store.pans)) + " resized" ]
+    [ len(store.servings) + len(store.pans), (len(store.servings) + len(store.pans)) + " resized" ],
+    [ (store.log||[]).length,    plural((store.log||[]).length, "activity event", "activity events") ]
   ].filter(([c]) => c > 0).map(([, label]) => label);
   return bits.length ? "— " + bits.join(", ") : "— nothing saved yet";
 }
@@ -1634,7 +2015,7 @@ function restoreFrom(text) {
   const src = data.store;
   if (!src || typeof src !== "object") return { ok:false, why:"The backup has no data in it." };
 
-  const changed = { favs:0, hidden:0, notes:0, servings:0, done:0, recipes:0 };
+  const changed = { favs:0, hidden:0, notes:0, servings:0, done:0, recipes:0, log:0 };
 
   ["favs","hidden"].forEach(k => {
     if (!Array.isArray(src[k])) return;
@@ -1665,6 +2046,20 @@ function restoreFrom(text) {
       changed.recipes++;
     });
   }
+  // Activity: union, keyed on the whole event, so restoring twice adds nothing.
+  if (Array.isArray(src.log)) {
+    const have = new Set(store.log.map(x => JSON.stringify(x)));
+    src.log.forEach(x => {
+      if (!x || typeof x.t !== "number" || typeof x.e !== "string") return;
+      const k = JSON.stringify(x);
+      if (have.has(k)) return;
+      have.add(k); store.log.push(x); changed.log++;
+    });
+    if (changed.log) {
+      store.log.sort((a, b) => a.t - b.t);
+      if (store.log.length > LOG_MAX) store.log.splice(0, store.log.length - LOG_MAX);
+    }
+  }
   if (typeof src.units === "string") store.units = src.units;
   if (typeof src.mode  === "string") store.mode  = src.mode;
   if (typeof src.sort  === "string" && SORTS[src.sort]) { store.sort = src.sort; $("sort").value = src.sort; }
@@ -1678,6 +2073,7 @@ function restoreFrom(text) {
   if (changed.hidden)   parts.push(plural(changed.hidden,   "removal", "removals"));
   if (changed.servings) parts.push(plural(changed.servings, "serving size", "serving sizes"));
   if (changed.done)     parts.push(plural(changed.done,     "progress mark", "progress marks"));
+  if (changed.log)      parts.push(plural(changed.log,      "activity event", "activity events"));
   return { ok:true, msg: parts.length ? "Restored " + parts.join(", ") + "."
                                       : "Already up to date — nothing new in that backup." };
 }
@@ -1686,6 +2082,7 @@ $("backup-toggle").addEventListener("click", () => {
   const p = $("backup-panel");
   p.classList.toggle("hidden");
   if (!p.classList.contains("hidden")) {
+    use("backup");
     refreshBackup();
     if (p.scrollIntoView) p.scrollIntoView({ block:"nearest" });
   }
@@ -1721,6 +2118,280 @@ $("restore-go").addEventListener("click", () => {
   msg.className = "saved " + (res.ok ? "ok" : "err");
   msg.textContent = res.ok ? res.msg : res.why;
   if (res.ok) $("restore-text").value = "";
+});
+
+/* ---- your activity: month / year in review -----------------------------------
+   Everything is computed from store.log on the fly — no second copy to drift.
+   One hue throughout (the accent): every chart here is a single series, so colour
+   carries no identity and every bar is labelled with its name and count.        */
+const ST_MONTH = new Intl.DateTimeFormat("en", { month: "long", year: "numeric" });
+const ST_MON   = new Intl.DateTimeFormat("en", { month: "short" });
+let stSpan = "month", stY = new Date().getFullYear(), stM = new Date().getMonth();
+
+function periodRange(span, y, m) {
+  if (span === "month") return { from: new Date(y, m, 1).getTime(), to: new Date(y, m + 1, 1).getTime(),
+                                 label: ST_MONTH.format(new Date(y, m, 1)) };
+  if (span === "year")  return { from: new Date(y, 0, 1).getTime(), to: new Date(y + 1, 0, 1).getTime(), label: String(y) };
+  return { from: -Infinity, to: Infinity, label: "All time" };
+}
+const recipeTitle = id => { const r = RECIPES.find(x => x.id === id); return r ? r.title : id + " (no longer in the book)"; };
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); };
+function tally(items, keyOf) {
+  const m = new Map();
+  items.forEach(x => { const k = keyOf(x); if (k == null) return; (Array.isArray(k) ? k : [k]).forEach(kk => m.set(kk, (m.get(kk) || 0) + 1)); });
+  return [...m.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+}
+
+/* The numbers, separate from the drawing, so tests can check them directly. */
+function activitySummary(span, y, m) {
+  const P = periodRange(span, y, m);
+  const all = store.log || [];
+  // Visits to this page are logged (is anyone looking?) but never counted in it.
+  const inP = all.filter(x => x.t >= P.from && x.t < P.to && !(x.e === "use" && x.f === "stats"));
+  const opens = inP.filter(x => x.e === "open" && x.id);
+  const firstOpen = new Map();
+  all.forEach(x => { if (x.e === "open" && x.id && !firstOpen.has(x.id)) firstOpen.set(x.id, x.t); });
+  const uses = inP.filter(x => x.e === "use");
+  const searches = inP.filter(x => x.e === "search");
+  let prev = null;
+  if (span === "month") prev = { ...periodRange("month", y, m - 1), label: ST_MON.format(new Date(y, m - 1, 1)) };
+  if (span === "year")  prev = periodRange("year", y - 1);
+  // Nothing logged before this period? Then there's nothing to compare it with.
+  if (prev && !all.some(x => x.t < prev.to)) prev = null;
+  const recipeOf = id => RECIPES.find(r => r.id === id);
+  return {
+    label: P.label,
+    opens: opens.length,
+    prevOpens: prev ? all.filter(x => x.e === "open" && x.t >= prev.from && x.t < prev.to).length : null,
+    prevLabel: prev && prev.label,
+    recipes: new Set(opens.map(x => x.id)).size,
+    days: new Set(opens.map(x => dayKey(x.t))).size,
+    timers: uses.filter(x => x.f === "timer").length,
+    top: tally(opens, x => x.id),
+    cuisines: tally(opens, x => { const r = recipeOf(x.id); return r ? r.cuisine : null; }),
+    types: tally(opens, x => { const r = recipeOf(x.id); return r ? catsOf(r).map(c => c.label) : null; }),
+    timeOfDay: tally(opens, x => { const h = new Date(x.t).getHours();
+      return h < 5 ? "Late night" : h < 11 ? "Morning" : h < 15 ? "Midday" : h < 18 ? "Afternoon" : "Evening"; }),
+    via: tally(opens, x => ({ list:"Browsing the list", search:"Search", idea:"Welcome ideas",
+                              surprise:"Surprise me", stats:"This page" })[x.via] || x.via),
+    firstTimers: [...new Set(opens.map(x => x.id))].filter(id => { const t = firstOpen.get(id); return t >= P.from && t < P.to; }),
+    neverOpened: RECIPES.filter(r => !isGone(r.id) && !firstOpen.has(r.id)).map(r => r.id),
+    misses: tally(searches.filter(x => x.n === 0), x => fold(x.q)),
+    searches: tally(searches, x => fold(x.q)),
+    features: tally(inP.filter(x => x.e === "use" || x.e === "filter"), x => x.e === "filter"
+      ? ({ cuisine:"Quick filter: cuisine", cat:"Quick filter: type", tab:"Favorites tab", sort:"Changed the sort" })[x.k]
+      : FEATURE_NAMES[x.f] || x.f),
+    events: inP.length
+  };
+}
+const FEATURE_NAMES = {
+  timer:"Started a step timer", step:"Crossed off a step", scale:"Changed servings", pan:"Changed pan size",
+  "units-metric":"Switched to metric", "units-us":"Switched to US", "view-eff":"Efficient view", "view-full":"Full view",
+  note:"Wrote a note", fav:"Favourited", unfav:"Unfavourited", wake:"Kept the screen awake",
+  "pdf-recipe":"Printed a recipe", "pdf-book":"Printed the book", "export-json":"Exported JSON",
+  "export-picker":"Exported for the meal picker", backup:"Opened backup", import:"Imported a recipe",
+  remove:"Removed a recipe", restore:"Restored a recipe", shuffle:"Other ideas", textsize:"Bigger text"
+};
+
+/* Bucketed opens for the column chart: days of the month, months of the year,
+   or every month since the first event for all time. */
+function activitySeries(span, y, m) {
+  const opens = (store.log || []).filter(x => x.e === "open");
+  const buckets = [];
+  if (span === "month") {
+    const n = new Date(y, m + 1, 0).getDate();
+    for (let d = 1; d <= n; d++) buckets.push({ from: new Date(y, m, d).getTime(), to: new Date(y, m, d + 1).getTime(),
+      tip: ST_MON.format(new Date(y, m, 1)) + " " + d, axis: d === 1 || d % 7 === 1 ? String(d) : "" });
+  } else {
+    let sy = y, sm = 0, ey = y, em = 11;
+    if (span === "all") {
+      const first = opens.length ? new Date(opens[0].t) : new Date(), now = new Date();
+      sy = first.getFullYear(); sm = first.getMonth(); ey = now.getFullYear(); em = now.getMonth();
+    }
+    const count = (ey - sy) * 12 + (em - sm) + 1, every = Math.ceil(count / 12);
+    for (let i = 0; i < count; i++) {
+      const d = new Date(sy, sm + i, 1);
+      buckets.push({ from: d.getTime(), to: new Date(sy, sm + i + 1, 1).getTime(),
+        tip: span === "year" ? ST_MONTH.format(d).replace(/ \d+$/, "") : ST_MONTH.format(d),
+        axis: i % every ? "" : ST_MON.format(d) + (span === "all" && (d.getMonth() === 0 || i === 0) ? " ’" + String(d.getFullYear()).slice(2) : "") });
+    }
+  }
+  buckets.forEach(b => { b.n = opens.filter(x => x.t >= b.from && x.t < b.to).length; });
+  return buckets;
+}
+
+function rankList(rows, opts) {
+  opts = opts || {};
+  if (!rows.length) return '<p class="st-empty">' + esc(opts.empty || "Nothing yet.") + "</p>";
+  const max = rows[0][1], shown = rows.slice(0, opts.limit || 8);
+  return '<ol class="rank">' + shown.map(([k, n]) => {
+    const name = opts.name ? opts.name(k) : k;
+    const label = opts.open
+      ? '<button class="rk-l" data-open="' + esc(k) + '" title="' + esc(name) + '">' + esc(name) + "</button>"
+      : '<span class="rk-l" title="' + esc(name) + '">' + esc(name) + "</span>";
+    return "<li>" + label + '<span class="rk-bar" title="' + esc(name) + ": " + n + '"><i style="width:' +
+      Math.max(4, Math.round(n / max * 100)) + '%"></i></span><span class="rk-n">' + n + "</span></li>";
+  }).join("") + "</ol>" +
+  (rows.length > shown.length ? '<p class="st-empty" style="margin-top:.5rem">and ' + (rows.length - shown.length) + " more</p>" : "");
+}
+function colChart(series, unit) {
+  const max = Math.max(1, ...series.map(b => b.n));
+  const peak = series.reduce((a, b) => b.n > a.n ? b : a, series[0]);
+  return '<div class="panel"><h4>Recipes opened <small>' +
+    (peak && peak.n ? "busiest: " + esc(peak.tip) + " · " + plural(peak.n, "open", "opens") : "none yet") + "</small></h4>" +
+    '<div class="cols" role="img" aria-label="Recipes opened per ' + unit + '">' +
+    series.map(b => '<div class="col" tabindex="0" data-tip="' + esc(b.tip + " · " + plural(b.n, "open", "opens")) +
+      '" aria-label="' + esc(b.tip + ": " + b.n) + '">' +
+      (b.n ? '<i style="height:' + Math.max(3, Math.round(b.n / max * 100)) + '%"></i>' : "") + "</div>").join("") +
+    '<div class="tip hidden" id="st-tip"></div></div>' +
+    '<div class="col-axis" aria-hidden="true">' + series.map(b => "<span>" + esc(b.axis) + "</span>").join("") + "</div></div>";
+}
+
+function renderStats() {
+  document.querySelectorAll("#st-span button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.span === stSpan)));
+  const S = activitySummary(stSpan, stY, stM);
+  $("st-label").textContent = S.label;
+  const now = new Date();
+  const atNow = stSpan === "all" || (stSpan === "year" ? stY >= now.getFullYear()
+                                                         : stY * 12 + stM >= now.getFullYear() * 12 + now.getMonth());
+  const firstT = (store.log || []).length ? store.log[0].t : Date.now(), first = new Date(firstT);
+  const atFirst = stSpan === "all" || (stSpan === "year" ? stY <= first.getFullYear()
+                                                           : stY * 12 + stM <= first.getFullYear() * 12 + first.getMonth());
+  $("st-next").disabled = atNow; $("st-prev").disabled = atFirst;
+  $("st-clear").disabled = !(store.log || []).length;
+
+  const when = stSpan === "all" ? "so far" : "in " + S.label;
+  if (!S.events) {
+    $("st-body").innerHTML = '<div class="empty"><p>Nothing ' + esc(when) + ' yet.</p>' +
+      "<p>Open a recipe, start a timer, run a search — it'll show up here.</p></div>" +
+      (S.neverOpened.length ? '<div class="panel" style="margin-top:.75rem"><h4>Haven\'t opened yet <small>' + S.neverOpened.length +
+        " recipes</small></h4>" + chipsFor(S.neverOpened, 16) + "</div>" : "");
+    return;
+  }
+  const delta = S.prevOpens == null ? "" : S.opens === S.prevOpens ? "same as " + S.prevLabel
+    : (S.opens > S.prevOpens ? "▲ " : "▼ ") + Math.abs(S.opens - S.prevOpens) + " vs " + S.prevLabel;
+  const kpi = (n, label, sub) => '<div class="kpi"><b>' + n + "</b><span>" + esc(label) + "</span>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</div>";
+  // A favourite only counts if it stands out: two at 3 opens is a tie, all at 1 is no favourite.
+  const top = S.top[0], tied = top ? S.top.filter(([, n]) => n === top[1]) : [];
+  const andList = xs => xs.length < 3 ? xs.join(" and ") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
+  const lead = !top ? "No recipes opened " + esc(when) + "."
+    : (top[1] === 1 ? "You opened " + plural(S.recipes, "recipe", "different recipes") + " " + esc(when) + ", each once."
+      : tied.length === 1 ? "Your most-opened recipe " + esc(when) + " was <b>" + esc(recipeTitle(top[0])) + "</b> — " + top[1] + " times."
+      : "Your most-opened " + esc(when) + ": " + andList(tied.slice(0, 3).map(([id]) => "<b>" + esc(recipeTitle(id)) + "</b>")) +
+        (tied.length > 3 ? " and " + (tied.length - 3) + " more" : "") + ", " + top[1] + " times each.") +
+      (S.cuisines[0] && (S.cuisines.length === 1 || S.cuisines[0][1] > S.cuisines[1][1])
+        ? " You cooked mostly <b>" + esc(S.cuisines[0][0]) + "</b>." : "");
+  const unit = stSpan === "month" ? "day" : "month";
+
+  $("st-body").innerHTML =
+    '<div class="kpis">' +
+      kpi(S.opens, "recipes opened", delta) +
+      kpi(S.recipes, "different recipes", S.firstTimers.length ? S.firstTimers.length + " new to you" : "") +
+      kpi(S.days, S.days === 1 ? "day cooking" : "days cooking") +
+      kpi(S.timers, S.timers === 1 ? "timer started" : "timers started") +
+    "</div>" +
+    '<p class="st-lead">' + lead + "</p>" +
+    colChart(activitySeries(stSpan, stY, stM), unit) +
+    '<div class="st-grid">' +
+      '<div class="panel"><h4>Most opened</h4>' + rankList(S.top, { open: true, name: recipeTitle, limit: 10, empty: "No recipes opened." }) + "</div>" +
+      '<div class="panel"><h4>By cuisine</h4>' + rankList(S.cuisines, { empty: "No recipes opened." }) + "</div>" +
+      '<div class="panel"><h4>By type</h4>' + rankList(S.types, { empty: "No recipes opened." }) + "</div>" +
+      '<div class="panel"><h4>Time of day</h4>' + rankList(S.timeOfDay, { empty: "No recipes opened." }) + "</div>" +
+    "</div>" +
+    (S.firstTimers.length ? '<div class="panel"><h4>First time ' + esc(when) + " <small>" + S.firstTimers.length + "</small></h4>" + chipsFor(S.firstTimers, 16) + "</div>" : "") +
+    (S.neverOpened.length ? '<div class="panel"><h4>Haven\'t opened yet <small>' + S.neverOpened.length + " of " +
+      RECIPES.filter(r => !isGone(r.id)).length + " recipes, ever</small></h4>" + chipsFor(S.neverOpened, 16) + "</div>" : "") +
+    "<h4>How the book gets used</h4>" +
+    '<div class="st-grid">' +
+      '<div class="panel"><h4>Searches that found nothing</h4>' + rankList(S.misses, { empty: "None — every search found something." }) + "</div>" +
+      '<div class="panel"><h4>Top searches</h4>' + rankList(S.searches, { empty: "No searches." }) + "</div>" +
+      '<div class="panel"><h4>How recipes get opened</h4>' + rankList(S.via, { empty: "No recipes opened." }) + "</div>" +
+      '<div class="panel"><h4>Features used</h4>' + rankList(S.features, { limit: 12, empty: "No features used." }) + "</div>" +
+    "</div>";
+}
+function chipsFor(ids, limit) {
+  const shown = ids.slice(0, limit);
+  return '<div class="tagcloud">' + shown.map(id => '<button class="pill" data-open="' + esc(id) + '">' + esc(recipeTitle(id)) + "</button>").join("") +
+    (ids.length > shown.length ? '<span class="st-empty">and ' + (ids.length - shown.length) + " more</span>" : "") + "</div>";
+}
+
+function openStats(opts) {
+  if (current) { current = null; setWake(false); $("detail").classList.add("hidden"); }
+  if (opts && opts.span) { stSpan = opts.span; if (opts.y != null) stY = opts.y; if (opts.m != null) stM = opts.m; }
+  $("welcome").classList.add("hidden"); $("library").classList.add("hidden");
+  $("stats").classList.remove("hidden");
+  use("stats");
+  renderStats(); renderLibrary();
+  window.scrollTo(0, 0); $("side").scrollTop = 0;
+}
+function closeStats() {
+  $("stats").classList.add("hidden"); $("library").classList.remove("hidden");
+  $("welcome").classList.remove("hidden");
+  renderWelcome();
+}
+function stStep(dir) {
+  if (stSpan === "year") stY += dir;
+  else if (stSpan === "month") { const d = new Date(stY, stM + dir, 1); stY = d.getFullYear(); stM = d.getMonth(); }
+  renderStats();
+}
+$("stats-toggle").addEventListener("click", () => {
+  const n = new Date(); openStats({ span: "month", y: n.getFullYear(), m: n.getMonth() });
+});
+$("w-stats").addEventListener("click", e => {
+  const n = new Date(), y = e.currentTarget.dataset.year;
+  openStats(y ? { span: "year", y: Number(y) } : { span: "month", y: n.getFullYear(), m: n.getMonth() });
+});
+$("stats-back").addEventListener("click", closeStats);
+$("st-prev").addEventListener("click", () => stStep(-1));
+$("st-next").addEventListener("click", () => stStep(1));
+$("st-span").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  stSpan = b.dataset.span;   // the month and year you were on are kept, so Month → Year → Month returns you there
+  renderStats();
+});
+$("st-body").addEventListener("click", e => {
+  const b = e.target.closest("[data-open]"); if (b) openRecipe(b.dataset.open, "stats");
+});
+// Hover/focus tooltip for the column chart: one element, moved to the column.
+function stTip(e) {
+  const col = e.target.closest && e.target.closest(".col"), tip = $("st-tip");
+  if (!tip) return;
+  if (!col || e.type === "pointerleave" || e.type === "focusout") { tip.classList.add("hidden"); return; }
+  tip.textContent = col.dataset.tip;
+  tip.style.left = (col.offsetLeft + col.offsetWidth / 2) + "px";
+  tip.classList.remove("hidden");
+}
+["pointerover", "focusin"].forEach(t => $("st-body").addEventListener(t, stTip));
+["pointerleave", "focusout"].forEach(t => $("st-body").addEventListener(t, stTip));
+
+function activityPayload() {
+  const titles = {};
+  (store.log || []).forEach(x => { if (x.id && !titles[x.id]) titles[x.id] = recipeTitle(x.id); });
+  return { kind: "recipebook-activity", version: 1, exportedAt: new Date().toISOString(),
+           count: (store.log || []).length, titles, events: store.log || [] };
+}
+$("st-export").addEventListener("click", () => {
+  const name = "recipe-book-activity-" + new Date().toISOString().slice(0, 10) + ".json";
+  try {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(activityPayload(), null, 2)], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    $("st-msg").textContent = "Saved as " + name + ".";
+  } catch (e) {
+    console.warn("activity download failed", e);
+    $("st-msg").textContent = "This browser blocked the download — Back up my data includes the activity too.";
+  }
+});
+$("st-clear").addEventListener("click", () => {
+  const n = (store.log || []).length;
+  if (!n) return;
+  if (!window.confirm("Delete all " + plural(n, "activity event", "activity events") +
+      "? This can't be undone — export or back up first if you want to keep them.")) return;
+  store.log = []; save();
+  renderStats(); renderWelcome();
+  $("st-msg").textContent = "Activity cleared.";
 });
 
 /* ---- add-a-recipe wiring ---- */
@@ -1761,6 +2432,7 @@ $("add-import").addEventListener("click", () => {
     status.textContent = "Added " + res.titles.join(", ") + (res.why ? " · " + res.why : "");
     status.className = "saved ok";
     box.value = "";
+    use("import", { n: res.added });
     toast("Imported " + res.titles.join(", "));
   } else {
     status.textContent = res.why || "Nothing could be imported.";
@@ -1768,11 +2440,12 @@ $("add-import").addEventListener("click", () => {
   }
 });
 
-$("dl-book").addEventListener("click", printBook);
-$("dl-one").addEventListener("click", printOne);
+$("dl-book").addEventListener("click", () => { use("pdf-book"); printBook(); });
+$("dl-one").addEventListener("click", () => { use("pdf-recipe"); printOne(); });
 $("d-remove").addEventListener("click", () => {
   const id = current.id;
   if (isGone(id)) { restoreRecipe(id); return; }
+  use("remove");
   removeRecipe(id);
   closeRecipe();
 });
@@ -1780,25 +2453,26 @@ $("back").addEventListener("click", closeRecipe);
 $("d-star").addEventListener("click", () => {
   const i = store.favs.indexOf(current.id);
   if (i>=0) store.favs.splice(i,1); else store.favs.push(current.id);
-  save(); renderDetail(); renderLibrary();
+  use(i >= 0 ? "unfav" : "fav");
+  renderDetail(); renderLibrary();
 });
-$("ideas").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openRecipe(b.dataset.open); });
-$("shuffle").addEventListener("click", renderWelcome);
+$("ideas").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openRecipe(b.dataset.open, "idea"); });
+$("shuffle").addEventListener("click", () => { use("shuffle"); renderWelcome(); });
 $("surprise").addEventListener("click", () => {
   const live = RECIPES.filter(r => !isGone(r.id));
-  if (live.length) openRecipe(live[Math.floor(Math.random() * live.length)].id);
+  if (live.length) openRecipe(live[Math.floor(Math.random() * live.length)].id, "surprise");
 });
 function bump(dir) {
   const r = current, s = store.servings[r.id] || r.servings.base;
   const step = r.servings.base >= 8 ? 2 : 1;
   store.servings[r.id] = Math.min(r.servings.max, Math.max(r.servings.min, s + dir*step));
-  save(); renderDetail();
+  use("scale"); renderDetail();
 }
 $("minus").addEventListener("click", ()=>bump(-1));
 $("plus").addEventListener("click", ()=>bump(1));
-$("pans").addEventListener("click", e => { const b=e.target.closest("button"); if(!b)return; store.pans[current.id]=b.dataset.pan; save(); renderDetail(); });
-$("units").addEventListener("click", e => { const b=e.target.closest("button"); if(!b)return; store.units=b.dataset.u; save(); renderDetail(); });
-$("mode").addEventListener("click",  e => { const b=e.target.closest("button"); if(!b)return; store.mode =b.dataset.m; save(); renderDetail(); });
+$("pans").addEventListener("click", e => { const b=e.target.closest("button"); if(!b)return; store.pans[current.id]=b.dataset.pan; use("pan"); renderDetail(); });
+$("units").addEventListener("click", e => { const b=e.target.closest("button"); if(!b)return; store.units=b.dataset.u; use("units-"+b.dataset.u); renderDetail(); });
+$("mode").addEventListener("click",  e => { const b=e.target.closest("button"); if(!b)return; store.mode =b.dataset.m; use("view-"+b.dataset.m); renderDetail(); });
 
 /* ---- cook mode: keep the screen awake --------------------------------------
    Deliberately NOT persisted in `store`. A wake lock is a property of this
@@ -1842,7 +2516,7 @@ function setWake(on) {
 }
 if (WAKE_OK) {
   $("wake").classList.remove("hidden");
-  $("wake").addEventListener("click", () => setWake(!wantWake));
+  $("wake").addEventListener("click", () => { if (!wantWake) use("wake"); setWake(!wantWake); });
   document.addEventListener("visibilitychange", () => {
     if (wantWake && document.visibilityState === "visible") acquireWake();
   });
@@ -1853,6 +2527,7 @@ function toggleStep(e) {
   const tb = e.target.closest(".tbtn");
   if (tb) {   // timer trigger — start it, and don't cross the step off
     e.stopPropagation();
+    use("timer", { mins: Number(tb.dataset.mins) });
     addTimer(tb.dataset.tlabel, Number(tb.dataset.mins));
     return;
   }
@@ -1860,7 +2535,8 @@ function toggleStep(e) {
   const idx = Number(li.dataset.step);
   const arr = store.done[current.id] = store.done[current.id] || [];
   const i = arr.indexOf(idx); if (i>=0) arr.splice(i,1); else arr.push(idx);
-  save(); renderDetail();
+  if (i < 0) use("step"); else save();
+  renderDetail();
 }
 $("d-steps").addEventListener("click", toggleStep);
 $("d-eff").addEventListener("click", toggleStep);
@@ -1875,7 +2551,7 @@ let noteTimer;
 $("d-mynotes").addEventListener("input", e => {
   clearTimeout(noteTimer); const v = e.target.value;
   noteTimer = setTimeout(() => {
-    store.mynotes[current.id] = v; save();
+    store.mynotes[current.id] = v; use("note");
     $("d-saved").textContent = "Saved";
     setTimeout(()=>{ $("d-saved").textContent=""; }, 1400);
   }, 500);
@@ -1884,6 +2560,7 @@ $("d-mynotes").addEventListener("input", e => {
 $("sort").value = SORTS[store.sort] ? store.sort : "name";   // restore saved sort
 if (!Array.isArray(store.timers)) store.timers = [];         // older saved prefs
 if (!Array.isArray(store.custom)) store.custom = [];
+if (!Array.isArray(store.log)) store.log = [];
 // Merge previously imported recipes so they behave like the built-in ones.
 store.custom.forEach(r => { if (r && r.id && !RECIPES.some(x => x.id === r.id)) RECIPES.push(r); });
 refreshPrompt();
