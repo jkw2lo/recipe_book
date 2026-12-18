@@ -1664,6 +1664,127 @@
       ]
     },
     {
+      "name": "Sukiyaki (すき焼き)",
+      "mealType": "meal",
+      "difficulty": "medium",
+      "time": 54,
+      "perishables": [
+        {
+          "id": "napa_cabbage",
+          "mandatory": true,
+          "substitutes": [
+            "cabbage"
+          ]
+        },
+        {
+          "id": "shungiku",
+          "mandatory": true,
+          "substitutes": [
+            "spinach"
+          ]
+        },
+        {
+          "id": "negi",
+          "mandatory": true,
+          "substitutes": [
+            "leek",
+            "scallion"
+          ]
+        },
+        {
+          "id": "burdock",
+          "mandatory": true
+        },
+        {
+          "id": "enoki",
+          "optional": true
+        },
+        {
+          "id": "maitake",
+          "optional": true,
+          "substitutes": [
+            "shimeji",
+            "oyster_mushroom"
+          ]
+        },
+        {
+          "id": "shiitake",
+          "optional": true
+        },
+        {
+          "id": "tofu",
+          "mandatory": true
+        },
+        {
+          "id": "carrot",
+          "optional": true
+        },
+        {
+          "id": "shirataki",
+          "mandatory": true
+        },
+        {
+          "id": "sliced_beef",
+          "mandatory": true
+        },
+        {
+          "id": "eggs",
+          "optional": true
+        }
+      ],
+      "pantry": [
+        {
+          "id": "kombu",
+          "mandatory": true
+        },
+        {
+          "id": "sake",
+          "mandatory": true
+        },
+        {
+          "id": "mirin",
+          "mandatory": true
+        },
+        {
+          "id": "sugar",
+          "mandatory": true
+        },
+        {
+          "id": "soy_sauce",
+          "mandatory": true
+        },
+        {
+          "id": "onion",
+          "mandatory": true
+        },
+        {
+          "id": "cooking_oil",
+          "mandatory": true
+        },
+        {
+          "id": "udon_noodles",
+          "optional": true
+        }
+      ],
+      "instructions": [
+        "Steep the kombu in the water at least 30 min, or overnight.",
+        "Boil the sake and mirin, then simmer about 1 min to cook off the alcohol.",
+        "Add the sugar and soy sauce; boil again until the sugar dissolves, then turn off.",
+        "Cut the napa cabbage 2 in / 5 cm wide, then split the thick white parts.",
+        "Cut the shungiku 2 in / 5 cm long; slice the negi diagonally ½ in / 1.3 cm thick.",
+        "Scrape the gobo, shave it into thin strips, and soak 5 min.",
+        "Slice the onion ½ in / 1.3 cm; trim and separate the mushrooms; stem the shiitake.",
+        "Cut the tofu into pieces; slice the carrot into rounds, if using.",
+        "Rinse and halve the shirataki; boil 2 min to remove the smell, then drain.",
+        "Arrange everything on a platter with the beef.",
+        "Heat the pot over medium; add the oil, then just enough sauce to cover the bottom.",
+        "Cook a few slices of beef, flipping once. Eat them now, or leave them in the pot.",
+        "Add vegetables, tofu, mushrooms and shirataki; sauce a third of the way up; simmer until cooked.",
+        "Serve into bowls, then cook the next round with what's left.",
+        "Add the cooked udon to the leftover broth and heat through."
+      ]
+    },
+    {
       "name": "Taiwanese Popcorn Chicken",
       "mealType": "side",
       "difficulty": "easy",
@@ -1870,6 +1991,65 @@
         "Alternate 1 cup sifted sugar with ~1 Tbsp milk, beating on high 1 min after each.",
         "Beat in vanilla and espresso powder. Adjust with milk or sugar, 1 Tbsp at a time.",
         "Fill and frost the cooled layers."
+      ]
+    },
+    {
+      "name": "To Die For Fettuccine Alfredo",
+      "mealType": "meal",
+      "difficulty": "easy",
+      "time": 30,
+      "perishables": [
+        {
+          "id": "romano",
+          "mandatory": true,
+          "substitutes": [
+            "parmesan"
+          ]
+        },
+        {
+          "id": "parmesan",
+          "mandatory": true,
+          "substitutes": [
+            "romano"
+          ]
+        }
+      ],
+      "pantry": [
+        {
+          "id": "dried_pasta",
+          "mandatory": true
+        },
+        {
+          "id": "butter",
+          "mandatory": true
+        },
+        {
+          "id": "heavy_cream",
+          "mandatory": true
+        },
+        {
+          "id": "garlic_salt",
+          "mandatory": true,
+          "substitutes": [
+            "garlic_powder",
+            "salt"
+          ]
+        },
+        {
+          "id": "salt",
+          "mandatory": true
+        },
+        {
+          "id": "black_pepper",
+          "mandatory": true
+        }
+      ],
+      "instructions": [
+        "Bring a large pot of lightly salted water to a rolling boil.",
+        "Cook the fettuccine about 8 min, until tender but firm to the bite. Drain.",
+        "While the pasta cooks: melt the butter into the cream over low heat; season.",
+        "Turn up to medium; stir in the Romano and Parmesan until melted and thickened.",
+        "Toss the drained pasta in the sauce until coated. Serve at once."
       ]
     },
     {
@@ -2255,6 +2435,13 @@
       "list": "pantry"
     },
     {
+      "id": "burdock",
+      "name": "Gobo (Burdock Root)",
+      "category": "Produce",
+      "subcategory": "Roots",
+      "list": "fresh"
+    },
+    {
       "id": "cake_flour",
       "name": "Cake Flour",
       "category": "Baking",
@@ -2382,6 +2569,17 @@
       ]
     },
     {
+      "id": "garlic_salt",
+      "name": "Garlic Salt",
+      "category": "Essentials",
+      "subcategory": "Seasonings",
+      "list": "pantry",
+      "substitutes": [
+        "garlic_powder",
+        "salt"
+      ]
+    },
+    {
       "id": "glutinous_rice_flour",
       "name": "Glutinous Rice Flour",
       "category": "Baking",
@@ -2469,6 +2667,17 @@
       "list": "fresh"
     },
     {
+      "id": "maitake",
+      "name": "Maitake Mushroom",
+      "category": "Produce",
+      "subcategory": "Mushrooms",
+      "list": "fresh",
+      "substitutes": [
+        "shimeji",
+        "oyster_mushroom"
+      ]
+    },
+    {
       "id": "matcha",
       "name": "Matcha Powder",
       "category": "Japanese",
@@ -2510,6 +2719,16 @@
       "list": "pantry"
     },
     {
+      "id": "napa_cabbage",
+      "name": "Napa Cabbage",
+      "category": "Produce",
+      "subcategory": "Leafy Greens",
+      "list": "fresh",
+      "substitutes": [
+        "cabbage"
+      ]
+    },
+    {
       "id": "narutomaki",
       "name": "Narutomaki (Fish Cake)",
       "category": "Protein",
@@ -2520,11 +2739,32 @@
       ]
     },
     {
+      "id": "negi",
+      "name": "Tokyo Negi (Long Green Onion)",
+      "category": "Produce",
+      "subcategory": "Peppers & Aromatics",
+      "list": "fresh",
+      "substitutes": [
+        "leek",
+        "scallion"
+      ]
+    },
+    {
       "id": "nori",
       "name": "Nori (Shredded Seaweed)",
       "category": "Japanese",
       "subcategory": "Broths & Seaweed",
       "list": "pantry"
+    },
+    {
+      "id": "parmesan",
+      "name": "Parmesan",
+      "category": "Dairy & Eggs",
+      "subcategory": "Cheese",
+      "list": "fresh",
+      "substitutes": [
+        "romano"
+      ]
     },
     {
       "id": "porter",
@@ -2561,11 +2801,38 @@
       "list": "fresh"
     },
     {
+      "id": "romano",
+      "name": "Pecorino Romano",
+      "category": "Dairy & Eggs",
+      "subcategory": "Cheese",
+      "list": "fresh",
+      "substitutes": [
+        "parmesan"
+      ]
+    },
+    {
       "id": "sesame_dressing",
       "name": "Japanese Sesame Dressing",
       "category": "Japanese",
       "subcategory": "Sauces & Seasoning",
       "list": "pantry"
+    },
+    {
+      "id": "shirataki",
+      "name": "Shirataki Noodles",
+      "category": "Japanese",
+      "subcategory": "Refrigerated",
+      "list": "fresh"
+    },
+    {
+      "id": "shungiku",
+      "name": "Shungiku (Chrysanthemum Greens)",
+      "category": "Produce",
+      "subcategory": "Leafy Greens",
+      "list": "fresh",
+      "substitutes": [
+        "spinach"
+      ]
     },
     {
       "id": "sweet_potato_flour",

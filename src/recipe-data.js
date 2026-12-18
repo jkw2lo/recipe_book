@@ -2746,4 +2746,161 @@ const RECIPES = [
     "The source is written to teach domestic helpers in Hong Kong and has very detailed food-safety steps; they're condensed here into the tips and the 75°C check."
   ]
 }
+,
+{
+  id: "fettuccinealfredo-allrecipes",
+  title: "To Die For Fettuccine Alfredo",
+  source: { site: "Allrecipes", url: "https://www.allrecipes.com/recipe/23431/to-die-for-fettuccine-alfredo/", author: "ERINMARIE" },
+  cuisine: "Italian", tags: ["pasta", "cream sauce", "cheese", "vegetarian", "quick", "dinner"],
+  servings: { base: 6, unit: "servings", min: 2, max: 12 },
+  time: { active: 8, passive: 0, cook: 22 },
+  claimed: 30,
+  components: [
+    { id: "pasta", label: "Pasta" },
+    { id: "sauce", label: "Sauce" }
+  ],
+  ingredients: [
+    { key: "pasta",    comp: "pasta", name: "Dry fettuccine",   us: { qty: 24, unit: "oz" },     metric: { qty: 680, unit: "g" } },
+
+    { key: "butter",   comp: "sauce", name: "Butter",           us: { qty: 1, unit: "cup" },     metric: { qty: 227, unit: "g" }, note: "2 sticks" },
+    { key: "cream",    comp: "sauce", name: "Heavy cream",      us: { qty: 1.5, unit: "cups" },  metric: { qty: 355, unit: "ml" }, note: "¾ pint" },
+    { key: "garlicsalt", comp: "sauce", name: "Garlic salt",    scalable: false, us: { qty: 0, unit: "a pinch" }, metric: { qty: 0, unit: "a pinch" } },
+    { key: "salt",     comp: "sauce", name: "Salt",             scalable: false, us: { qty: 0, unit: "to taste" }, metric: { qty: 0, unit: "to taste" } },
+    { key: "pepper",   comp: "sauce", name: "Black pepper",     scalable: false, us: { qty: 0, unit: "to taste" }, metric: { qty: 0, unit: "to taste" } },
+    { key: "romano",   comp: "sauce", name: "Romano cheese, grated",   us: { qty: 0.75, unit: "cup" }, metric: { qty: 75, unit: "g" } },
+    { key: "parmesan", comp: "sauce", name: "Parmesan cheese, grated", us: { qty: 0.5, unit: "cup" },  metric: { qty: 50, unit: "g" } }
+  ],
+  steps: [
+    { comp: "pasta", text: "Bring a large pot of lightly salted water to a rolling boil.",
+      detail: "Fill a large pot with lightly salted water and bring it to a rolling boil.",
+      uses: [], mins: 12 },
+    { comp: "pasta", text: "Cook the fettuccine about 8 min, until tender but firm to the bite. Drain.",
+      detail: "Cook the fettuccine at a boil until tender yet firm to the bite, about 8 minutes, then drain.",
+      tip: "Scoop out a mug of the pasta water before you drain. A splash loosens the sauce if it gets too thick.",
+      uses: ["pasta"], mins: 8 },
+
+    { comp: "sauce", text: "While the pasta cooks: melt the butter into the cream over low heat; season.",
+      detail: "Heat the butter and cream in a large saucepan over low heat until the butter has melted. Add the garlic salt, salt and black pepper.",
+      uses: ["butter","cream","garlicsalt","salt","pepper"], mins: 4 },
+    { comp: "sauce", text: "Turn up to medium; stir in the Romano and Parmesan until melted and thickened.",
+      detail: "Increase the heat to medium and stir in the Romano and Parmesan until they have melted and the sauce has thickened.",
+      uses: ["romano","parmesan"], mins: 3 },
+    { comp: "sauce", text: "Toss the drained pasta in the sauce until coated. Serve at once.",
+      detail: "Add the cooked pasta to the sauce and toss until thoroughly coated. Serve immediately.",
+      uses: [], mins: 2 }
+  ],
+  notes: [
+    "The source's 30 minutes holds up: the sauce comes together while the water boils and the pasta cooks.",
+    "Very rich: two sticks of butter for six servings. A common complaint in the reviews is that a whole cup of butter doesn't stay mixed in when reheated, so plenty of cooks use less.",
+    "Good mix-ins: sautéed chicken, shrimp, sliced Italian sausage, peas, broccoli or mushrooms. Reviewers also serve it with salad, garlic bread or grilled chicken.",
+    "Store leftovers in an airtight container up to 3 days. Reheat gently in the microwave or on the stove, with a splash of hot water if it's tight."
+  ]
+}
+,
+{
+  id: "sukiyaki-justonecookbook",
+  title: "Sukiyaki (すき焼き)",
+  source: { site: "Just One Cookbook", url: "https://www.justonecookbook.com/sukiyaki/", author: "Namiko Hirasawa Chen" },
+  cuisine: "Japanese", tags: ["beef", "hot pot", "tofu", "mushroom", "tableside", "winter"],
+  servings: { base: 2, unit: "servings", min: 1, max: 8 },
+  time: { active: 22, passive: 8, cook: 24 },
+  claimed: 30,
+  components: [
+    { id: "dashi",  label: "Kombu dashi" },
+    { id: "sauce",  label: "Sukiyaki sauce" },
+    { id: "prep",   label: "Prep the platter" },
+    { id: "table",  label: "At the table" },
+    { id: "shime",  label: "Finish (shime)", optional: true }
+  ],
+  ingredients: [
+    { key: "water",    comp: "dashi", name: "Water",              us: { qty: 2, unit: "cups" },   metric: { qty: 480, unit: "ml" }, note: "makes more dashi than you'll need" },
+    { key: "kombu",    comp: "dashi", name: "Kombu (dried kelp)", scalable: false, us: { qty: 1, unit: "piece" }, metric: { qty: 1, unit: "piece" }, note: "2 × 2 in / 5 × 5 cm, about 5 g" },
+
+    { key: "sake",     comp: "sauce", name: "Sake",               us: { qty: 0.5, unit: "cup" },  metric: { qty: 120, unit: "ml" } },
+    { key: "mirin",    comp: "sauce", name: "Mirin",              us: { qty: 0.5, unit: "cup" },  metric: { qty: 120, unit: "ml" } },
+    { key: "sugar",    comp: "sauce", name: "Sugar",              us: { qty: 3, unit: "Tbsp" },   metric: { qty: 36, unit: "g" } },
+    { key: "soy",      comp: "sauce", name: "Soy sauce",          us: { qty: 0.5, unit: "cup" },  metric: { qty: 120, unit: "ml" } },
+
+    { key: "napa",     comp: "prep", name: "Napa cabbage",        us: { qty: 12, unit: "oz" },    metric: { qty: 340, unit: "g" }, note: "about 4 leaves" },
+    { key: "shungiku", comp: "prep", name: "Shungiku (chrysanthemum greens)", us: { qty: 3.5, unit: "oz" }, metric: { qty: 100, unit: "g" }, note: "about ¼ bunch" },
+    { key: "negi",     comp: "prep", name: "Tokyo negi (long green onion)", us: { qty: 1, unit: "" }, metric: { qty: 1, unit: "" }, note: "white part only; or 1 leek or 4 green onions" },
+    { key: "gobo",     comp: "prep", name: "Gobo (burdock root)", us: { qty: 1.6, unit: "oz" },   metric: { qty: 45, unit: "g" }, note: "about 6 in / 15 cm" },
+    { key: "onion",    comp: "prep", name: "Yellow onion",        us: { qty: 0.5, unit: "" },     metric: { qty: 0.5, unit: "" } },
+    { key: "enoki",    comp: "prep", name: "Enoki mushrooms",     optional: true, us: { qty: 1.75, unit: "oz" }, metric: { qty: 50, unit: "g" }, note: "½ package; or other mushrooms" },
+    { key: "maitake",  comp: "prep", name: "Maitake mushrooms",   optional: true, us: { qty: 1.75, unit: "oz" }, metric: { qty: 50, unit: "g" }, note: "½ package; or other mushrooms" },
+    { key: "shiitake", comp: "prep", name: "Shiitake mushrooms",  optional: true, us: { qty: 2, unit: "" },      metric: { qty: 2, unit: "" } },
+    { key: "tofu",     comp: "prep", name: "Broiled tofu (yaki dofu)", us: { qty: 4.5, unit: "oz" }, metric: { qty: 128, unit: "g" }, note: "½ package; or medium-firm tofu" },
+    { key: "carrot",   comp: "prep", name: "Carrot",              optional: true, us: { qty: 1.5, unit: "in" }, metric: { qty: 4, unit: "cm" }, note: "for colour" },
+    { key: "shirataki",comp: "prep", name: "Shirataki noodles",   us: { qty: 3.5, unit: "oz" },   metric: { qty: 100, unit: "g" }, note: "½ package; or cellophane noodles" },
+    { key: "beef",     comp: "prep", name: "Thinly sliced beef",  us: { qty: 0.5, unit: "lb" },   metric: { qty: 225, unit: "g" }, note: "well-marbled, such as ribeye" },
+
+    { key: "oil",      comp: "table", name: "Neutral oil, or beef suet", us: { qty: 1, unit: "Tbsp" }, metric: { qty: 15, unit: "ml" } },
+    { key: "eggs",     comp: "table", name: "Large eggs",         optional: true, us: { qty: 2, unit: "" }, metric: { qty: 2, unit: "" }, note: "pasteurized, for dipping" },
+
+    { key: "udon",     comp: "shime", name: "Udon noodles",       optional: true, us: { qty: 1, unit: "serving" }, metric: { qty: 1, unit: "serving" }, note: "cooked and drained" }
+  ],
+  steps: [
+    { comp: "dashi", text: "Steep the kombu in the water at least 30 min, or overnight.",
+      detail: "Put the water and kombu in a measuring cup or pitcher and set it aside to cold-brew for at least 30 minutes, or make it ahead and leave it up to overnight.",
+      tip: "Start this first and prep everything else while it steeps. You'll use it to dilute the pot as it gets salty.",
+      uses: ["water","kombu"], mins: 30, passive: true },
+
+    { comp: "sauce", text: "Boil the sake and mirin, then simmer about 1 min to cook off the alcohol.",
+      detail: "Combine the sake and mirin in a small saucepan. Bring to a boil, then reduce to a simmer for a minute or so to let the alcohol evaporate.",
+      uses: ["sake","mirin"], mins: 3 },
+    { comp: "sauce", text: "Add the sugar and soy sauce; boil again until the sugar dissolves, then turn off.",
+      detail: "Add the sugar and soy sauce and stir. Bring it back to a boil; once the sugar has completely dissolved, turn off the heat. Pour it into a pitcher and take the sauce and the dashi to the table.",
+      tip: "The sauce keeps a month in the fridge, so it can be made well ahead.",
+      uses: ["sugar","soy"], mins: 2 },
+
+    { comp: "prep", text: "Cut the napa cabbage 2 in / 5 cm wide, then split the thick white parts.",
+      detail: "Cut the cabbage leaves into pieces 2 inches (5 cm) wide, then cut the pieces in half or thirds down through the thick white centre.",
+      uses: ["napa"], mins: 3 },
+    { comp: "prep", text: "Cut the shungiku 2 in / 5 cm long; slice the negi diagonally ½ in / 1.3 cm thick.",
+      detail: "Cut the shungiku into 2-inch (5 cm) lengths. Slice the white part of the negi diagonally into ½-inch (1.3 cm) pieces.",
+      uses: ["shungiku","negi"], mins: 2 },
+    { comp: "prep", text: "Scrape the gobo, shave it into thin strips, and soak 5 min.",
+      detail: "Scrape the skin off the gobo with the back of a knife, then shave it into very thin strips with a vegetable peeler. Soak the strips in water for 5 minutes, changing the water once, and drain well.",
+      tip: "Scrape, don't peel: the gobo's flavour is just under the skin.",
+      uses: ["gobo"], mins: 7 },
+    { comp: "prep", text: "Slice the onion ½ in / 1.3 cm; trim and separate the mushrooms; stem the shiitake.",
+      detail: "Cut the onion widthwise into ½-inch (1.3 cm) slices. Cut off the bottom of the enoki and tear it into small clusters. Trim the root end of the maitake and split it into 2 clusters. Cut the stems off the shiitake; if you like, cut a decorative cross into the caps.",
+      uses: ["onion","enoki","maitake","shiitake"], mins: 4 },
+    { comp: "prep", text: "Cut the tofu into pieces; slice the carrot into rounds, if using.",
+      detail: "Cut the broiled tofu into smaller pieces. If using the carrot, slice it into ¼-inch (6 mm) rounds; a vegetable cutter makes them into flowers.",
+      uses: ["tofu","carrot"], mins: 2 },
+    { comp: "prep", text: "Rinse and halve the shirataki; boil 2 min to remove the smell, then drain.",
+      detail: "Rinse and drain the shirataki and cut the noodles in half. Add them to boiling water; once it's boiling again, cook for 2 minutes, then drain.",
+      uses: ["shirataki"], mins: 4 },
+    { comp: "prep", text: "Arrange everything on a platter with the beef.",
+      detail: "Put the beef and all the prepared ingredients on a large platter for the table. Give everyone a medium bowl for food from the pot.",
+      uses: ["beef"], mins: 2 },
+
+    { comp: "table", text: "Heat the pot over medium; add the oil, then just enough sauce to cover the bottom.",
+      detail: "Heat a cast-iron sukiyaki pot (or any pot) over medium heat, ideally on a portable burner at the table. When hot, add the oil or suet, then pour in barely enough sauce to cover the bottom, about ⅛–¼ inch (3–6 mm).",
+      uses: ["oil"], mins: 2 },
+    { comp: "table", text: "Cook a few slices of beef, flipping once. Eat them now, or leave them in the pot.",
+      detail: "Lay a few slices of beef in the pot. When the underside is cooked, flip and cook the other side. Eat some or all of this first round of sweet, caramelised beef straight away; it's at its best now.",
+      tip: "The Japanese way is to dip each bite in beaten raw egg. Outside Japan, use pasteurized eggs only.",
+      uses: ["eggs"], mins: 2 },
+    { comp: "table", text: "Add vegetables, tofu, mushrooms and shirataki; sauce a third of the way up; simmer until cooked.",
+      detail: "Add some of the vegetables, tofu, mushrooms and shirataki. Pour in sauce to come about a third of the way up the ingredients. Bring to a gentle simmer, then turn the heat down and simmer until cooked through. Add more beef now if you like; it cooks fast.",
+      tip: "Taste as you go. Too salty? Drizzle in some dashi or water. Not dipping in egg? Dilute with a little dashi from the start.",
+      uses: [], mins: 10 },
+    { comp: "table", text: "Serve into bowls, then cook the next round with what's left.",
+      detail: "Transfer cooked food to the bowls and eat. When the pot is nearly empty, add more ingredients and repeat, adjusting the seasoning each time with dashi or a few drops of sauce. A third round finishes anything left.",
+      tip: "Run out of sauce? Season the broth with soy sauce and sugar. Out of dashi? Use water.",
+      uses: [] },
+
+    { comp: "shime", text: "Add the cooked udon to the leftover broth and heat through.",
+      detail: "When most of the ingredients are gone, add the cooked udon to the broth left in the pot, heat through and eat.",
+      uses: ["udon"], mins: 3 }
+  ],
+  notes: [
+    "The source's 30 minutes leaves out the kombu dashi's 30-minute steep. Started first, it mostly overlaps with prep, but it still sets the pace: closer to 55 minutes. Make the dashi the night before and the sauce ahead and you're at the table in about 35.",
+    "Portions are flexible. The source uses a whole package of tofu (double this) because they love it. For vegetarian sukiyaki, skip the beef and add more tofu, mushrooms and vegetables.",
+    "Cooked at the table on a portable gas burner, traditionally in a cast-iron sukiyaki pot, but any pot works.",
+    "Leftovers keep 3 days in the fridge or a month in the freezer; take the tofu out before freezing. Leftover dashi keeps 4–5 days in the fridge (use it for miso soup), and the sauce a month."
+  ]
+}
 ];

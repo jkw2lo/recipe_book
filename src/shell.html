@@ -752,7 +752,7 @@ const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const hasTag = (r, ...want) => (r.tags || []).some(t => want.includes(fold(t)));
 const CATEGORIES = [
   { id:"drinks",    label:"Drinks",          test: r => hasTag(r, "drink", "drinks", "tea", "coffee", "smoothie", "cocktail", "cheong") },
-  { id:"soups",     label:"Soups & stews",   test: r => hasTag(r, "soup", "stew", "braise", "broth") },
+  { id:"soups",     label:"Soups & stews",   test: r => hasTag(r, "soup", "stew", "braise", "broth", "hot pot", "hotpot", "nabe") },
   { id:"noodles",   label:"Noodles & pasta", test: r => hasTag(r, "noodles", "udon", "soba", "ramen", "pasta") },
   { id:"rice",      label:"Rice",            test: r => hasTag(r, "rice", "sticky rice", "glutinous rice", "rice cakes") },
   { id:"baked",     label:"Baked",           test: r => hasTag(r, "baking", "baked", "oven") ||
@@ -1745,7 +1745,10 @@ const CANON = {
   'glutinous rice':'glutinous_rice','sweet rice flour':'glutinous_rice_flour','dark soy sauce':'dark_soy_sauce',
   'chicken stock':'chicken_stock','scallions':'scallion','cilantro':'cilantro','fish sauce':'fish_sauce',
   'asian chives':'chives','korean hot pepper flakes':'gochugaru','toasted sesame seeds':'sesame_seeds',
-  'potatoes':'potato','light soy sauce':'soy_sauce','minced garlic':'garlic','green chili peppers':'green_chili','corn syrup':'corn_syrup',
+  'potatoes':'potato','light soy sauce':'soy_sauce',
+  'napa cabbage':'napa_cabbage','tokyo negi':'negi','gobo':'burdock','enoki mushrooms':'enoki',
+  'maitake mushrooms':'maitake','broiled tofu':'tofu','shirataki noodles':'shirataki',
+  'thinly sliced beef':'sliced_beef','dry fettuccine':'dried_pasta','romano cheese':'romano','parmesan cheese':'parmesan','minced garlic':'garlic','green chili peppers':'green_chili','corn syrup':'corn_syrup',
   'korean rice cakes':'rice_cake','korean fish cakes':'eomuk','korean soup stock':'dashi','raw sugar':'sugar',
   'english cucumber':'cucumber'
 };
@@ -1789,6 +1792,14 @@ const NEW_INGREDIENTS = {
   // fresh
   chicken_thigh:  { name:"Chicken Thigh", category:"Protein", subcategory:"Chicken", side:"fresh", substitutes:["chicken_breast"] },
   chicken_wings:  { name:"Chicken Wings", category:"Protein", subcategory:"Chicken", side:"fresh", substitutes:["chicken_thigh"] },
+  napa_cabbage:   { name:"Napa Cabbage", category:"Produce", subcategory:"Leafy Greens", side:"fresh", substitutes:["cabbage"] },
+  shungiku:       { name:"Shungiku (Chrysanthemum Greens)", category:"Produce", subcategory:"Leafy Greens", side:"fresh", substitutes:["spinach"] },
+  negi:           { name:"Tokyo Negi (Long Green Onion)", category:"Produce", subcategory:"Peppers & Aromatics", side:"fresh", substitutes:["leek","scallion"] },
+  burdock:        { name:"Gobo (Burdock Root)", category:"Produce", subcategory:"Roots", side:"fresh" },
+  maitake:        { name:"Maitake Mushroom", category:"Produce", subcategory:"Mushrooms", side:"fresh", substitutes:["shimeji","oyster_mushroom"] },
+  shirataki:      { name:"Shirataki Noodles", category:"Japanese", subcategory:"Refrigerated", side:"fresh" },
+  parmesan:       { name:"Parmesan", category:"Dairy & Eggs", subcategory:"Cheese", side:"fresh", substitutes:["romano"] },
+  romano:         { name:"Pecorino Romano", category:"Dairy & Eggs", subcategory:"Cheese", side:"fresh", substitutes:["parmesan"] },
   inari_age:      { name:"Inari Age (Seasoned Fried Tofu Pouch)", category:"Protein", subcategory:"Tofu & Prepared", side:"fresh", substitutes:["tofu_puff"] },
   narutomaki:     { name:"Narutomaki (Fish Cake)", category:"Protein", subcategory:"Seafood", side:"fresh", substitutes:["fish_balls"] },
   leek:           { name:"Leek", category:"Produce", subcategory:"Peppers & Aromatics", side:"fresh" },
@@ -1838,6 +1849,7 @@ const NEW_INGREDIENTS = {
   kansui:         { name:"Kansui (Alkaline Water)", category:"Chinese", subcategory:"Sauces & Condiments", side:"pantry" },
   espresso_powder:{ name:"Espresso Powder", category:"Baking", subcategory:"Sweeteners & Flavor", side:"pantry" },
   milk_powder:    { name:"Skim Milk Powder", category:"Dairy & Fats", subcategory:"Milk & Cream", side:"pantry" },
+  garlic_salt:    { name:"Garlic Salt", category:"Essentials", subcategory:"Seasonings", side:"pantry", substitutes:["garlic_powder","salt"] },
   black_sesame_seeds:{ name:"Black Sesame Seeds", category:"General Asian", subcategory:"Oils & Seeds", side:"pantry" },
   thai_tea_leaves:{ name:"Thai Tea Leaves (Cha Thai Mix)", category:"General Asian", subcategory:"Rice, Noodles & Cans", side:"pantry", substitutes:["black_tea"] },
   sweetened_condensed_milk:{ name:"Sweetened Condensed Milk", category:"Dairy & Fats", subcategory:"Milk & Cream", side:"pantry" },
