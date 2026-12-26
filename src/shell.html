@@ -435,6 +435,47 @@ mark { background:var(--accent-soft); color:var(--accent); padding:0 .0625rem; b
   border-radius:.5rem; padding:.625rem .75rem .625rem 1rem; margin:.5rem 0 .875rem; }
 .tl-serve .tl-t { color:inherit; }
 
+/* the chart: a column per recipe, time running down. It scrolls inside itself so the
+   recipe names and the times stay in view. */
+.ohead { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin:1.25rem 0 .625rem; }
+.ohead h4 { margin:0; }
+.gkey { font-size:.7813rem; color:var(--ink-3); display:flex; gap:1rem; flex-wrap:wrap; margin:0 0 .625rem; }
+.gkey i { display:inline-block; width:1.125rem; height:.75rem; border-radius:.1875rem; margin-right:.375rem; vertical-align:-.0625rem; --dc:var(--ink-3); }
+.gantt { position:relative; overflow:auto; max-height:max(24rem, calc(100vh - 7rem)); border:1px solid var(--line); border-radius:var(--radius);
+  background:var(--card); display:grid; column-gap:.375rem; padding-right:.375rem; overscroll-behavior:contain; }
+.g-name { position:sticky; top:0; z-index:5; background:var(--card); border-bottom:.1875rem solid var(--dc); padding:.625rem .25rem .4375rem;
+  font-weight:650; font-size:.8438rem; line-height:1.3; color:var(--dc); }
+.g-corner { position:sticky; top:0; left:0; z-index:7; background:var(--card); }
+.g-top { position:sticky; top:0; z-index:5; background:var(--card); }
+.g-side { position:sticky; left:0; z-index:4; background:var(--card); }
+.g-time { position:sticky; left:0; z-index:4; font-size:.75rem; font-variant-numeric:tabular-nums; color:var(--ink-2); padding:.1875rem .25rem 0 .5rem; white-space:nowrap; align-self:start; }
+.g-free { position:sticky; left:0; z-index:4; font-size:.7188rem; line-height:1.25; color:var(--passive); padding:1.5rem .25rem .375rem .5rem; align-self:end; }
+.g-rule { border-top:1px solid var(--line); pointer-events:none; }
+.g-thread { justify-self:center; width:2px; background:var(--dc); opacity:.3; }
+.gb { --tint:color-mix(in srgb, var(--dc) 15%, #fff); position:relative; z-index:1; min-width:0; margin:1px 0; border-radius:.375rem; padding:.3125rem .4375rem; font-size:.7813rem; line-height:1.35; cursor:pointer;
+  background:var(--tint); border-left:.1875rem solid var(--dc); }
+.gb.wait, .gkey .wait { background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--dc) 13%, #fff) 0 .3125rem, color-mix(in srgb, var(--dc) 5%, #fff) .3125rem .625rem); }
+.gkey .hand { background:color-mix(in srgb, var(--dc) 45%, #fff); }
+.gb.wait { border-left-style:dotted; color:var(--ink-2); }
+.gb.tail { margin-top:-1px; border-top-left-radius:0; border-top-right-radius:0; }
+.gb.over { z-index:2; }
+.gb.label { background:none; border-color:transparent; }
+.gb.heat { padding:0; width:.3125rem; justify-self:end; border:0; z-index:3; background:var(--dc); opacity:.55; }
+.gb.cur { outline:2px solid var(--dc); outline-offset:-1px; }
+.gb.done { border-left-color:color-mix(in srgb, var(--dc) 40%, #fff); }
+.gb.done:not(.wait):not(.label):not(.heat) { background:color-mix(in srgb, var(--dc) 6%, #fff); }
+.gb.done > * { opacity:.45; }
+.gb.done .g-x { text-decoration:line-through; }
+.gb .tl-ck { float:right; margin:0 0 .125rem .25rem; width:1.25rem; height:1.25rem; background:#fff; }
+.gb .tl-ck[aria-pressed="true"] { background:var(--dc); }
+.gb .tbtn, html.tablet .gb .tbtn { margin:.25rem 0 0; display:block; background:#fff; }
+.g-back { display:block; font-size:.7188rem; color:var(--passive); margin-top:.125rem; }
+.g-row { position:sticky; left:0; z-index:3; background:var(--accent-soft); color:var(--accent); font-weight:600; font-size:.8438rem; padding:.5rem; margin:.25rem 0; }
+.g-row.day { background:none; color:var(--ink); }
+.g-row span { position:sticky; left:.5rem; }
+/* the chart gets all the width there is */
+html.split .side > #menu.wide, html.tablet .side > #menu.wide { max-width:none; }
+
 /* the card: fields beside the preview when there's room */
 #menu { container-type:inline-size; }
 .mcols { display:grid; gap:1.25rem; }
@@ -500,6 +541,8 @@ html.guesting :is(#timers, .expand) { display:none !important; }
   html.tablet .tl-t, html.tablet .tl-d, html.tablet .tl-n { font-size:.875rem; }
   html.tablet .tl-x { font-size:1rem; }
   html.tablet .now-x { font-size:1.3125rem; }
+  html.tablet .gb { font-size:.875rem; }
+  html.tablet .g-time { font-size:.8125rem; }
   html.tablet .now-acts .tbtn { min-height:2.75rem; margin:0; }
   html.tablet .mwords summary { padding:.75rem 0; font-size:.9375rem; }
 }
@@ -875,7 +918,7 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
 
 /* ---------------- storage ---------------- */
 const LS = "recipebook.v2";
-let store = { units:"us", mode:"full", sort:"name", textSize:1, split:0.5, collapsed:false, hideHello:false, tablet:null, favs:[], hidden:[], servings:{}, pans:{}, mynotes:{}, done:{}, timers:[], custom:[], menus:[], menuId:null, log:[] };
+let store = { units:"us", mode:"full", sort:"name", textSize:1, split:0.5, collapsed:false, hideHello:false, tablet:null, favs:[], hidden:[], servings:{}, pans:{}, mynotes:{}, done:{}, timers:[], custom:[], menus:[], menuId:null, menuView:null, log:[] };
 try { Object.assign(store, JSON.parse(localStorage.getItem(LS) || "{}")); } catch(e) { console.warn("prefs read failed", e); }
 const save = () => {
   try { localStorage.setItem(LS, JSON.stringify(store)); } catch(e) { console.warn("prefs write failed", e); }
@@ -2908,6 +2951,7 @@ function tryPlan(dishes, margin) {
         it.start = it.handsEnd = Math.min(it.start, find(x.d, prev.i).end);
         it.end = it.start + k.free;
         x.at[k.i].start = it.start;
+        find(x.d, prev.i).until = it.start;   // so the step before it hands over then, not later
       }
     });
   });
@@ -3018,12 +3062,26 @@ function renderMenu() {
   document.querySelectorAll("#m-tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tab === menuTab)));
   $("m-wake").classList.toggle("hidden", !WAKE_OK || menuTab !== "cook");
   const empty = !menuDishes(m).length;
+  const was = document.querySelector("#m-body .gantt"), kept = was && [was.scrollTop, was.scrollLeft];
   $("m-body").innerHTML = empty
     ? '<div class="empty"><p><b>Nothing on this menu yet.</b></p><p>Press <b>＋ Menu</b> on the recipes you want to serve. ' +
       'Then <i>Cook</i> gives you one order for all of them, and <i>Menu card</i> dresses it up like a restaurant’s.</p>' +
       (isDesk() ? "" : '<p><button class="dl" data-m="browse">Browse recipes</button></p>') + "</div>"
     : menuTab === "cook" ? cookHTML(m) : menuTab === "card" ? cardHTML(m) : dishesHTML(m);
   if (menuTab === "card" && !empty) renderCard();
+  const g = document.querySelector("#m-body .gantt");
+  $("menu").classList.toggle("wide", !!g);
+  if (g && kept) { g.scrollTop = kept[0]; g.scrollLeft = kept[1]; }
+  if (g && (follow || (!kept && m.done.length))) followChart(g);
+  follow = false;
+}
+// Bring the step you're on into view, inside the chart only: the page itself stays put.
+let follow = false;
+function followChart(g) {
+  const c = g.querySelector(".gb.cur"); if (!c || !g.scrollTo) return;
+  const side = g.firstElementChild.offsetWidth;
+  const left = c.offsetLeft < g.scrollLeft + side || c.offsetLeft + c.offsetWidth > g.scrollLeft + g.clientWidth ? c.offsetLeft - side - 8 : g.scrollLeft;
+  g.scrollTo({ top: Math.max(0, c.offsetTop - g.clientHeight / 3), left });
 }
 
 /* ---- dishes ---- */
@@ -3112,12 +3170,26 @@ function cookHTML(m) {
     '<div class="dl-row mtools">' + (now ? '<button class="dl" data-m="retime" title="Move the whole plan so the next step is due now">⏱ I’m doing this step now</button>' : "") +
     (m.done.length && now ? '<button class="dl" data-m="reset">Start over</button>' : "") + "</div>";
 
-  // The whole order. Serving times and long gaps are rows of their own.
+  const chart = menuView() === "chart";
+  html += '<div class="ohead"><h4>The whole order</h4><div class="seg" id="m-view" role="group" aria-label="Show the order as">' +
+    [["chart", "Columns"], ["list", "List"]].map(([v, l]) => '<button data-view="' + v + '" aria-pressed="' + ((v === "chart") === chart) + '">' + l + "</button>").join("") + "</div></div>";
+  const x = { dishes, plan, now, isDone, head };
+  return html + (chart ? chartHTML(x) : listHTML(x));
+}
+// Columns need some width, so a phone starts on the list; either way your choice sticks.
+function menuView() {
+  if (store.menuView === "chart" || store.menuView === "list") return store.menuView;
+  return typeof window.matchMedia === "function" && window.matchMedia("(max-width: 599px)").matches ? "list" : "chart";
+}
+const serveText = (dishes, due) => "🍽 Serve " + dishes.filter(x => x.due === due).map(x => esc(splitTitle(x.r.title)[0])).join(", ");
+const duesOf = dishes => [...new Set(dishes.map(x => x.due))].sort((a, b) => a - b);
+
+// One step after another. Serving times and long gaps are rows of their own.
+function listHTML({ dishes, plan, now, isDone, head }) {
   const rows = [], days = plan.start < 0;
   let day = null, busy = plan.start;
-  const dues = [...new Set(dishes.map(x => x.due))].sort((a, b) => a - b);
-  const serve = due => '<li class="tl-serve"><span class="tl-t">' + clockOf(due) + "</span><span>🍽 Serve " +
-    dishes.filter(x => x.due === due).map(x => esc(splitTitle(x.r.title)[0])).join(", ") + "</span></li>";
+  const dues = duesOf(dishes);
+  const serve = due => '<li class="tl-serve"><span class="tl-t">' + clockOf(due) + "</span><span>" + serveText(dishes, due) + "</span></li>";
   plan.items.forEach(t => {
     while (dues.length && dues[0] <= t.start && dishes[t.d].due !== dues[0]) rows.push(serve(dues.shift()));
     if (days && dayOf(t.start) !== day) { day = dayOf(t.start); rows.push('<li class="tl-day">' + day + "</li>"); }
@@ -3129,7 +3201,75 @@ function cookHTML(m) {
       "<div>" + head(t) + '<div class="tl-x">' + esc(stepText(r, t.s)) + stepTimer(r, t) + "</div>" + stepAmounts(r, t.s) + stepAfter(t) + "</div></li>");
   });
   dues.forEach(d => rows.push(serve(d)));
-  return html + '<h4>The whole order</h4><ol class="tline">' + rows.join("") + "</ol>";
+  return '<ol class="tline">' + rows.join("") + "</ol>";
+}
+
+/* A column per recipe, time running down. Two hands-on steps never overlap, so every
+   one gets a band of its own, as tall as its words need: the chart shows order and
+   overlap faithfully and squeezes long waits, rather than drawing minutes to scale.
+   Every moment something starts or stops is a grid line. Things that take no time (a
+   0-minute step, "Serve", a new day) get a row of their own at that moment. */
+function chartHTML({ dishes, plan, now, isDone }) {
+  const items = plan.items, dues = duesOf(dishes);
+  const stop = t => t.s.passive ? Math.max(t.until, t.end) : t.end;   // waiting lasts until you're back
+  const times = [...new Set([...items.flatMap(t => [t.start, t.handsEnd, stop(t)]), ...dues])].sort((a, b) => a - b);
+  const first = {}, last = {}, own = new Map(), full = [], sizes = ["auto"];   // row 1 is the names
+  let line = 2, day = null;
+  times.forEach((at, n) => {
+    if (n) { sizes.push("minmax(" + Math.min(4, Math.max(.25, (at - times[n - 1]) * .12)).toFixed(2) + "rem, auto)"); line++; }
+    first[at] = line;
+    const extra = () => { sizes.push("auto"); return line++; };
+    items.filter(t => t.start === at && stop(t) === at).forEach(t => own.set(t, extra()));
+    if (dues.includes(at)) full.push([extra(), "", clockOf(at) + " · " + serveText(dishes, at)]);
+    if (plan.start < 0 && dayOf(at) !== day && at < dues[dues.length - 1]) { day = dayOf(at); full.push([extra(), " day", day]); }
+    last[at] = line;
+  });
+  const cell = (col, a, b, cls, inner, attrs) => '<div class="' + cls + '" style="grid-area:' + a + "/" + col + "/" + b + "/" + (Number(col) + 1) + (attrs || '"') + ">" + inner + "</div>";
+  const wide = (a, b, cls, inner) => '<div class="' + cls + '" style="grid-area:' + a + "/1/" + b + '/-1">' + inner + "</div>";
+  const out = ['<div class="g-corner" style="grid-area:1/1"></div>', '<div class="g-top" style="grid-area:1/1/2/-1"></div>', '<div class="g-side" style="grid-area:2/1/' + line + '/2"></div>'];
+  dishes.forEach((x, d) => {
+    const mine = items.filter(t => t.d === d), dc = ";--dc:" + colourOf(d) + '"';
+    out.push(cell(d + 2, 1, 2, "g-name", esc(splitTitle(x.r.title)[0]), dc));
+    out.push(cell(d + 2, last[mine[0].start], first[x.due], "g-thread", "", dc));
+  });
+  full.forEach(([row, cls, text]) => out.push(wide(row, row + 1, "g-row" + cls, "<span>" + text + "</span>")));
+
+  // Times down the side: whenever something starts. Long stretches with nothing to do say so.
+  const marks = [...new Set(items.map(t => t.start))].sort((a, b) => a - b), hands = items.filter(t => t.hands);
+  marks.forEach((at, n) => {
+    out.push(wide(last[at], last[at] + 1, "g-rule", ""));
+    out.push(cell(1, own.size && items.some(t => t.start === at && own.has(t)) ? first[at] : last[at], last[at] + 1, "g-time", clockOf(at)));
+    const next = n + 1 < marks.length ? marks[n + 1] : null;
+    const from = Math.max(at, ...hands.filter(t => t.start <= at).map(t => t.handsEnd));
+    if (next !== null && next - from >= 15 && first[next] > last[at])
+      out.push(cell(1, last[at], first[next], "g-free", "free " + fmtMins(next - from)));
+  });
+
+  items.forEach(t => {
+    const r = dishes[t.d].r, key = esc(stepKey(dishes, t)), on = isDone(t), col = t.d + 2;
+    const at = 'data-tl="' + key + '"', dc = ";--dc:" + colourOf(t.d) + '" ' + at;
+    const state = (on ? " done" : "") + (t === now ? " cur" : "");
+    const words = '<button class="tl-ck" aria-pressed="' + on + '" aria-label="Done: ' + esc(t.s.text) + '">✓</button><span class="g-x">' + esc(stepText(r, t.s)) + "</span>";
+    const back = t.free >= 5 ? '<span class="g-back">' + (t.pre ? "hot by " + clockOf(t.end) : t.s.passive || t.until <= t.end + 5 ? "until " + clockOf(t.until) : "ready " + clockOf(t.end)) + "</span>" : "";
+    if (own.has(t)) { out.push(cell(col, own.get(t), own.get(t) + 1, "gb" + state, words, dc)); return; }
+    if (!t.hands) {
+      // The oven can be switched on during the same recipe's wait; keep the words clear of it.
+      const a = last[t.start], b = first[stop(t)];
+      const over = items.find(o => o.d === t.d && o.pre && o.hands && o.start < stop(t) && o.handsEnd > t.start);
+      out.push(cell(col, a, b, "gb wait" + state, over ? "" : words + stepTimer(r, t) + back, dc));
+      if (over) {
+        const above = last[over.start] > a;
+        out.push(cell(col, above ? a : first[over.handsEnd], above ? last[over.start] : b, "gb label" + (on ? " done" : ""), words + stepTimer(r, t) + back, dc));
+      }
+      return;
+    }
+    const split = t.free && first[t.end] > last[t.handsEnd];
+    out.push(cell(col, last[t.start], first[t.handsEnd], "gb over" + state, words + (t.pre || !split ? stepTimer(r, t) + back : ""), dc));
+    if (split) out.push(t.pre ? cell(col, last[t.handsEnd], first[t.end], "gb heat" + (on ? " done" : ""), "", dc)
+                              : cell(col, last[t.handsEnd], first[t.end], "gb wait tail" + (on ? " done" : ""), stepTimer(r, t) + back, dc));
+  });
+  return '<p class="gkey"><span><i class="hand"></i>Needs your hands</span><span><i class="wait"></i>Looks after itself</span></p>' +
+    '<div class="gantt" tabindex="0" role="group" aria-label="Cooking order, a column per recipe" style="grid-template-columns:4.75rem repeat(' + dishes.length + ',minmax(8.75rem,1fr));grid-template-rows:' + sizes.join(" ") + '">' + out.join("") + "</div>";
 }
 
 /* ---- menu card ----
@@ -3286,6 +3426,7 @@ $("m-body").addEventListener("click", e => {
   const m = theMenu(), b = e.target.closest("button");
   if (b && b.classList.contains("tbtn")) { use("timer", { mins: Number(b.dataset.mins) }); addTimer(b.dataset.tlabel, Number(b.dataset.mins)); return; }
   if (jumpToCourse(e)) return;
+  if (b && b.dataset.view) { store.menuView = b.dataset.view; save(); renderMenu(); return; }
   if (b && b.dataset.serve) { m.serve = b.dataset.serve; save(); renderMenu(); return; }
   if (b && b.dataset.form) { cardForm = b.dataset.form; renderMenu(); return; }
   if (b && b.dataset.look) { m.look = b.dataset.look; save(); renderMenu(); return; }
@@ -3303,7 +3444,7 @@ $("m-body").addEventListener("click", e => {
       const { dishes, at, plan } = menuPlan(m), t = plan.items.find(t => !m.done.includes(stepKey(dishes, t)));
       if (!t) break;
       if (b.dataset.m === "done") {
-        markStep(m, stepKey(dishes, t), true);
+        follow = true; markStep(m, stepKey(dishes, t), true);
         const again = $("m-body").querySelector('[data-m="done"]'); if (again) again.focus({ preventScroll: true });
         break;
       }
@@ -3311,7 +3452,7 @@ $("m-body").addEventListener("click", e => {
       m.time = String(Math.floor(up / 60)).padStart(2, "0") + ":" + String(up % 60).padStart(2, "0");
       save(); renderMenu(); toast("Re-timed: on the table at " + clockOf(up) + "."); break;
     }
-    case "undo": m.done.pop(); save(); renderMenu(); break;
+    case "undo": follow = true; m.done.pop(); save(); renderMenu(); break;
     case "reset": m.done = []; save(); renderMenu(); break;
     case "print": $("book").innerHTML = paperHTML(cardData(m)); use("menu-print"); runPrint("print-book", cardData(m).t); break;
     case "share": shareMenu(); break;

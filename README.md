@@ -45,7 +45,8 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
     split into the minutes that need your hands and the minutes it runs by itself, so one dish's rising
     or baking is filled with another's chopping. It assumes one cook and one oven: dishes needing
     different heats take turns. The next step is shown large, with its amounts, a timer, what's going
-    on meanwhile, and a button to re-time everything if you're running late.
+    on meanwhile, and a button to re-time everything if you're running late. Below it is the whole
+    order, as columns (one per recipe, time running down, like a Gantt chart) or as a list.
   - *Menu card* sets the dishes like a restaurant's, in three looks, as a page to print or a phone menu
     to share by link. The menu is carried in the link itself; nothing is uploaded.
 - **Tablet mode.** One full-width screen at a time with the filters first: every button is at least

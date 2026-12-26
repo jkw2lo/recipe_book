@@ -76,8 +76,21 @@ t.eq(a.$("#menu").classList.contains("hidden"), false, "and closing that comes b
 
 t.section("cooking through it");
 a.click(a.$('#m-tabs [data-tab="cook"]'));
+const steps = ev("menuDishes(theMenu()).reduce((n, x) => n + x.r.steps.length, 0)");
+const keysOf = sel => new Set(a.$$(sel).map(x => x.dataset.tl)).size;
+t.eq(a.$$(".g-name").map(x => x.textContent).join(), "Tonkatsu,Oi Muchim,Matcha Cookies,Thai Iced Tea", "a column per recipe");
+t.eq(keysOf(".gantt [data-tl]"), steps, "with every step in it");
+t.eq(a.$$(".gantt .tl-ck").length, steps, "each to be crossed off once");
+const cols = a.$$(".gantt [data-tl]").map(x => x.dataset.tl.split(":")[0] + /\/(\d+)\//.exec(x.getAttribute("style"))[1]);
+t.eq(new Set(cols).size, 4, "and always in its own recipe's column");
+a.click(a.$(".gantt .gb"));
+t.eq(keysOf(".gb.done"), 1, "tapping a block crosses it off");
+a.click(a.$('[data-m="undo"]'));
+t.eq(a.$(".gantt").textContent.includes("Serve Tonkatsu"), true, "serving is marked");
+a.click(a.$('[data-view="list"]'));
+t.eq(a.$$(".gantt").length + " " + ev("store.menuView"), "0 list", "or as a list, which is remembered");
 const total = a.$$(".tl").length;
-t.eq(total, ev("menuDishes(theMenu()).reduce((n, x) => n + x.r.steps.length, 0)"), "every step is in the order");
+t.eq(total, steps, "every step is in the order");
 const first = a.$(".tl .tl-x").textContent;
 a.click(a.$('[data-m="done"]'));
 t.eq(a.$$(".tl.done").length + " " + a.$(".now-top").textContent.includes(total - 1 + " to go"), "1 true", "Done crosses it off and moves on");
