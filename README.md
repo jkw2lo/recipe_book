@@ -40,6 +40,12 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
 - **Quick filters.** One cuisine and one type at a time (Drinks, Soups & stews, Baked, Desserts,
   30 min or less…), combinable with each other and the search. Types come from the tags, so imported
   recipes fall into them too. The counts follow the search, and greyed-out pills would find nothing.
+- **Tablet mode.** One full-width screen at a time with the filters first: every button is at least
+  44px, the search field folds behind a button, and a bar with the count and the filters that are on
+  sticks to the top as you scroll. Going back from a recipe returns you to your place in the list. It
+  turns itself on for touch screens of tablet size; the *Tablet mode* button overrides that either way.
+- **Hide the greeting.** On a desktop, *Hide »* gives the list the whole window. Recipes still open
+  beside it, and the *Ideas* tab on the right edge brings the greeting back.
 - **Your activity.** Every recipe you open, search you settle on, and feature you use (timers,
   efficient view, scaling, printing…) is logged in this browser. *📊 My activity* turns it into a
   month, year or all-time review: recipes opened, cooking days, most opened, cuisines, types, time of
@@ -156,7 +162,7 @@ review's numbers against a fixed history.
 | `open` | `id`, `via` (list, search, idea, surprise, stats), `q` if found by search | a recipe opens; not again for the same recipe within 30 min |
 | `search` | `q`, `n` (results) | you pause on a search for 1.5 s, or open a result |
 | `filter` | `k` (cuisine, cat, tab, sort), `v` | a quick filter, tab or sort is chosen |
-| `use` | `f`, `id`, sometimes `mins` / `n` / `v` | a feature is used: `timer`, `step`, `scale`, `pan`, `units-metric`, `view-eff`, `note`, `fav`, `wake`, `pdf-recipe`, `pdf-book`, `export-json`, `export-picker`, `backup`, `import`, `remove`, `restore`, `shuffle`, `textsize`, `stats` |
+| `use` | `f`, `id`, sometimes `mins` / `n` / `v` | a feature is used: `timer`, `step`, `scale`, `pan`, `units-metric`, `view-eff`, `note`, `fav`, `wake`, `pdf-recipe`, `pdf-book`, `export-json`, `export-picker`, `backup`, `import`, `remove`, `restore`, `shuffle`, `textsize`, `tablet`, `stats` |
 
 *Export activity (JSON)* writes the log with a title for every recipe id, ready to analyse elsewhere.
 

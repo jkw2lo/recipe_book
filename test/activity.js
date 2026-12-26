@@ -83,6 +83,62 @@ t.eq(pill("cuisine", "Korean").querySelector("small").textContent,
 t.eq(pill("cat", "drinks").disabled, true, "and grey out what the search rules out");
 a.type(a.$("#q"), "");
 
+/* --------------------------------------------------------- tablet mode --- */
+t.section("tablet mode");
+const root = a.d.documentElement;
+t.eq(root.classList.contains("tablet"), false, "off unless it's a tablet");
+a.click(a.$("#tablet"));
+t.eq(root.classList.contains("tablet") + " " + ev("store.tablet"), "true true", "the button turns it on, and it's remembered");
+t.eq(a.$("#fbar b").textContent, all + " recipes", "the filter bar counts recipes");
+a.click(pill("cuisine", "Korean"));
+a.click(pill("cat", "drinks"));
+t.eq(a.$("#fbar b").textContent, "1 recipe", "and follows the filters");
+t.eq(a.$$("#fbar [data-qk]").map(b => b.textContent).join(), "Korean ✕,Drinks ✕", "naming the ones that are on");
+a.click(a.$('#fbar [data-qk="cat"]'));
+t.eq(cards().length, korean, "tapping one drops just that filter");
+a.click(a.$("#fbar .up"));
+t.eq(cards().length, korean, "the way back up to the filters changes nothing");
+a.click(pill("cat", "drinks"));
+a.click(a.$("#fbar [data-qclear]"));
+t.eq(cards().length, all, "Clear all drops both");
+a.click(a.$("#search-btn"));
+t.eq(root.classList.contains("searching"), true, "the search button unfolds the field");
+a.type(a.$("#q"), "gochugaru");
+a.click(a.$("#search-btn"));
+t.eq(a.$("#q").value + cards().length, all, "closing it drops the search, so nothing hidden narrows the list");
+a.click(a.$("#tablet"));
+t.eq(root.classList.contains("tablet") + " " + ev("store.tablet"), "false false", "and off again, also remembered");
+
+// jsdom has no matchMedia and a 0x0 screen: stand in for a few devices.
+const device = (touch, sw, sh) => {
+  const b = open({ beforeParse(w) {
+    w.matchMedia = q => ({ matches: q.includes("coarse") ? touch : Number(q.match(/min-width: (\d+)/)[1]) <= sw });
+    Object.defineProperty(w, "screen", { value: { width: sw, height: sh } });
+  } });
+  const c = b.d.documentElement.classList;
+  return { b, mode: c.contains("tablet") ? "tablet" : c.contains("split") ? "split" : "single" };
+};
+t.eq(device(true, 820, 1180).mode, "tablet", "an iPad starts in tablet mode");
+t.eq(device(true, 1180, 820).mode, "tablet", "either way up");
+t.eq(device(true, 390, 844).mode, "single", "a phone doesn't");
+t.eq(device(true, 844, 390).mode, "single", "even sideways");
+const desk = device(false, 1440, 900);
+t.eq(desk.mode, "split", "nor does a desktop");
+
+t.section("hiding the greeting");
+t.eq(desk.b.$("#add-panel").parentNode.id, "byo", "the import steps live beside the greeting");
+desk.b.click(desk.b.$("#hide-hello"));
+t.eq(desk.b.d.documentElement.classList.contains("solo") + " " + desk.b.w.eval("store.hideHello"), "true true", "hidden, and remembered");
+t.eq(desk.b.$("#add-panel").parentNode.id, "library", "the import steps move under the list, so they're still reachable");
+desk.b.click(desk.b.$("#add-toggle"));
+t.eq(desk.b.$("#add-panel").classList.contains("hidden"), false, "and Add a recipe opens them there");
+desk.b.click(desk.b.$(".card"));
+t.eq(desk.b.d.documentElement.classList.contains("solo"), false, "a recipe still opens beside the list");
+desk.b.click(desk.b.$("#back"));
+t.eq(desk.b.d.documentElement.classList.contains("solo"), true, "and closing it gives the list the window again");
+desk.b.click(desk.b.$("#show-hello"));
+t.eq(desk.b.d.documentElement.classList.contains("solo") + " " + desk.b.$("#add-panel").parentNode.id, "false byo", "the edge tab brings it all back");
+
 /* -------------------------------------------------------------- review --- */
 t.section("month / year in review");
 // A known history: March 2025 and two days in 2026.

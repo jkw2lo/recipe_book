@@ -232,7 +232,7 @@ html.split:not(.collapsed) #detail .tsize { display:none; }   /* the library's c
   .wrap { max-width:none; padding:0; }
   .toolbar, .top .sub, .controls, .back, .foot, .acts, .star, .rm, .dl, .dl-row,
   .danger, .wake, textarea, .saved, #toast-slot, .claimnote, #d-star, #timers, #welcome,
-  #export-panel, #backup-panel, #stats, .qf { display:none !important; }
+  #export-panel, #backup-panel, #stats, .qf, .modebtn { display:none !important; }
   /* the timer trigger prints as plain text */
   button.tbtn { border:0; background:none; padding:0; color:inherit; }
   h4 { margin:14px 0 6px; }
@@ -271,7 +271,7 @@ html.split:not(.collapsed) #detail .tsize { display:none; }   /* the library's c
    Screen-only so print keeps its own rules. */
 #welcome { display:none; }
 .back .d-only { display:none; }
-.divider, .collapse, .expand { display:none; }
+.divider, .collapse, .expand, .hide-hello, .search-btn, .fbar { display:none; }
 .divider { position:relative; cursor:col-resize; touch-action:none; background:var(--bg); }
 .divider::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:1px; background:var(--line); transition:background .12s, width .12s; }
 .divider:hover::before, .divider:focus-visible::before, html.resizing .divider::before { background:var(--accent); width:3px; margin-left:-1px; }
@@ -285,6 +285,11 @@ html.resizing, html.resizing * { cursor:col-resize !important; user-select:none 
   border:1px solid var(--line-2); border-left:0; border-radius:0 .625rem .625rem 0; background:var(--card); color:var(--ink-2);
   font:inherit; font-size:.8125rem; padding:.75rem .375rem; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,.06); }
 .expand span { writing-mode:vertical-rl; letter-spacing:.04em; }
+.expand.right { left:auto; right:0; border-left:1px solid var(--line-2); border-right:0; border-radius:.625rem 0 0 .625rem; }
+.modebtn { border:1px solid var(--line-2); background:var(--card); color:var(--ink-2); border-radius:.5rem;
+  font:inherit; font-size:.8125rem; padding:.3125rem .625rem; cursor:pointer; line-height:1.2; white-space:nowrap; }
+.modebtn:hover { border-color:var(--accent); color:var(--accent); }
+.modebtn[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:550; }
 .card.sel { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
 @media screen {
   html.split body { height:100vh; overflow:hidden; }
@@ -295,9 +300,9 @@ html.resizing, html.resizing * { cursor:col-resize !important; user-select:none 
   html.split #library { grid-column:1; overflow-y:auto; padding:1.25rem 1.75rem 4rem; }
   html.split .divider { display:block; grid-column:2; }
   html.split .collapse { display:inline-block; }
-  html.split.collapsed .wrap { grid-template-columns:0 0 minmax(0,1fr); }
-  html.split.collapsed #library, html.split.collapsed #library.hidden, html.split.collapsed .divider { display:none !important; }
-  html.split.collapsed .expand { display:flex; }
+  html.split.collapsed:not(.solo) .wrap { grid-template-columns:0 0 minmax(0,1fr); }
+  html.split.collapsed:not(.solo) :is(#library, .divider) { display:none !important; }
+  html.split.collapsed #expand { display:flex; }
   html.split.collapsed .side { padding-left:3.25rem; }
   /* openRecipe hides the library for mobile; on desktop it never leaves */
   html.split #library.hidden { display:block !important; }
@@ -307,6 +312,14 @@ html.resizing, html.resizing * { cursor:col-resize !important; user-select:none 
   html.split #welcome { display:flex; flex-direction:column; min-height:100%; }
   html.split .back .m-only { display:none; }
   html.split .back .d-only { display:inline; }
+
+  /* Greeting hidden and nothing open on the right (html.solo): the list takes the whole
+     window. Opening a recipe or the activity page brings the right half back. */
+  html.split .hide-hello { display:block; align-self:flex-end; }
+  html.split.solo .wrap { grid-template-columns:minmax(0,1fr); }
+  html.split.solo :is(.side, .divider, #collapse, #expand) { display:none !important; }
+  html.split.solo #library { display:block !important; padding-right:3.75rem; }
+  html.split.solo #show-hello { display:flex; }
 }
 
 .hello { flex:1 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -354,6 +367,7 @@ h2 .h-emo:last-child { animation-delay:.6s; }
 .pill:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
 .pill[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
 .pill[aria-pressed="true"] small { color:#f6dccd; }
+.pill[aria-pressed="true"]:hover { color:#fff; }   /* or the label vanishes into the fill; hover sticks after a tap */
 .pill:disabled { opacity:.4; cursor:default; }
 .pill.clear { border-style:dashed; }
 /* why a card matched the search, when it wasn't the title */
@@ -361,6 +375,84 @@ h2 .h-emo:last-child { animation-delay:.6s; }
 mark { background:var(--accent-soft); color:var(--accent); padding:0 .0625rem; border-radius:.1875rem; }
 .card h3 mark { background:none; color:inherit; text-decoration:underline; text-decoration-color:var(--accent);
   text-decoration-thickness:2px; text-underline-offset:.1875rem; padding:0; }
+
+/* ---------- tablet mode ----------
+   html.tablet, set by updateLayout(). One full-width screen at a time, no greeting
+   pane, and the filters are the way in: every button is at least 2.75rem (44px),
+   and the search field folds away behind a button. */
+@media (max-width: 599px) { html:not(.tablet) .modebtn { display:none; } }   /* phones */
+@media screen {
+  html.tablet .wrap { max-width:80rem; padding:1.25rem 1.5rem 6rem; }
+  html.tablet .side > section { max-width:58.75rem; margin-inline:auto; }
+  html.tablet :is(button, select, .card, .steps li) { touch-action:manipulation; }   /* no double-tap zoom */
+  html.tablet .top { align-items:center; }
+  html.tablet h1 { font-size:1.625rem; }
+  html.tablet #count { display:none; }   /* the filter bar has the count */
+  html.tablet .modebtn, html.tablet .dl, html.tablet .danger, html.tablet .wake, html.tablet .restore {
+    min-height:2.75rem; padding:.5rem 1rem; font-size:.9375rem; }
+  html.tablet .seg button { min-height:2.75rem; min-width:2.75rem; padding:.375rem 1rem; }
+  html.tablet .seg:not(.tsize) button { font-size:.9375rem; }
+  html.tablet .sortwrap span { font-size:.875rem; }
+  html.tablet .sortsel { min-height:2.75rem; font-size:1rem; }
+  /* 16px or more, or iOS zooms the page when a field is focused */
+  html.tablet .search, html.tablet textarea { font-size:1rem; }
+  html.tablet .search { min-height:2.75rem; }
+
+  html.tablet .toolbar { margin:1rem 0 1.25rem; }
+  html.tablet .search-btn { display:block; margin-left:auto; }
+  html.tablet #q { order:1; flex-basis:100%; }
+  html.tablet:not(.searching) #q { display:none; }
+
+  html.tablet .qf { gap:1rem; margin:0 0 .5rem; }
+  html.tablet .qf-row { flex-direction:column; gap:.5rem; }
+  html.tablet .qf-row > span { flex:none; font-size:.8125rem; font-weight:600; }
+  html.tablet .qf-pills { gap:.5rem; }
+  html.tablet .pill { min-height:2.75rem; padding:.5rem 1.125rem; font-size:.9375rem; line-height:1.4; }
+  html.tablet .pill small { font-size:.8125rem; }
+  html.tablet .pill:active:not(:disabled) { transform:scale(.97); }
+  html.tablet .qf .pill.clear { display:none; }   /* the bar has it, where it can't shift the pills */
+
+  /* Sits under the filters, then sticks to the top once they've scrolled away. */
+  html.tablet .fbar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; position:sticky; top:0; z-index:20;
+    min-height:3.75rem; margin:0 -1.5rem .5rem; padding:.5rem 1.5rem; background:var(--bg); }
+  .fbar b { font-size:1rem; font-weight:600; margin-right:.25rem; }
+  .fbar .up { margin-left:auto; visibility:hidden; }
+  .fbar.stuck { box-shadow:0 1px 0 var(--line), 0 4px 12px rgba(0,0,0,.05); }
+  .fbar.stuck .up { visibility:visible; }
+
+  html.tablet .grid { grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)); gap:.875rem; }
+  html.tablet .card { padding:1rem 1.125rem; gap:.5rem; }
+  html.tablet .card h3 { font-size:1.125rem; }
+  html.tablet .card .meta { font-size:.875rem; }
+  html.tablet .card .src, html.tablet .card .why { font-size:.8125rem; }
+  /* × only shows on hover, so on a touch screen it'd be an invisible delete button.
+     "Remove from book" is still at the bottom of the recipe. */
+  html.tablet .card .rm { display:none; }
+  html.tablet .star { min-width:2.75rem; min-height:2.75rem; font-size:1.5rem; }
+  html.tablet .card .star { margin:-.625rem -.75rem -.625rem 0; }
+
+  /* the way back stays in reach however far down the recipe you are */
+  html.tablet .backbar { position:sticky; top:0; z-index:20; margin:-.5rem -1.5rem .5rem; padding:.5rem 1.5rem; background:var(--bg); }
+  html.tablet .back { min-height:2.75rem; margin:0; padding:.5rem 1.125rem; border:1px solid var(--line-2);
+    border-radius:999px; background:var(--card); font-size:.9375rem; }
+  html.tablet .stepper button { width:2.75rem; height:2.75rem; font-size:1.25rem; }
+  html.tablet .stepper span { font-size:.9375rem; min-width:6rem; }
+  html.tablet .st-nav span { min-width:9.5rem; }
+  /* drawn at 36px so it sits in the line of text; ::after makes the tappable area 44px */
+  html.tablet button.tbtn { position:relative; min-height:2.25rem; margin-block:-.3125rem; padding:.125rem 1rem;
+    vertical-align:middle; font-size:.875rem; }
+  html.tablet button.tbtn::after { content:""; position:absolute; inset:-.3125rem 0; }
+  html.tablet .ilist li { padding:.625rem 1rem; font-size:1rem; }
+  html.tablet .inote, html.tablet .stip, html.tablet .bind { font-size:.875rem; }
+  html.tablet .steps li { padding-top:1rem; padding-bottom:1rem; cursor:pointer; }
+  html.tablet .num { top:1rem; }
+  html.tablet .stext { font-size:1.0625rem; }
+  html.tablet #timers { width:min(20rem, calc(100vw - 2rem)); }
+  html.tablet .tmr-row button { min-height:2.75rem; font-size:.875rem; }
+  html.tablet .tmr-x { width:2.75rem; height:2.75rem; margin:-.5rem -.625rem -.5rem 0; font-size:1.375rem; color:var(--ink-3); flex:none; }
+  html.tablet .toast { font-size:.9375rem; }
+  html.tablet .toast button { min-height:2.75rem; padding:0 .5rem; }
+}
 
 /* ---------- activity ---------- */
 .linkish { border:0; background:none; color:var(--accent); font:inherit; font-size:.8125rem; cursor:pointer;
@@ -413,6 +505,7 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
         <button data-ts="1.3" aria-label="Larger text">A</button>
         <button data-ts="1.5" aria-label="Largest text">A</button>
       </div>
+      <button class="modebtn" id="tablet" aria-pressed="false" title="Bigger buttons, filters first, one screen at a time">Tablet mode</button>
       <button class="collapse" id="collapse" title="Hide the recipe list" aria-label="Hide the recipe list">«</button>
     </div>
     <div class="toolbar">
@@ -431,8 +524,10 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
           <option value="time">Total time</option>
         </select>
       </label>
+      <button class="dl search-btn" id="search-btn" aria-expanded="false" aria-controls="q">🔍 Search</button>
     </div>
     <div class="qf" id="qf"></div>
+    <div class="fbar" id="fbar"></div>
     <div class="grid" id="grid"></div>
     <div class="empty hidden" id="empty"></div>
     <p class="foot">Add a recipe yourself with the two steps below, or ask in chat —
@@ -514,6 +609,7 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
   <div class="side" id="side">
   <!-- desktop only: fills the right half when no recipe is open -->
   <section id="welcome">
+    <button class="collapse hide-hello" id="hide-hello" title="Hide this side and give the list the whole window">Hide »</button>
     <div class="hello">
       <div class="hello-greet" id="greet">Hello</div>
       <h2><span class="h-emo" aria-hidden="true">🍳</span> What's cooking today? <span class="h-emo" aria-hidden="true">🥕</span></h2>
@@ -531,7 +627,7 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
   </section>
 
   <section id="detail" class="hidden">
-    <button class="back" id="back"><span class="m-only">← All recipes</span><span class="d-only">✕ Close recipe</span></button>
+    <div class="backbar"><button class="back" id="back"><span class="m-only">← All recipes</span><span class="d-only">✕ Close recipe</span></button></div>
     <div class="rtitle">
       <div><h2 id="d-title"></h2><div class="byline" id="d-by"></div></div>
       <button class="star" id="d-star" title="Favorite">★</button>
@@ -588,7 +684,7 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
 
   <!-- what you've opened and used, by month / year; all of it stays in this browser -->
   <section id="stats" class="hidden">
-    <button class="back" id="stats-back"><span class="m-only">← All recipes</span><span class="d-only">✕ Close</span></button>
+    <div class="backbar"><button class="back" id="stats-back"><span class="m-only">← All recipes</span><span class="d-only">✕ Close</span></button></div>
     <h2>Your activity</h2>
     <div class="byline">What you've opened and used. It stays in this browser — nothing is sent anywhere —
       and it's included in <i>Back up my data</i>.</div>
@@ -615,6 +711,7 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
   <section id="book"></section>
 </div>
 <button class="expand" id="expand" title="Show the recipe list" aria-label="Show the recipe list">»<span>Recipes</span></button>
+<button class="expand right" id="show-hello" title="Show the greeting and ideas" aria-label="Show the greeting and ideas">«<span>Ideas</span></button>
 <div id="toast-slot"></div>
 <div id="timers"></div>
 
@@ -625,7 +722,7 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
 
 /* ---------------- storage ---------------- */
 const LS = "recipebook.v2";
-let store = { units:"us", mode:"full", sort:"name", textSize:1, split:0.5, collapsed:false, favs:[], hidden:[], servings:{}, pans:{}, mynotes:{}, done:{}, timers:[], custom:[], log:[] };
+let store = { units:"us", mode:"full", sort:"name", textSize:1, split:0.5, collapsed:false, hideHello:false, tablet:null, favs:[], hidden:[], servings:{}, pans:{}, mynotes:{}, done:{}, timers:[], custom:[], log:[] };
 try { Object.assign(store, JSON.parse(localStorage.getItem(LS) || "{}")); } catch(e) { console.warn("prefs read failed", e); }
 const save = () => {
   try { localStorage.setItem(LS, JSON.stringify(store)); } catch(e) { console.warn("prefs write failed", e); }
@@ -796,6 +893,18 @@ function renderQuickFilters(pool, matched) {
       (qf.cuisine || qf.cat ? '<button class="pill clear" data-qclear="1">✕ Clear</button>' : "")+"</div></div>";
 }
 
+/* Tablet mode's bar: how many recipes, the filters that are on (tap one to drop it),
+   and, once the pills have scrolled away, a way back up to them. */
+function renderFilterBar(n) {
+  const chip = (k, v, label) => '<button class="pill" aria-pressed="true" data-qk="'+k+'" data-qv="'+esc(v)+
+    '" aria-label="Remove filter: '+esc(label)+'">'+esc(label)+" ✕</button>";
+  $("fbar").innerHTML = "<b>"+n+" recipe"+(n === 1 ? "" : "s")+"</b>"+
+    (qf.cuisine ? chip("cuisine", qf.cuisine, qf.cuisine) : "")+
+    (qf.cat ? chip("cat", qf.cat, catById(qf.cat) ? catById(qf.cat).label : qf.cat) : "")+
+    (qf.cuisine && qf.cat ? '<button class="pill clear" data-qclear="1">Clear all</button>' : "")+
+    '<button class="pill up" data-up="1">↑ Filters</button>';
+}
+
 /* ---------------- search ----------------
    Word-start matching, ranked. A query word matches a word that IS it or STARTS
    with it — "pork" finds "Pork Katsu", "pork chop" and "porkchop", but not a word
@@ -926,6 +1035,7 @@ function renderLibrary() {
   const list = matched.filter(r => passCuisine(r) && passCat(r))
     .sort((a, b) => (terms.length ? hits.get(b.id).score - hits.get(a.id).score : 0) || sorter(a, b));
   lastResults = list;
+  renderFilterBar(list.length);
 
   const live = RECIPES.length - goneCount;
   $("count").textContent = showingGone
@@ -1116,23 +1226,32 @@ function renderDetail() {
   document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.m===mode)));
 }
 
+let listScroll = 0;   // single column: where you were in the list, to come back to
 function openRecipe(id, via) {
+  if (!$("library").classList.contains("hidden")) listScroll = window.scrollY;
   current = RECIPES.find(r=>r.id===id); if (!current) return;
   trackOpen(id, via || "list");
   $("library").classList.add("hidden"); $("detail").classList.remove("hidden");
-  $("welcome").classList.add("hidden"); $("stats").classList.add("hidden");
+  showWelcome(false); $("stats").classList.add("hidden");
   renderDetail(); renderLibrary();
   window.scrollTo(0,0); $("side").scrollTop = 0;
 }
 function closeRecipe() {
   current = null; $("detail").classList.add("hidden"); $("library").classList.remove("hidden");
-  $("welcome").classList.remove("hidden");
+  showWelcome(true);
   setWake(false);   // you've stopped cooking this — let the screen sleep again
   renderLibrary(); renderWelcome();
+  if (!isDesk()) window.scrollTo(0, listScroll);
 }
 
 /* ---------------- desktop welcome pane ---------------- */
 const isDesk = () => document.documentElement.classList.contains("split");
+function showWelcome(on) { $("welcome").classList.toggle("hidden", !on); syncSolo(); }
+// Greeting hidden, and nothing else open on that side: the list gets the whole window.
+function syncSolo() {
+  document.documentElement.classList.toggle("solo",
+    isDesk() && !!store.hideHello && !$("welcome").classList.contains("hidden"));
+}
 
 function renderWelcome() {
   const h = new Date().getHours();
@@ -1158,11 +1277,12 @@ function renderWelcome() {
   }
 }
 
-// On desktop the import steps live permanently in the welcome pane; on mobile
-// they go back to being a toggled panel under the library buttons.
+// On desktop the import steps live permanently in the welcome pane; without one
+// (mobile, tablet mode, or the pane hidden) they're a toggled panel under the library buttons.
+const helloShown = () => isDesk() && !store.hideHello;
 function placeAddPanel() {
   const p = $("add-panel");
-  if (isDesk()) { if (p.parentNode !== $("byo")) $("byo").appendChild(p); p.classList.remove("hidden"); }
+  if (helloShown()) { if (p.parentNode !== $("byo")) $("byo").appendChild(p); p.classList.remove("hidden"); }
   else if (p.parentNode !== $("library")) { $("library").insertBefore(p, $("export-panel")); p.classList.add("hidden"); }
 }
 
@@ -1173,10 +1293,22 @@ function placeAddPanel() {
    to be useful, so it falls back to the single column.
    matchMedia is missing under jsdom; treat that as the single column.          */
 const TEXT_SIZES = [1, 1.15, 1.3, 1.5];
+/* Tablet mode turns itself on for a touch screen that's tablet-sized, until you press
+   the button; then your choice sticks (store.tablet). It measures the screen, not the
+   window, so an on-screen keyboard or a rotation can't flip it. */
+function tabletOn() {
+  if (typeof store.tablet === "boolean") return store.tablet;
+  return typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches &&
+    Math.min(window.screen.width, window.screen.height) >= 600;
+}
 function updateLayout() {
-  const want = typeof window.matchMedia === "function" &&
+  const tablet = tabletOn();
+  document.documentElement.classList.toggle("tablet", tablet);
+  $("tablet").setAttribute("aria-pressed", String(tablet));
+  const want = !tablet && typeof window.matchMedia === "function" &&
     window.matchMedia("(min-width: " + Math.round(1000 * store.textSize) + "px)").matches;
   document.documentElement.classList.toggle("split", want);
+  syncSolo();
   placeAddPanel();
 }
 function applyTextSize() {
@@ -1192,6 +1324,18 @@ document.querySelectorAll(".tsize").forEach(g => g.addEventListener("click", e =
   if (store.textSize !== 1) use("textsize", { v: store.textSize });
 }));
 window.addEventListener("resize", updateLayout);
+$("tablet").addEventListener("click", () => {
+  store.tablet = !tabletOn(); save(); updateLayout();
+  if ($("q").value) showSearch(true);   // don't fold away a search that's narrowing the list
+  if (store.tablet) use("tablet");
+  window.scrollTo(0, 0);
+});
+function setHideHello(on) {
+  store.hideHello = on; save(); updateLayout();
+  (on ? $("show-hello") : $("hide-hello")).focus();
+}
+$("hide-hello").addEventListener("click", () => setHideHello(true));
+$("show-hello").addEventListener("click", () => setHideHello(false));
 
 /* ---------------- resizable / collapsible list (split view only) ----------------
    store.split is the list's share of the width; the CSS clamps it so neither pane
@@ -1625,8 +1769,21 @@ document.addEventListener("keydown", e => {
   e.preventDefault();
   if (!isDesk() && current) closeRecipe();   // on a phone the list is a different screen
   if (!isDesk() && !$("stats").classList.contains("hidden")) closeStats();
-  setCollapsed(false);
+  setCollapsed(false); showSearch(true);
   $("q").focus(); $("q").select();
+});
+// Tablet mode folds the search field away; closing it also drops the search, so
+// nothing you can't see is narrowing the list.
+function showSearch(on) {
+  document.documentElement.classList.toggle("searching", on);
+  $("search-btn").setAttribute("aria-expanded", String(on));
+  $("search-btn").textContent = on ? "✕ Close search" : "🔍 Search";
+}
+$("search-btn").addEventListener("click", () => {
+  const on = !document.documentElement.classList.contains("searching");
+  showSearch(on);
+  if (on) { $("q").focus(); return; }
+  flushSearchLog(); $("q").value = ""; lastLoggedQ = ""; renderLibrary();
 });
 $("sort").addEventListener("change", e => {
   store.sort = e.target.value; track("filter", { k: "sort", v: store.sort }); renderLibrary();
@@ -1648,6 +1805,14 @@ function onQuickFilter(e) {
 }
 $("qf").addEventListener("click", onQuickFilter);
 $("empty").addEventListener("click", onQuickFilter);
+$("fbar").addEventListener("click", e => {
+  if (!e.target.closest("button")) return;
+  onQuickFilter(e);         // the "↑ Filters" button isn't a filter, so this ignores it
+  window.scrollTo(0, 0);    // dropping a filter also takes you back up to pick another
+});
+if (typeof IntersectionObserver === "function")
+  new IntersectionObserver(([x]) => $("fbar").classList.toggle("stuck", !x.isIntersecting && x.boundingClientRect.bottom <= 0))
+    .observe($("qf"));
 /* Export a lean, stable shape for other apps to consume — enough to pick a meal,
    filter by time, or check the fridge, without the full step-by-step payload. */
 function exportPayload() {
@@ -2203,7 +2368,7 @@ const FEATURE_NAMES = {
   note:"Wrote a note", fav:"Favourited", unfav:"Unfavourited", wake:"Kept the screen awake",
   "pdf-recipe":"Printed a recipe", "pdf-book":"Printed the book", "export-json":"Exported JSON",
   "export-picker":"Exported for the meal picker", backup:"Opened backup", import:"Imported a recipe",
-  remove:"Removed a recipe", restore:"Restored a recipe", shuffle:"Other ideas", textsize:"Bigger text"
+  remove:"Removed a recipe", restore:"Restored a recipe", shuffle:"Other ideas", textsize:"Bigger text", tablet:"Tablet mode"
 };
 
 /* Bucketed opens for the column chart: days of the month, months of the year,
@@ -2331,7 +2496,7 @@ function chipsFor(ids, limit) {
 function openStats(opts) {
   if (current) { current = null; setWake(false); $("detail").classList.add("hidden"); }
   if (opts && opts.span) { stSpan = opts.span; if (opts.y != null) stY = opts.y; if (opts.m != null) stM = opts.m; }
-  $("welcome").classList.add("hidden"); $("library").classList.add("hidden");
+  showWelcome(false); $("library").classList.add("hidden");
   $("stats").classList.remove("hidden");
   use("stats");
   renderStats(); renderLibrary();
@@ -2339,7 +2504,7 @@ function openStats(opts) {
 }
 function closeStats() {
   $("stats").classList.add("hidden"); $("library").classList.remove("hidden");
-  $("welcome").classList.remove("hidden");
+  showWelcome(true);
   renderWelcome();
 }
 function stStep(dir) {
@@ -2410,7 +2575,7 @@ $("st-clear").addEventListener("click", () => {
 /* ---- add-a-recipe wiring ---- */
 $("add-toggle").addEventListener("click", () => {
   const p = $("add-panel");
-  if (isDesk()) {   // the panel is always open in the welcome pane — just go there
+  if (helloShown()) {   // the panel is always open in the welcome pane — just go there
     if (current) closeRecipe();
     refreshPrompt(); $("add-src").focus();
     if ($("byo").scrollIntoView) $("byo").scrollIntoView({ block:"start", behavior:"smooth" });
