@@ -40,10 +40,18 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
 - **Quick filters.** One cuisine and one type at a time (Drinks, Soups & stews, Baked, Desserts,
   30 min or less…), combinable with each other and the search. Types come from the tags, so imported
   recipes fall into them too. The counts follow the search, and greyed-out pills would find nothing.
+- **Menu planner.** Press *＋ Menu* on several recipes and the *Menu* button turns them into one meal:
+  - *Cook* merges every step into one order, planned backwards from when you want to eat. Each step is
+    split into the minutes that need your hands and the minutes it runs by itself, so one dish's rising
+    or baking is filled with another's chopping. It assumes one cook and one oven: dishes needing
+    different heats take turns. The next step is shown large, with its amounts, a timer, what's going
+    on meanwhile, and a button to re-time everything if you're running late.
+  - *Menu card* sets the dishes like a restaurant's, in three looks, as a page to print or a phone menu
+    to share by link. The menu is carried in the link itself; nothing is uploaded.
 - **Tablet mode.** One full-width screen at a time with the filters first: every button is at least
   44px, the search field folds behind a button, and a bar with the count and the filters that are on
   sticks to the top as you scroll. Going back from a recipe returns you to your place in the list. It
-  turns itself on for touch screens of tablet size; the *Tablet mode* button overrides that either way.
+  turns itself on for touch screens of tablet size; the *Tablet* button overrides that either way.
 - **Hide the greeting.** On a desktop, *Hide »* gives the list the whole window. Recipes still open
   beside it, and the *Ideas* tab on the right edge brings the greeting back.
 - **Your activity.** Every recipe you open, search you settle on, and feature you use (timers,
@@ -79,7 +87,7 @@ src/shell.html       markup, styles and all behaviour; contains the /*__RECIPE_D
 src/recipe-data.js   the recipes — the only file you edit to add one by hand
 build.mjs            inlines the data into the shell
 index.html           built output, committed so GitHub Pages can serve it directly
-test/                jsdom tests: render + search + export, timers, import, backup + wake lock, activity
+test/                jsdom tests: render + search + export, timers, import, backup + wake lock, activity, menu
 ```
 
 ## Build and test
@@ -87,7 +95,7 @@ test/                jsdom tests: render + search + export, timers, import, back
 ```bash
 npm install     # jsdom, for tests only
 npm run build   # src/ -> index.html
-npm test        # five suites
+npm test        # six suites
 npm run check   # build then test
 ```
 
@@ -131,7 +139,8 @@ to take if you want the recipe committed and shared.
       detail: "The full instruction.",                     // shown in Full view
       tip: "a warning or failure mode",
       uses: ["flour"],                                     // ingredient keys added AT this step
-      mins: 5, passive: false }
+      mins: 5, passive: false,
+      free: 0 }                                            // optional: minutes of `mins` it runs unattended
   ],
   notes: ["Longer observations."]
 }
@@ -139,6 +148,9 @@ to take if you want the recipe committed and shared.
 
 `uses` is the field that earns its keep: it's what lets a step display `240 g flour` beside itself
 instead of making you scroll back to a list. List a key only at the step where it first goes in.
+
+`free` is only for the menu planner, which otherwise works it out from the text ("Bake 40 min" leaves
+your hands free, "Fry in batches" doesn't). Set it when that guess is wrong.
 
 **Component order is execution order.** If one part must exist before another uses it, put it first —
 otherwise the grouped view will tell you to dredge a cutlet you haven't seasoned yet.
@@ -159,10 +171,10 @@ review's numbers against a fixed history.
 
 | `e` | fields | logged when |
 |---|---|---|
-| `open` | `id`, `via` (list, search, idea, surprise, stats), `q` if found by search | a recipe opens; not again for the same recipe within 30 min |
+| `open` | `id`, `via` (list, search, idea, surprise, stats, menu), `q` if found by search | a recipe opens; not again for the same recipe within 30 min |
 | `search` | `q`, `n` (results) | you pause on a search for 1.5 s, or open a result |
 | `filter` | `k` (cuisine, cat, tab, sort), `v` | a quick filter, tab or sort is chosen |
-| `use` | `f`, `id`, sometimes `mins` / `n` / `v` | a feature is used: `timer`, `step`, `scale`, `pan`, `units-metric`, `view-eff`, `note`, `fav`, `wake`, `pdf-recipe`, `pdf-book`, `export-json`, `export-picker`, `backup`, `import`, `remove`, `restore`, `shuffle`, `textsize`, `tablet`, `stats` |
+| `use` | `f`, `id`, sometimes `mins` / `n` / `v` | a feature is used: `timer`, `step`, `scale`, `pan`, `units-metric`, `view-eff`, `note`, `fav`, `wake`, `pdf-recipe`, `pdf-book`, `export-json`, `export-picker`, `backup`, `import`, `remove`, `restore`, `shuffle`, `textsize`, `tablet`, `menu-add`, `menu-cook`, `menu-card`, `menu-print`, `menu-share`, `stats` |
 
 *Export activity (JSON)* writes the log with a title for every recipe id, ready to analyse elsewhere.
 

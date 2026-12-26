@@ -1657,7 +1657,7 @@ const RECIPES = [
       uses: [], mins: 5 },
     { comp: "bake", text: "Bake 40 min at 320°F / 160°C, then foil the top and bake 15 min at 285°F / 140°C.",
       detail: "Bake for 40 minutes at 160ºC (320ºF). Open the oven, cover the top with aluminium foil to stop it browning, then bake another 15 minutes at 140ºC (285ºF).",
-      uses: [], mins: 55 },
+      uses: [], mins: 55, free: 53 },
     { comp: "bake", text: "Turn the oven off and leave the cake inside 20 min.",
       detail: "Turn off the oven and let the cheesecake sit inside for 20 minutes before removing it.",
       tip: "The gradual cool-down is what stops the surface cracking.",
