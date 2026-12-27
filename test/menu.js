@@ -175,6 +175,7 @@ t.eq(total, steps, "every step is in the order");
 const first = a.$(".tl .tl-x").textContent;
 a.click(a.$('[data-m="done"]'));
 t.eq(a.$$(".tl.done").length + " " + a.$(".now-top").textContent.includes(total - 1 + " to go"), "1 true", "Done crosses it off and moves on");
+t.eq([".now-body .now-x", ".now-side > .now-next", ".now > .now-acts [data-m=done]"].map(q => a.$$(q).length).join(), "1,1,1", "the step scrolls on its own; what's next and the buttons stay put beside it");
 t.eq(a.$(".tl.cur .tl-x").textContent !== first, true, "to the next step");
 a.click(a.$('[data-m="undo"]'));
 t.eq(a.$$(".tl.done").length, 0, "Back undoes it");

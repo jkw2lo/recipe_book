@@ -414,6 +414,22 @@ mark { background:var(--accent-soft); color:var(--accent); padding:0 .0625rem; b
 .now-going > span { color:var(--ink-3); font-size:.75rem; }
 .now-going ul { margin:.125rem 0 0; padding:0; list-style:none; }
 .now-going i { color:var(--passive); font-style:normal; white-space:nowrap; }
+/* With room for it, the card is the same height on every step, so the buttons stay where
+   they are: a long step scrolls inside, and what else is going on has its own side. */
+.now-box { container-type:inline-size; }
+@container (min-width:26rem) {
+  .now:not(.fin) { display:flex; flex-direction:column; height:clamp(20rem, 54vh, 27rem); }
+  @media (orientation:portrait) { .now:not(.fin) { height:clamp(20rem, 64vh, 27rem); } }
+  .now-main { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) clamp(9.5rem, 31%, 15.5rem); grid-template-rows:minmax(0,1fr); gap:1.25rem; }
+  .now-step { display:flex; flex-direction:column; min-height:0; }
+  .now-body { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding-bottom:.5rem; }
+  .now-body.more { -webkit-mask-image:linear-gradient(#000 calc(100% - 2.25rem), transparent); mask-image:linear-gradient(#000 calc(100% - 2.25rem), transparent); }
+  .now-side { overflow-y:auto; border-left:1px solid var(--line); padding-left:1.125rem; }
+  .now-side > * { border:0; margin:0; padding:0; }
+  .now-side > * + * { border-top:1px solid var(--line); margin-top:.75rem; padding-top:.75rem; }
+  .now-side li + li { margin-top:.5rem; }
+  .now-side i { display:block; }
+}
 .tl { display:grid; grid-template-columns:4.75rem 1.625rem minmax(0,1fr); gap:.5rem; align-items:start; background:var(--card);
   border:1px solid var(--line); border-left:.25rem solid var(--dc); border-radius:.5rem; padding:.5625rem .75rem; margin-bottom:.375rem; cursor:pointer; }
 .tl.cur { border-color:var(--dc); }
@@ -6315,7 +6331,14 @@ function renderMenu() {
   if (g && (follow || (!kept && m.done.length))) followChart(g);
   follow = false;
 }
+// The current step fades out at the bottom while there's more of it to scroll to.
+function nowHint() {
+  const b = document.querySelector("#m-body .now-body");
+  if (b) b.classList.toggle("more", b.scrollHeight - b.clientHeight - b.scrollTop > 6);
+}
+["scroll", "toggle"].forEach(n => $("m-body").addEventListener(n, nowHint, true));   // neither bubbles
 function chartHint() {
+  nowHint();
   const g = document.querySelector("#m-body .gantt");
   if (g) document.querySelector("#m-body .g-more").classList.toggle("hidden", g.scrollWidth <= g.clientWidth + 8);
 }
@@ -6547,14 +6570,14 @@ function cookHTML(m) {
     const going = plan.items.filter(t => isDone(t) && t.free >= 5 && t.until > now.start).map(t =>
       "<li><b>" + esc(name(t)) + "</b> " + esc(t.s.text) + " <i>" + (t.pre ? "Hot by " + clockOf(t.end) : "Back to it at " + clockOf(t.until)) + "</i></li>").join("");
     const next = plan.items.filter(t => !isDone(t))[1];
-    html += '<section class="now" style="--dc:' + colourOf(now.d) + '"><div class="now-top"><span>' +
-        (m.done.length ? "Now" : "First") + " · " + esc(plan.late ? clockOf(now.start) : whenOf(now.start)) + "</span><span>" + left + " to go</span></div>" + head(now) +
+    html += '<div class="now-box"><section class="now" style="--dc:' + colourOf(now.d) + '"><div class="now-top"><span>' +
+        (m.done.length ? "Now" : "First") + " · " + esc(plan.late ? clockOf(now.start) : whenOf(now.start)) + "</span><span>" + left + ' to go</span></div><div class="now-main"><div class="now-step">' + head(now) + '<div class="now-body" tabindex="0" role="group" aria-label="This step">' +
       '<p class="now-x">' + esc(stepText(r, now.s, true)) + "</p>" + stepAmounts(r, now.s) +
-      (now.s.tip ? '<div class="stip">' + esc(now.s.tip) + "</div>" : "") + stepBatches(r, now) + stepPrep(now) + (now.run ? runHTML(now.run, dishes, now.nth === 1) : "") + stepAfter(now) +
-      '<div class="now-acts"><button class="dl go" data-m="done">✓ Done, next</button>' + stepTimer(r, now) +
-        (m.done.length ? '<button class="dl" data-m="undo">← Back</button>' : "") + "</div>" +
+      (now.s.tip ? '<div class="stip">' + esc(now.s.tip) + "</div>" : "") + stepBatches(r, now) + stepPrep(now) + (now.run ? runHTML(now.run, dishes, now.nth === 1) : "") + stepAfter(now) + '</div></div><div class="now-side">' +
       (going ? '<div class="now-going"><span>Meanwhile</span><ul>' + going + "</ul></div>" : "") +
-      (next ? '<div class="now-next">Then, ' + clockOf(next.start) + ": <b>" + esc(name(next)) + "</b> " + esc(next.s.text) + "</div>" : "") + "</section>";
+      '<div class="now-next">' + (next ? "Then, " + clockOf(next.start) + ": <b>" + esc(name(next)) + "</b> " + esc(next.s.text) : "This is the last step.") + "</div></div></div>" +
+      '<div class="now-acts"><button class="dl go" data-m="done">✓ Done, next</button>' + stepTimer(r, now) +
+        (m.done.length ? '<button class="dl" data-m="undo">← Back</button>' : "") + "</div></section></div>";
   } else html += '<section class="now fin"><p class="now-x">Everything’s ready. Enjoy it.</p><div class="now-acts"><button class="dl" data-m="reset">Start over</button></div></section>';
 
   html += summaryHTML(dishes, at, plan) +

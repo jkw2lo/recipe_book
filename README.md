@@ -51,7 +51,8 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
     gaps. Similar prep is put together across dishes where nothing suffers for it: all the chopping
     while the board is out, vegetables before raw meat, then the sauces and dry mixes, each with one list of what it takes. It assumes one cook and one oven: dishes needing
     different heats take turns. The next step is shown large, with its amounts, a timer, what's going
-    on meanwhile, and a button to re-time everything if you're running late. Below it is the whole
+    on meanwhile, and a button to re-time everything if you're running late. On a tablet or computer that card
+    keeps the same height on every step, so its buttons don't move; a long step scrolls inside it. Below it is the whole
     order, as columns (one per recipe, time running down, like a Gantt chart) or as a list.
   - *Menu card* sets the dishes like a restaurant's, in eight styles (Bistro, Tasting menu, Garden, Modern, Izakaya,
     Chalkboard, Diner, Dim sum slip), as a page to print or a phone menu

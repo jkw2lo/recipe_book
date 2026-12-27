@@ -8,7 +8,7 @@
   "problem": "Recipe sites bury the recipe, then get the time wrong.",
   "stats": [
     {
-      "value": "34",
+      "value": "38",
       "label": "recipes, from 20+ sites"
     },
     {
@@ -73,7 +73,7 @@
     }
   ],
   "facts": {
-    "worksOn": "Phone and desktop, offline too",
+    "worksOn": "Any screen, offline too",
     "data": "Saved in your browser",
     "builtWith": "One HTML file",
     "started": "Sep 2026"
