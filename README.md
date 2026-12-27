@@ -45,7 +45,8 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
     split into the minutes that need your hands and the minutes it runs by itself, so one dish's rising
     or baking is filled with another's chopping. It tries about a hundred orders and keeps the one
     that starts latest with the least hot food standing around, then moves prep that keeps into any
-    gaps. It assumes one cook and one oven: dishes needing
+    gaps. Similar prep is put together across dishes where nothing suffers for it: all the chopping
+    while the board is out, vegetables before raw meat, then the sauces and dry mixes. It assumes one cook and one oven: dishes needing
     different heats take turns. The next step is shown large, with its amounts, a timer, what's going
     on meanwhile, and a button to re-time everything if you're running late. Below it is the whole
     order, as columns (one per recipe, time running down, like a Gantt chart) or as a list.
@@ -132,7 +133,8 @@ to take if you want the recipe committed and shared.
   sizes: [ { id: "std", label: "1.5-kin", factor: 0.91, note: "…" } ],  // optional pan picker; omit if none
   time:     { active: 25, passive: 30, cook: 20 },   // minutes, split honestly
   claimed:  45,                                      // what the source says; omit if none
-  components: [ { id: "dough", label: "Dough" } ],   // omit if the recipe has no parts
+  components: [ { id: "dough", label: "Dough" } ],   // omit if the recipe has no parts; a part can be
+                                                     // `optional: true`, or `instead: true` for an either/or version
   ingredients: [
     { key: "flour", comp: "dough", name: "All-purpose flour",
       us: { qty: 2, unit: "cups" }, metric: { qty: 240, unit: "g" },
@@ -146,7 +148,8 @@ to take if you want the recipe committed and shared.
       mins: 5, passive: false,
       free: 0,                                             // optional: minutes of `mins` it runs unattended
       rounds: 4,                                           // optional: batches at base servings; `mins` is then ONE batch
-      after: [1, 3] }                                      // optional: steps it really waits for, counting from 1
+      after: [1, 3],                                       // optional: steps it really waits for, counting from 1
+      ahead: true }                                        // optional: is this prep that keeps until it's needed?
   ],
   notes: ["Longer observations."]
 }
@@ -164,6 +167,11 @@ batch, and the number of batches follows the servings.
 `after` is what lets the planner overlap work inside one recipe. A step is assumed to need the one
 before it; give `after` when that isn't so, such as `[]` for a sauce you can mix at any time. Steps are
 numbered in the order they're written here, starting from 1.
+
+`ahead` settles whether a step is prep the planner may do early and put beside other dishes' prep. It
+normally tells from the words (chopping an onion is, slicing a baked loaf isn't). Set `false` for
+something that shouldn't stand, like a batter with its baking powder in. Keep knife work, mixing and
+cooking in separate steps, so that the chopping for several dishes can be done together.
 
 **Component order is execution order.** If one part must exist before another uses it, put it first —
 otherwise the grouped view will tell you to dredge a cutlet you haven't seasoned yet.

@@ -41,11 +41,26 @@ t.eq(waits({ steps: [st("Mix.", { after: [3, 9, "x"] }), st("Rest.")] }), " 1", 
 R.forEach(r => (r.steps || []).forEach((s, i) => (s.after || []).forEach(n => { if (!(n >= 1 && n <= i)) t.eq(r.id + " " + n, "", "`after` points at an earlier step"); })));
 const kor = plan(["korokke-justonecookbook", "oimuchim-pupswithchopsticks", "sigeumchinamul-mykoreankitchen", "matchacookies-justonecookbook"].map(id => dish(id)));
 const find = re => kor.items.find(x => re.test(x.s.text));
-const boil = find(/quarter the potatoes/), chop = find(/chop onion/), fry = find(/^Fry in batches/);
+const boil = find(/^Boil the potatoes/), chop = find(/chop onion/), fry = find(/^Fry in batches/);
 t.eq(chop.start >= boil.handsEnd && chop.start < boil.end, true, "onions are chopped while the potatoes boil");
 t.eq(1140 - fry.end <= 5, true, "korokke go from the oil to the table");
 const again = plan(["korokke-justonecookbook", "matchacookies-justonecookbook"].map(id => dish(id))), more = plan(["korokke-justonecookbook", "matchacookies-justonecookbook"].map(id => dish(id)));
 t.eq(JSON.stringify(again.items.map(x => x.start)), JSON.stringify(more.items.map(x => x.start)), "the same menu always gets the same plan");
+
+t.section("similar prep goes together");
+const kind = text => { a.w.__s = { text, mins: 5 }; return ev("(() => { const k = Object.assign({ s: __s, preds: [] }, stepParts(__s, 1)); markPrep(k, { steps: [__s] }); return k.kind + (k.raw && k.ahead ? ' raw' : ''); })()"); };
+t.eq(kind("Finely chop the onion."), "board", "chopping is board work");
+t.eq(kind("Whisk soy, sugar and vinegar."), "bowl", "a sauce is mixing");
+t.eq(kind("Cut the chicken into pieces."), "board raw", "so is cutting meat, which mustn't stand out");
+t.eq(kind("Fry the onions 5 min."), "null", "cooking isn't prep");
+t.eq(kind("Slice the dough into rounds."), "null", "nor is shaping dough");
+const pot = plan(["gamjajorim-koreanbapsang", "potatochickenwings-goldendennis", "oimuchim-pupswithchopsticks", "macaronisalad-mykoreankitchen"].map(id => dish(id)));
+const run = pot.items.find(x => x.run && /^Peel the potatoes/.test(x.s.text)).run;
+t.eq(run.items.filter(x => /^Peel the potatoes/.test(x.s.text)).length, 2, "two dishes' potatoes are peeled in one go");
+t.eq(new Set(run.items.map(x => x.d)).size >= 3, true, "along with the other chopping");
+t.eq(pot.start >= 1140 - 100, true, "without starting any earlier");
+const tea = plan([dish("thaiicedtea-hotthaikitchen")]);
+t.eq(tea.items.length + " " + tea.items.some(x => x.s.comp === "american"), "6 false", "an \"instead\" version isn't made as well");
 
 t.section("a known dinner");
 const p = plan(["karaage-justonecookbook", "matchacookies-justonecookbook", "sigeumchinamul-mykoreankitchen"].map(id => dish(id)));
@@ -62,18 +77,19 @@ t.eq(awake(n.items[0].start), true, "at an hour you'd be up");
 t.section("rules that hold for any menu");
 let seed = 11;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const broken = { missing: 0, "two things at once": 0, late: 0, "out of order": 0, "oven not hot": 0, "oven at two heats": 0, "hot oil left waiting": 0 };
+const broken = { missing: 0, "two things at once": 0, late: 0, "out of order": 0, "oven not hot": 0, "oven at two heats": 0, "hot oil left waiting": 0, "raw meat then vegetables": 0 };
 const TRIES = 400;
 for (let k = 0; k < TRIES; k++) {
   const picks = [...R].map(r => [rnd(), r]).sort((x, y) => x[0] - y[0]).slice(0, 2 + Math.floor(rnd() * 5)).map(x => x[1]);
   const at = [600, 780, 1140, 1200][k % 4];
   const ds = picks.map(r => { const course = ev("guessCourse")(r); return { r, course, due: at + (k % 2 ? ev("courseById")(course).gap : 0) }; });
   const q = plan(ds), oven = [];
-  if (q.items.length !== picks.reduce((x, r) => x + r.steps.length, 0)) broken.missing++;
+  if (q.items.length !== picks.reduce((x, r) => x + ev("stepGraph")(r).length, 0)) broken.missing++;
+  q.runs.forEach(x => x.items.forEach((y, i) => { if (i && x.items[i - 1].raw && !y.raw) broken["raw meat then vegetables"]++; }));
   const hands = q.items.filter(x => x.hands).sort((x, y) => x.start - y.start);
   hands.forEach((x, i) => { if (i && x.start < hands[i - 1].handsEnd) broken["two things at once"]++; });
   ds.forEach((d, i) => {
-    const mine = q.items.filter(x => x.d === i).sort((x, y) => x.i - y.i);
+    const mine = []; q.items.forEach(x => { if (x.d === i) mine[x.i] = x; });
     if (mine.some(x => !(x.end <= d.due))) broken.late++;
     ev("stepGraph")(d.r).forEach(k => k.preds.forEach(p => { if (mine[k.i].start < (p.soft ? mine[p.k.i].handsEnd : mine[p.k.i].end)) broken["out of order"]++; }));
     mine.filter(x => x.pre === "oil").forEach(x => { if (x.until - x.end > 10) broken["hot oil left waiting"]++; });
@@ -104,7 +120,7 @@ t.eq(a.$("#menu").classList.contains("hidden"), false, "and closing that comes b
 
 t.section("cooking through it");
 a.click(a.$('#m-tabs [data-tab="cook"]'));
-const steps = ev("menuDishes(theMenu()).reduce((n, x) => n + x.r.steps.length, 0)");
+const steps = ev("menuDishes(theMenu()).reduce((n, x) => n + stepGraph(x.r).length, 0)");
 const keysOf = sel => new Set(a.$$(sel).map(x => x.dataset.tl)).size;
 t.eq(a.$$(".g-name").map(x => x.textContent).join(), "Tonkatsu,Oi Muchim,Matcha Cookies,Thai Iced Tea", "a column per recipe");
 t.eq(keysOf(".gantt [data-tl]"), steps, "with every step in it");
@@ -131,8 +147,20 @@ a.click(a.$(".tl .tbtn"));
 t.eq(ev("store.timers.length") + " " + a.$$(".tl.done").length, "1 0", "a timer starts without crossing the step off");
 t.eq(ev("store.done['tonkatsu-justonecookbook']"), undefined, "the recipe's own crossed-off steps are left alone");
 a.click(a.$('[data-m="retime"]'));
-const mins = ev("(() => { const { at, plan } = menuPlan(theMenu()), d = new Date(), now = d.getHours() * 60 + d.getMinutes(); return (((plan.start - now) % 1440) + 1440) % 1440; })()");
-t.eq(mins <= 5 || mins >= 1439, true, "re-timing puts the next step at now, to the nearest 5 minutes");
+// At every hour, not just the one the tests happen to run at.
+const off = ev(`(() => {
+  const Real = Date, m = theMenu(), was = [m.time, m.late], out = [];
+  for (let h = 0; h < 24; h++) {
+    const now = h * 60 + 11;
+    Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(2026, 5, 10, h, 11); } static now() { return new Real(2026, 5, 10, h, 11).getTime(); } };
+    document.querySelector('[data-m="retime"]').click();
+    const start = menuPlan(m).plan.start;
+    if ((((start - now) % 1440) + 1440) % 1440 >= 5) out.push(h);
+  }
+  Date = Real; [m.time, m.late] = was; save(); renderMenu();
+  return out.join();
+})()`);
+t.eq(off, "", "re-timing puts the next step at now, to the nearest 5 minutes, at any hour");
 
 t.section("the card");
 a.click(a.$('#m-tabs [data-tab="card"]'));

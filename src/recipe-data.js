@@ -97,7 +97,7 @@ const RECIPES = [
   steps: [
     { comp: "salad", text: "Shred cabbage fine, slice cucumber into thin strips, toss. Chill.",
       detail: "Shred ¼ head green cabbage very finely with a sharp knife or slicer. Thinly slice the cucumber diagonally, then cut into thin strips. Toss together and refrigerate with the dressing on the side until serving.",
-      uses: ["cabbage","cuke","dressing"], mins: 8, after: [] },
+      uses: ["cabbage","cuke","dressing"], mins: 8, after: [], ahead: true },
 
     { comp: "sauce", text: "Grind the sesame seeds, leaving some whole. Divide into dishes with the sauce.",
       detail: "Grind the white and black sesame seeds with a mortar and pestle, leaving some seeds unground for texture. Divide among individual dipping dishes, then divide the tonkatsu sauce among them. Each person mixes their own at the table.",
@@ -295,7 +295,7 @@ const RECIPES = [
     { comp: "serve", text: "Chop green onions, add wasabi, serve alongside.",
       detail: "Chop the green onions and divide among small plates with a dab of wasabi. Serve alongside the noodles and dipping sauce.",
       tip: "Add condiments to your cup gradually as you eat rather than dumping them in at the start.",
-      uses: ["onion","wasabi"], mins: 3, after: [] }
+      uses: ["onion","wasabi"], mins: 3, after: [], ahead: true }
   ],
   notes: [
     "The 15-minute claim holds only if the dipping sauce is already made. From scratch, the cooling step alone is about 30 minutes.",
@@ -417,9 +417,12 @@ const RECIPES = [
     { key: "tonkatsu", comp: "serve", name: "Tonkatsu sauce", scalable: false, us: { qty: 0, unit: "to serve" }, metric: { qty: 0, unit: "to serve" } }
   ],
   steps: [
-    { comp: "filling", text: "Peel and quarter the potatoes; boil 15–20 min until a skewer slides in. Drain fully.",
-      detail: "Peel and cut the potatoes into quarters. Put them in a large pot with enough water to cover and bring to a boil. Cook 15–20 minutes, until a skewer pierces them easily, then drain completely — use the lid to hold the potatoes back.",
-      uses: ["potatoes"], mins: 18 },
+    { comp: "filling", text: "Peel and quarter the potatoes.",
+      detail: "Peel the potatoes and cut them into quarters.",
+      uses: ["potatoes"], mins: 6 },
+    { comp: "filling", text: "Boil the potatoes 15–20 min until a skewer slides in. Drain fully.",
+      detail: "Put the potatoes in a large pot with enough water to cover and bring to a boil. Cook 15–20 minutes, until a skewer pierces them easily, then drain completely — use the lid to hold the potatoes back.",
+      uses: [], mins: 18 },
     { comp: "filling", text: "Back on low heat, shake the pot until every trace of moisture is gone.",
       detail: "Return the pot to the stove over low heat and shake it so the remaining moisture evaporates completely — without letting them catch.",
       tip: "Dryness is the whole game here. Wet filling is what makes korokke burst in the oil.",
@@ -439,7 +442,7 @@ const RECIPES = [
     { comp: "filling", text: "Drain the meat and stir into the potatoes — leave the liquid behind.",
       detail: "Drain the meat mixture and add it to the pot of mashed potatoes, leaving the cooking liquid behind.",
       tip: "That liquid is exactly the moisture you just worked to drive off.",
-      uses: [], mins: 2, after: [6, 3] },
+      uses: [], mins: 2, after: [7, 4] },
     { comp: "filling", text: "Mix in the egg until well combined.",
       detail: "Crack the egg into the mixture and mix everything together until well combined.",
       uses: ["bindegg"], mins: 2 },
@@ -1168,10 +1171,10 @@ const RECIPES = [
       uses: [], mins: 10 },
     { comp: "yolk", text: "Whisk yolks, sugar, salt, vanilla, oil and milk.",
       detail: "In a medium bowl, whisk the egg yolks, ¼ cup sugar, salt, vanilla, oil, and milk until combined.",
-      uses: ["yolks","sugar1","salt","vanilla1","oil","milk"], mins: 4 },
+      uses: ["yolks","sugar1","salt","vanilla1","oil","milk"], mins: 4, ahead: false },
     { comp: "yolk", text: "Sift in cake flour and baking powder; whisk smooth.",
       detail: "Sift the cake flour and baking powder into the yolk mixture through a fine-mesh sieve and whisk until no lumps or traces of flour remain.",
-      uses: ["cflour","bpowder"], mins: 3 },
+      uses: ["cflour","bpowder"], mins: 3, ahead: false },
 
     { comp: "meringue", text: "Wipe the bowl with vinegar or lemon; beat whites to frothy.",
       detail: "Wipe a large glass or stainless bowl with a paper towel and a little lemon juice or vinegar. Add the egg whites and beat on high until bubbly and frothy.",
@@ -2280,7 +2283,7 @@ const RECIPES = [
   steps: [
     { comp: "chives", text: "Cut the chives into 2½-in / 6-cm lengths; toss by hand with the fish sauce.",
       detail: "Cut the buchu into 2½-inch (6 cm) pieces and put them in a large bowl. Add the fish sauce and mix by hand to spread it evenly through the pieces.",
-      uses: ["buchu","fish_sauce"], mins: 5 },
+      uses: ["buchu","fish_sauce"], mins: 5, ahead: true },
     { comp: "chives", text: "Let sit 30 min, turning every 5 min. Make the porridge meanwhile.",
       detail: "Let it sit for 30 minutes, turning it over every 5 minutes.",
       uses: [], mins: 30, passive: true },
@@ -2466,7 +2469,7 @@ const RECIPES = [
       uses: ["gochujang","sugar","soy","garlic","gochugaru"], mins: 2, after: [] },
     { comp: "prep", text: "Rinse the fish cakes under hot water and cut bite-size; slice the onion; chop the green onion.",
       detail: "Rinse the fish cakes over hot water and cut them into bite-size pieces. Thinly slice the onion and finely chop the green onion.",
-      uses: ["fishcake","onion","scallion"], mins: 5, after: [] },
+      uses: ["fishcake","onion","scallion"], mins: 5, after: [], ahead: true },
 
     { comp: "cook", text: "Bring the stock to a boil in a shallow pot over medium-high; stir in the sauce to dissolve.",
       detail: "Bring the soup stock to a boil in a shallow pot over medium-high heat and dissolve the sauce in it, stirring with a spatula.",
@@ -2517,7 +2520,7 @@ const RECIPES = [
     { comp: "prep", text: "Trim the ends; halve lengthwise and slice ⅛ in / 3 mm into half-moons (mini cucumbers: rounds).",
       detail: "Cut both tips off the cucumber and discard them. For an English cucumber, halve it lengthwise and cut into ⅛-inch (3 mm) slices — thin half-moons. Mini cucumbers just get sliced ⅛ inch (3 mm) into rounds.",
       tip: "Seedy garden cucumbers: scrape the seeds out with a spoon first, or the salad goes watery.",
-      uses: ["cucumber"], mins: 4 },
+      uses: ["cucumber"], mins: 4, ahead: true },
     { comp: "prep", text: "Grate or finely mince the garlic.",
       detail: "Grate or finely mince the garlic clove and set it aside.",
       uses: ["garlic"], mins: 1, after: [] },
@@ -2609,7 +2612,7 @@ const RECIPES = [
   components: [
     { id: "base",     label: "Tea base" },
     { id: "thai",     label: "Thai style" },
-    { id: "american", label: "American style (instead)", optional: true }
+    { id: "american", label: "American style (instead)", optional: true, instead: true }
   ],
   ingredients: [
     { key: "tea",     comp: "base", name: "Thai tea leaves",          us: { qty: 0.75, unit: "cup" },  metric: { qty: 180, unit: "ml" }, note: "the orange Thai tea blend, not plain black tea" },
@@ -2869,7 +2872,7 @@ const RECIPES = [
       uses: ["onion","enoki","maitake","shiitake"], mins: 4, after: [] },
     { comp: "prep", text: "Cut the tofu into pieces; slice the carrot into rounds, if using.",
       detail: "Cut the broiled tofu into smaller pieces. If using the carrot, slice it into ¼-inch (6 mm) rounds; a vegetable cutter makes them into flowers.",
-      uses: ["tofu","carrot"], mins: 2, after: [] },
+      uses: ["tofu","carrot"], mins: 2, after: [], ahead: true },
     { comp: "prep", text: "Rinse and halve the shirataki; boil 2 min to remove the smell, then drain.",
       detail: "Rinse and drain the shirataki and cut the noodles in half. Add them to boiling water; once it's boiling again, cook for 2 minutes, then drain.",
       uses: ["shirataki"], mins: 4, after: [] },

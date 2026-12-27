@@ -160,7 +160,6 @@ h5 .optlabel { color:var(--ink-3); font-weight:400; font-size:.7188rem; text-tra
 .steps li.done { opacity:.45; }
 .steps li.done .stext { text-decoration:line-through; }
 .stext { cursor:pointer; }
-.sdetail { color:var(--ink-2); font-size:.8438rem; margin-top:.3125rem; }
 .stip { color:var(--ink-3); font-size:.7813rem; margin-top:.375rem; padding-left:.625rem; border-left:2px solid var(--line-2); }
 .stime { font-size:.7188rem; color:var(--ink-3); margin-left:.5rem; font-weight:500; white-space:nowrap; }
 .stime.pass { color:var(--passive); }
@@ -251,8 +250,6 @@ html.split:not(.collapsed) #detail .tsize { display:none; }   /* the library's c
   .chip { font-size:11px; padding:4px 8px; }
   h2 { font-size:19px; }
   /* one recipe */
-  body.print-one #library, body.print-one #book { display:none !important; }
-  body.print-one #detail { display:block !important; }
   /* whole book */
   body.print-book #library, body.print-book #detail { display:none !important; }
   body.print-book #book { display:block !important; }
@@ -430,6 +427,7 @@ mark { background:var(--accent-soft); color:var(--accent); padding:0 .0625rem; b
 .tl-d b { color:var(--dc); font-weight:650; }
 .tl-n { font-size:.7813rem; color:var(--passive); margin-top:.3125rem; }
 .tl-day { font-weight:650; margin:1rem 0 .5rem; }
+.tl-run { font-weight:600; font-size:.875rem; color:var(--ink-2); padding:.625rem 0 .375rem; }
 .tl-gap { color:var(--ink-3); font-size:.8125rem; text-align:center; padding:.375rem 0 .625rem; }
 .tl-serve { display:grid; grid-template-columns:4.75rem minmax(0,1fr); gap:.5rem; background:var(--accent-soft); color:var(--accent); font-weight:600;
   border-radius:.5rem; padding:.625rem .75rem .625rem 1rem; margin:.5rem 0 .875rem; }
@@ -450,6 +448,8 @@ mark { background:var(--accent-soft); color:var(--accent); padding:0 .0625rem; b
 .g-side { position:sticky; left:0; z-index:4; background:var(--card); }
 .g-time { position:sticky; left:0; z-index:4; font-size:.75rem; font-variant-numeric:tabular-nums; color:var(--ink-2); padding:.1875rem .25rem 0 .5rem; white-space:nowrap; align-self:start; }
 .g-free { position:sticky; left:0; z-index:4; font-size:.7188rem; line-height:1.25; color:var(--passive); padding:1.5rem .25rem .375rem .5rem; align-self:end; }
+.g-band { background:color-mix(in srgb, var(--accent) 9%, transparent); border-block:1px solid color-mix(in srgb, var(--accent) 35%, transparent); pointer-events:none; }
+.g-run { position:sticky; left:0; z-index:4; align-self:start; font-size:.7188rem; line-height:1.25; font-weight:600; color:var(--accent); padding:1.375rem .25rem .25rem .5rem; }
 .g-rule { border-top:1px solid var(--line); pointer-events:none; }
 .g-thread { justify-self:center; width:2px; background:var(--dc); opacity:.3; }
 .gb { --tint:color-mix(in srgb, var(--dc) 15%, #fff); position:relative; z-index:1; min-width:0; margin:1px 0; border-radius:.375rem; padding:.3125rem .4375rem; font-size:.7813rem; line-height:1.35; cursor:pointer;
@@ -1081,7 +1081,7 @@ const RECIPES = [
   steps: [
     { comp: "salad", text: "Shred cabbage fine, slice cucumber into thin strips, toss. Chill.",
       detail: "Shred ¼ head green cabbage very finely with a sharp knife or slicer. Thinly slice the cucumber diagonally, then cut into thin strips. Toss together and refrigerate with the dressing on the side until serving.",
-      uses: ["cabbage","cuke","dressing"], mins: 8, after: [] },
+      uses: ["cabbage","cuke","dressing"], mins: 8, after: [], ahead: true },
 
     { comp: "sauce", text: "Grind the sesame seeds, leaving some whole. Divide into dishes with the sauce.",
       detail: "Grind the white and black sesame seeds with a mortar and pestle, leaving some seeds unground for texture. Divide among individual dipping dishes, then divide the tonkatsu sauce among them. Each person mixes their own at the table.",
@@ -1279,7 +1279,7 @@ const RECIPES = [
     { comp: "serve", text: "Chop green onions, add wasabi, serve alongside.",
       detail: "Chop the green onions and divide among small plates with a dab of wasabi. Serve alongside the noodles and dipping sauce.",
       tip: "Add condiments to your cup gradually as you eat rather than dumping them in at the start.",
-      uses: ["onion","wasabi"], mins: 3, after: [] }
+      uses: ["onion","wasabi"], mins: 3, after: [], ahead: true }
   ],
   notes: [
     "The 15-minute claim holds only if the dipping sauce is already made. From scratch, the cooling step alone is about 30 minutes.",
@@ -1401,9 +1401,12 @@ const RECIPES = [
     { key: "tonkatsu", comp: "serve", name: "Tonkatsu sauce", scalable: false, us: { qty: 0, unit: "to serve" }, metric: { qty: 0, unit: "to serve" } }
   ],
   steps: [
-    { comp: "filling", text: "Peel and quarter the potatoes; boil 15–20 min until a skewer slides in. Drain fully.",
-      detail: "Peel and cut the potatoes into quarters. Put them in a large pot with enough water to cover and bring to a boil. Cook 15–20 minutes, until a skewer pierces them easily, then drain completely — use the lid to hold the potatoes back.",
-      uses: ["potatoes"], mins: 18 },
+    { comp: "filling", text: "Peel and quarter the potatoes.",
+      detail: "Peel the potatoes and cut them into quarters.",
+      uses: ["potatoes"], mins: 6 },
+    { comp: "filling", text: "Boil the potatoes 15–20 min until a skewer slides in. Drain fully.",
+      detail: "Put the potatoes in a large pot with enough water to cover and bring to a boil. Cook 15–20 minutes, until a skewer pierces them easily, then drain completely — use the lid to hold the potatoes back.",
+      uses: [], mins: 18 },
     { comp: "filling", text: "Back on low heat, shake the pot until every trace of moisture is gone.",
       detail: "Return the pot to the stove over low heat and shake it so the remaining moisture evaporates completely — without letting them catch.",
       tip: "Dryness is the whole game here. Wet filling is what makes korokke burst in the oil.",
@@ -1423,7 +1426,7 @@ const RECIPES = [
     { comp: "filling", text: "Drain the meat and stir into the potatoes — leave the liquid behind.",
       detail: "Drain the meat mixture and add it to the pot of mashed potatoes, leaving the cooking liquid behind.",
       tip: "That liquid is exactly the moisture you just worked to drive off.",
-      uses: [], mins: 2, after: [6, 3] },
+      uses: [], mins: 2, after: [7, 4] },
     { comp: "filling", text: "Mix in the egg until well combined.",
       detail: "Crack the egg into the mixture and mix everything together until well combined.",
       uses: ["bindegg"], mins: 2 },
@@ -2152,10 +2155,10 @@ const RECIPES = [
       uses: [], mins: 10 },
     { comp: "yolk", text: "Whisk yolks, sugar, salt, vanilla, oil and milk.",
       detail: "In a medium bowl, whisk the egg yolks, ¼ cup sugar, salt, vanilla, oil, and milk until combined.",
-      uses: ["yolks","sugar1","salt","vanilla1","oil","milk"], mins: 4 },
+      uses: ["yolks","sugar1","salt","vanilla1","oil","milk"], mins: 4, ahead: false },
     { comp: "yolk", text: "Sift in cake flour and baking powder; whisk smooth.",
       detail: "Sift the cake flour and baking powder into the yolk mixture through a fine-mesh sieve and whisk until no lumps or traces of flour remain.",
-      uses: ["cflour","bpowder"], mins: 3 },
+      uses: ["cflour","bpowder"], mins: 3, ahead: false },
 
     { comp: "meringue", text: "Wipe the bowl with vinegar or lemon; beat whites to frothy.",
       detail: "Wipe a large glass or stainless bowl with a paper towel and a little lemon juice or vinegar. Add the egg whites and beat on high until bubbly and frothy.",
@@ -3264,7 +3267,7 @@ const RECIPES = [
   steps: [
     { comp: "chives", text: "Cut the chives into 2½-in / 6-cm lengths; toss by hand with the fish sauce.",
       detail: "Cut the buchu into 2½-inch (6 cm) pieces and put them in a large bowl. Add the fish sauce and mix by hand to spread it evenly through the pieces.",
-      uses: ["buchu","fish_sauce"], mins: 5 },
+      uses: ["buchu","fish_sauce"], mins: 5, ahead: true },
     { comp: "chives", text: "Let sit 30 min, turning every 5 min. Make the porridge meanwhile.",
       detail: "Let it sit for 30 minutes, turning it over every 5 minutes.",
       uses: [], mins: 30, passive: true },
@@ -3450,7 +3453,7 @@ const RECIPES = [
       uses: ["gochujang","sugar","soy","garlic","gochugaru"], mins: 2, after: [] },
     { comp: "prep", text: "Rinse the fish cakes under hot water and cut bite-size; slice the onion; chop the green onion.",
       detail: "Rinse the fish cakes over hot water and cut them into bite-size pieces. Thinly slice the onion and finely chop the green onion.",
-      uses: ["fishcake","onion","scallion"], mins: 5, after: [] },
+      uses: ["fishcake","onion","scallion"], mins: 5, after: [], ahead: true },
 
     { comp: "cook", text: "Bring the stock to a boil in a shallow pot over medium-high; stir in the sauce to dissolve.",
       detail: "Bring the soup stock to a boil in a shallow pot over medium-high heat and dissolve the sauce in it, stirring with a spatula.",
@@ -3501,7 +3504,7 @@ const RECIPES = [
     { comp: "prep", text: "Trim the ends; halve lengthwise and slice ⅛ in / 3 mm into half-moons (mini cucumbers: rounds).",
       detail: "Cut both tips off the cucumber and discard them. For an English cucumber, halve it lengthwise and cut into ⅛-inch (3 mm) slices — thin half-moons. Mini cucumbers just get sliced ⅛ inch (3 mm) into rounds.",
       tip: "Seedy garden cucumbers: scrape the seeds out with a spoon first, or the salad goes watery.",
-      uses: ["cucumber"], mins: 4 },
+      uses: ["cucumber"], mins: 4, ahead: true },
     { comp: "prep", text: "Grate or finely mince the garlic.",
       detail: "Grate or finely mince the garlic clove and set it aside.",
       uses: ["garlic"], mins: 1, after: [] },
@@ -3593,7 +3596,7 @@ const RECIPES = [
   components: [
     { id: "base",     label: "Tea base" },
     { id: "thai",     label: "Thai style" },
-    { id: "american", label: "American style (instead)", optional: true }
+    { id: "american", label: "American style (instead)", optional: true, instead: true }
   ],
   ingredients: [
     { key: "tea",     comp: "base", name: "Thai tea leaves",          us: { qty: 0.75, unit: "cup" },  metric: { qty: 180, unit: "ml" }, note: "the orange Thai tea blend, not plain black tea" },
@@ -3853,7 +3856,7 @@ const RECIPES = [
       uses: ["onion","enoki","maitake","shiitake"], mins: 4, after: [] },
     { comp: "prep", text: "Cut the tofu into pieces; slice the carrot into rounds, if using.",
       detail: "Cut the broiled tofu into smaller pieces. If using the carrot, slice it into ¼-inch (6 mm) rounds; a vegetable cutter makes them into flowers.",
-      uses: ["tofu","carrot"], mins: 2, after: [] },
+      uses: ["tofu","carrot"], mins: 2, after: [], ahead: true },
     { comp: "prep", text: "Rinse and halve the shirataki; boil 2 min to remove the smell, then drain.",
       detail: "Rinse and drain the shirataki and cut the noodles in half. Add them to boiling water; once it's boiling again, cook for 2 minutes, then drain.",
       uses: ["shirataki"], mins: 4, after: [] },
@@ -3990,6 +3993,18 @@ const panOf = r => (r.sizes && r.sizes.length)
 function scaleOf(r) {
   const servings = store.servings[r.id] || r.servings.base, pan = panOf(r);
   return (servings / r.servings.base) * (pan ? pan.factor : 1);
+}
+
+// The chips beside a step: how much of what goes in now.
+function stepAmounts(r, s) {
+  const f = scaleOf(r);
+  const binds = (s.uses || []).map(k => r.ingredients.find(i => i.key === k)).filter(Boolean).map(ing =>
+    '<span class="bind"><b>' + esc(amount(ing, f, store.units)) + "</b> " + esc(ing.name.toLowerCase()) + (ing.optional ? " (opt)" : "") + "</span>").join("");
+  return binds ? '<div class="binds">' + binds + "</div>" : "";
+}
+function stepText(r, s, full) {
+  const t = full ? s.detail || s.text : s.text;
+  return s.countsServings && !full ? t.replace(/\b\d+\b/, String(store.servings[r.id] || r.servings.base)) : t;
 }
 
 /* component helpers — a recipe with no components behaves as one unnamed group */
@@ -4305,7 +4320,7 @@ function renderDetail() {
   $("d-title").textContent = r.title;
   // Recipes added by hand have no URL — show the source as plain text, not a dead link.
   $("d-by").innerHTML = esc(r.cuisine) + " · " +
-    (r.source.url ? '<a href="'+esc(r.source.url)+'" target="_blank" rel="noopener">'+esc(r.source.site)+"</a>"
+    (webUrl(r.source.url) ? '<a href="'+esc(webUrl(r.source.url))+'" target="_blank" rel="noopener">'+esc(r.source.site)+"</a>"
                   : esc(r.source.site)) +
     (r.source.author ? " · "+esc(r.source.author) : "");
   $("d-star").classList.toggle("on", store.favs.includes(r.id));
@@ -4333,7 +4348,6 @@ function renderDetail() {
     $("pan-note").textContent = pan.note || "";
   }
 
-  const byKey = Object.fromEntries(r.ingredients.map(i => [i.key, i]));
   const comps = compsOf(r);
   const done = store.done[r.id] || [];
 
@@ -4371,14 +4385,8 @@ function renderDetail() {
       fl += '<li class="'+cls+'" data-step="'+i+'"><span class="num">'+n+"</span>"+
             '<div class="stext">'+esc(s.detail||s.text)+time+"</div>"+
             (s.tip?'<div class="stip">'+esc(s.tip)+"</div>":"")+"</li>";
-      let t = s.text;
-      if (s.countsServings) t = t.replace(/\b\d+\b/, String(servings));
-      const binds = (s.uses||[]).map(k=>byKey[k]).filter(Boolean).map(ing =>
-        '<span class="bind"><b>'+esc(amount(ing,f,units))+"</b> "+esc(ing.name.toLowerCase())+
-        (ing.optional?" (opt)":"")+"</span>").join("");
       el += '<li class="'+cls+'" data-step="'+i+'"><span class="num">'+n+"</span>"+
-            '<div class="stext">'+esc(t)+time+"</div>"+
-            (binds?'<div class="binds">'+binds+"</div>":"")+"</li>";
+            '<div class="stext">'+esc(stepText(r,s))+time+"</div>"+stepAmounts(r,s)+"</li>";
     });
     fullHtml += head+'<ol class="steps">'+fl+"</ol>";
     effHtml  += head+'<ol class="steps eff">'+el+"</ol>";
@@ -4613,6 +4621,8 @@ function buildPrompt(src) {
 "   A step is taken to need the one before it. When that's not so (chopping onions while",
 "   the potatoes boil), add \"after\": the step numbers it really waits for, counting",
 "   from 1 in the order of \"steps\"; [] if it can be done at any time.",
+"   Keep knife work, measuring and cooking in separate steps where you can: a menu",
+"   planner puts the chopping for several dishes together.",
 "",
 "3. COMPONENTS split the recipe into the parts you actually make (Dough / Filling /",
 "   Sauce / Marinade / Fry). Order them the way you would really work — if one part",
@@ -4645,6 +4655,9 @@ function buildPrompt(src) {
 
 function refreshPrompt() { $("add-prompt").value = buildPrompt($("add-src").value); }
 
+// Only ever link to a web page: a pasted recipe could carry a javascript: address.
+const webUrl = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
+
 /* Validate and normalise an incoming recipe. Returns {ok, recipe} or {ok:false, why}. */
 function normaliseImported(raw) {
   const why = [];
@@ -4657,7 +4670,7 @@ function normaliseImported(raw) {
   const t = raw.time || {};
   const num = (v, d) => (typeof v === "number" && isFinite(v) && v >= 0) ? v : d;
   const sv = raw.servings || {};
-  const base = num(sv.base, 4);
+  const base = num(sv.base, 0) || 4;   // everything is divided by it
 
   const ings = raw.ingredients.map((i, n) => {
     const side = s => (s && typeof s.qty === "number") ? { qty:s.qty, unit:String(s.unit == null ? "" : s.unit) }
@@ -4676,13 +4689,14 @@ function normaliseImported(raw) {
   const steps = raw.steps.map(s => ({
     comp: s.comp || undefined,
     text: String(s.text || s.detail || "").slice(0, 300),
-    detail: s.detail || s.text || "",
+    detail: String(s.detail || s.text || ""),
     tip: s.tip || undefined,
     uses: Array.isArray(s.uses) ? s.uses.filter(k => keys.has(k)) : [],
     mins: num(s.mins, 0) || undefined,
     passive: s.passive === true || undefined,
     free: typeof s.free === "number" && s.free >= 0 ? s.free : undefined,
     rounds: num(s.rounds, 0) > 1 ? num(s.rounds, 0) : undefined,
+    ahead: typeof s.ahead === "boolean" ? s.ahead : undefined,
     after: Array.isArray(s.after) ? s.after.map(Number).filter(n => Number.isInteger(n) && n > 0) : undefined
   })).filter(s => s.text);
   if (!steps.length) return { ok:false, why:"No step had any text." };
@@ -4690,7 +4704,8 @@ function normaliseImported(raw) {
 
   // Components must exist for every comp referenced, or grouping silently drops content.
   let comps = Array.isArray(raw.components) ? raw.components
-      .filter(c => c && c.id).map(c => ({ id:String(c.id), label:String(c.label || c.id) })) : [];
+      .filter(c => c && c.id).map(c => ({ id:String(c.id), label:String(c.label || c.id),
+        optional: c.optional === true || undefined, instead: c.instead === true || undefined })) : [];
   const referenced = new Set([...ings, ...steps].map(x => x.comp).filter(Boolean));
   referenced.forEach(id => { if (!comps.some(c => c.id === id)) comps.push({ id, label:id }); });
   if (!comps.length) { ings.forEach(i => delete i.comp); steps.forEach(s => delete s.comp); }
@@ -4703,7 +4718,7 @@ function normaliseImported(raw) {
   return { ok:true, recipe: {
     id, title: String(raw.title),
     source: { site: String((raw.source && raw.source.site) || "Imported"),
-              url: String((raw.source && raw.source.url) || ""),
+              url: webUrl(raw.source && raw.source.url),
               author: String((raw.source && raw.source.author) || "") },
     cuisine: String(raw.cuisine || "Other"),
     tags: Array.isArray(raw.tags) ? raw.tags.map(String) : [],
@@ -4822,7 +4837,6 @@ function printableRecipe(r) {
   const units = store.units;
   const servings = store.servings[r.id] || r.servings.base;
   const f = scaleOf(r), pan = panOf(r);
-  const byKey = Object.fromEntries(r.ingredients.map(i => [i.key, i]));
   const comps = compsOf(r);
   const total = totalOf(r);
 
@@ -4842,14 +4856,10 @@ function printableRecipe(r) {
     steps += (c.label ? "<h5>" + esc(c.label) + "</h5>" : "") + '<ol class="steps">';
     items.forEach(({ s }) => {
       n++;
-      const binds = (s.uses || []).map(k => byKey[k]).filter(Boolean).map(ing =>
-        '<span class="bind"><b>' + esc(amount(ing, f, units)) + "</b> " + esc(ing.name.toLowerCase()) + "</span>").join("");
-      let t = s.text;
-      if (s.countsServings) t = t.replace(/\b\d+\b/, String(servings));
       steps += '<li class="' + (s.passive ? "passive" : "") + '"><span class="num">' + n + "</span>" +
-        '<div class="stext">' + esc(t) +
+        '<div class="stext">' + esc(stepText(r, s)) +
         (s.mins ? ' <span class="stime' + (s.passive ? " pass" : "") + '">' + timeLabel(r, s) + "</span>" : "") + "</div>" +
-        (binds ? '<div class="binds">' + binds + "</div>" : "") +
+        stepAmounts(r, s) +
         (s.tip ? '<div class="stip">' + esc(s.tip) + "</div>" : "") + "</li>";
     });
     steps += "</ol>";
@@ -5844,7 +5854,9 @@ function ovenUse(s) {
 
 const DAY = 1440, NIGHT_FROM = 22 * 60 + 30, NIGHT_TO = 6 * 60 + 30;
 // If [from, to] runs into the night, the bedtime before it; otherwise null.
+let upLate = false;   // cooking right now, whatever the hour: see "retime"
 function bedtimeBefore(from, to) {
+  if (upLate) return null;
   for (let d = Math.floor(from / DAY) - 1; d <= Math.floor(to / DAY); d++) {
     const a = d * DAY + NIGHT_FROM, b = (d + 1) * DAY + NIGHT_TO;
     if (from < b && to > a) return a;
@@ -5858,23 +5870,24 @@ function bedtimeBefore(from, to) {
 
    Works backwards from serving, one pair of hands. There's no quick way to find the
    best order, so it tries a few dozen (always the same ones, so a menu always gets
-   the same plan) and keeps the one that starts latest with least hot food waiting. */
+   the same plan), tidies the best few by grouping similar prep, and keeps the one that
+   starts latest with least hot food waiting and least chopping and changing. */
 const TRIES = [[0, 0, 0]].concat(...[0, .05, .2, .6].map(far =>   // how much to favour long recipes, shuffle steps, shuffle dishes
   [[4, 0], [10, 0], [20, 0], [45, 0], [0, 10], [2, 20], [2, 40], [5, 80]].flatMap(([n, m]) => [0, 1, 2].map(() => [far, n, m]))));
-function planCooking(dishes) {
-  let best = null, seed = 7;
+function planCooking(dishes, late) {
+  upLate = !!late;
+  let seed = 7;
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   // Dishes that need the oven at different heats take turns. How long each turn will
   // run is only known once it's planned, so leave a margin, check, and widen it if
   // two overlap; null is the cautious plan that always works, just less tightly.
   for (const margin of [10, 60, 180, null]) {
-    for (const [far, noise, tilt] of TRIES) {
-      const plan = tryPlan(dishes, margin, far, () => noise * rnd(), dishes.map(() => tilt * rnd()));
-      if (!plan.clash && (!best || plan.cost < best.cost)) best = plan;
-    }
-    if (best) return best;
+    const found = TRIES.map(([far, noise, tilt]) => tryPlan(dishes, margin, far, () => noise * rnd(), dishes.map(() => tilt * rnd())))
+      .filter(p => !p.clash).sort((a, b) => a.cost - b.cost);
+    // Tidying is slower, so only the most promising few get it.
+    if (found.length) return found.slice(0, 4).map(p => p.tidy()).reduce((a, b) => b.cost < a.cost ? b : a);
   }
-  return tryPlan(dishes, null, 0, () => 0, dishes.map(() => 0));
+  return tryPlan(dishes, null, 0, () => 0, dishes.map(() => 0)).tidy();
 }
 
 /* What has to be finished before each step. A recipe says so with `after`; without it
@@ -5908,25 +5921,42 @@ function stepGraph(r) {
       if (before[0] && before[0].pre) link(before[0], k, true);
     }
   });
-  return S;
+  // "American style (instead)": you make one or the other, and the plan is for the first.
+  const instead = new Set(compsOf(r).filter(c => c.instead).map(c => c.id)), kept = S.filter(k => !instead.has(k.s.comp));
+  if (kept.length < S.length) kept.forEach(k => {
+    k.preds = k.preds.filter(p => kept.includes(p.k)); k.succs = k.succs.filter(p => kept.includes(p.k));
+    if (k.pre) { k.heats = k.heats.filter(n => kept.includes(n)); if (!k.heats.length) k.pre = null; }
+  });
+  return kept;
 }
-// Worth doing early if there's time: it keeps. Dough, batter and anything hot doesn't.
-const PREP = /\b(chop|slice|dice|cut|cube|shred|grate|mince|grind|trim|crush|halve|scrub|rinse|grease|sift|set out|mix|stir|whisk|combine|season|juice)\b/i;
-const NOT_AHEAD = /\b(fr(y|ied)|boil|simmer|saut[eé]|heat|hot|warm|bake|dough|batter|yeast|knead|roll|fold|beat|whip|peaks|frothy|cream|serve|toss|dredge|coat|unroll|spread|noodles|ice|pack|potatoes|bananas|slam|glaze|steam|wok|pour|unmould|porridge|drained|into the|rounds)\b/i;
-const RAW = /\b(chicken|pork|beef|wings|thighs?|oxtail|shrimp|fish)\b/i;
-function keepsAhead(k, r) {
-  const comp = compsOf(r).find(c => c.id === k.s.comp);
-  k.raw = RAW.test(k.s.text + " " + (comp && comp.label || ""));
-  return k.hands > 0 && !k.free && !k.pre && !k.oven && PREP.test(k.s.text) && (k.raw || !NOT_AHEAD.test(k.s.text));
+/* Worth doing early if there's time: it keeps. That takes a prep word, no sign of heat
+   or dough, and nothing cooked before it (cheese stirred into a hot sauce isn't prep).
+   A recipe can settle it with `ahead`. Sets k.ahead, k.raw (meat, so it mustn't stand
+   out) and k.kind: board work or mixing, which go quicker done together. */
+const PREP = /\b(chop|slice|dice|cut|cube|quarter|peel|shred|grate|mince|grind|trim|crush|halve|scrub|wash|rinse|grease|sift|set out|mix|stir|whisk|combine|season|juice)\b/i;
+const HEAT = /\b(fr(y|ied)|boil|simmer|saut[eé]|heat|hot|warm|bake|wok|pour|dredge)\b/i;
+const NOT_AHEAD = /\b(dough|batter|yeast|knead|roll|fold|beat|whip|peaks|frothy|cream|serve|toss|coat|unroll|spread|noodles|ice|pack|slam|glaze|steam|unmould|porridge|drained|into the|rounds)\b/i;
+const RAW = /\b(chicken|pork|beef|wings|thighs?|oxtail)\b/i;
+const BOARD = /\b(chop|slice|dice|cut|cube|quarter|peel|shred|grate|mince|trim|crush|halve|scrub|wash)\b/i;
+const BOWL = /\b(mix|stir|whisk|combine|sift|grind)\b/i;
+const KINDS = { board: { name: "Chop together", now: "to chop while the board’s out", icon: "🔪", setup: 5 },
+                bowl:  { name: "Mix together", now: "to measure and mix in one go", icon: "🥣", setup: 2 } };
+function markPrep(k, r) {
+  const comp = compsOf(r).find(c => c.id === k.s.comp), text = k.s.text;
+  k.cold = k.preds.every(p => p.k.pre || p.k.ahead || (p.k.s.passive && p.k.cold));
+  k.raw = RAW.test(text + " " + (comp && comp.label || ""));
+  k.ahead = k.hands > 0 && !k.free && !k.pre && !k.oven && (typeof k.s.ahead === "boolean" ? k.s.ahead
+    : k.cold && PREP.test(text) && !HEAT.test(text) && (k.raw || !NOT_AHEAD.test(text)));
+  k.kind = !k.ahead ? null : BOARD.test(text) ? "board" : BOWL.test(text) && !k.raw ? "bowl" : null;
 }
 
 function tryPlan(dishes, margin, far, noise, tilt) {
   const D = dishes.map((x, d) => {
     const steps = stepGraph(x.r).map(k => Object.assign(k, stepParts(k.s, roundsOf(x.r, k.s))));
-    steps.forEach(k => { k.head = Math.max(0, ...k.preds.map(p => p.k.head + p.k.hands + (p.soft ? 0 : p.k.free))); k.ahead = keepsAhead(k, x.r); });
+    steps.forEach(k => { k.head = Math.max(0, ...k.preds.map(p => p.k.head + p.k.hands + (p.soft ? 0 : p.k.free))); markPrep(k, x.r); });
     const ov = steps.filter(k => k.oven), temps = ov.flatMap(k => k.oven.temps);
     return { d, due: x.due, steps, keeps: keepsWell(x.r, x.course), left: steps.length, ovLeft: ov.length,
-             ovLen: ov.length ? steps.slice(ov[0].i, ov[ov.length - 1].i + 1).reduce((n, k) => n + k.hands + k.free, 0) : 0,
+             ovLen: ov.length ? steps.filter(k => k.i >= ov[0].i && k.i <= ov[ov.length - 1].i).reduce((n, k) => n + k.hands + k.free, 0) : 0,
              lo: Math.min(...temps), hi: Math.max(...temps), win: null };
   });
   // Two dishes can share the oven only if neither ever needs it more than 10°C from the other.
@@ -5990,7 +6020,9 @@ function tryPlan(dishes, margin, far, noise, tilt) {
   // Waiting starts the moment what it waits for is done, and lasts until you're back.
   const settle = () => D.forEach(x => {
     x.steps.forEach(k => {
-      if (k.s.passive && !k.hands && k.preds.length) { k.at.start = k.at.handsEnd = Math.min(k.at.start, ready(k)); k.at.end = k.at.start + k.free; }
+      if (!k.s.passive || k.hands) return;
+      const from = k.preds.length ? ready(k) : Math.min(k.at.start, ...k.succs.map(n => n.k.at.start - k.free));
+      k.at.start = k.at.handsEnd = from; k.at.end = from + k.free;
     });
     x.steps.forEach(k => {
       const hard = k.succs.filter(n => !n.soft);
@@ -6033,35 +6065,96 @@ function tryPlan(dishes, margin, far, noise, tilt) {
       settle(); break;
     }
   }));
-  const was = items.map(t => [t.start, t.handsEnd, t.end]);
-  const back = () => { items.forEach((t, n) => { [t.start, t.handsEnd, t.end] = was[n]; }); settle(); };
+  const times = () => items.map(t => [t.start, t.handsEnd, t.end]);
+  const back = to => { items.forEach((t, n) => { [t.start, t.handsEnd, t.end] = to[n]; }); settle(); };
+  const was = times();
   const skip = new Set();
   for (;;) {
     pull(skip);
     const out = items.find((t, n) => t.k.raw && t.k.ahead && t.start < was[n][0] && t.until - t.end > 30 && !skip.has(t.d));
     if (!out) break;
-    skip.add(out.d); back();
+    skip.add(out.d); back(was);
   }
 
-  items.sort((a, b) => a.start - b.start || (a.hands ? 1 : 0) - (b.hands ? 1 : 0) || a.d - b.d || a.i - b.i);
   const span = x => { const o = x.steps.filter(k => k.oven).map(k => k.at); return [Math.min(...o.map(t => t.start)), Math.max(...o.map(t => t.end))]; };
-  const hot = D.filter(x => x.win).map(x => ({ x, at: span(x) }));
-  const start = items.length ? items[0].start : 0;
-  // What makes a plan bad, in minutes: starting early, hot food standing, a hot oven or oil waiting.
-  let cost = Math.max(0, ...D.map(x => x.due)) - start;
-  const done = D.map(x => Math.max(...x.steps.map(k => k.at.end)));
-  D.forEach((x, n) => { cost += (x.due - done[n]) * (x.keeps ? .1 : 3); });
-  items.forEach(t => {
-    if (!t.k.succs.length || t.k.ahead) return;
-    const wait = t.until - t.end;
-    cost += wait * (t.pre === "oil" ? 5 : t.pre ? .8 : /\bfry\b/i.test(t.s.text) ? 2 : t.s.passive ? (/ris|proof|rest\b/i.test(t.s.text) ? .5 : .02) : .3);
-  });
-  // Every change of dish is something to keep in your head.
-  const order = items.filter(t => t.hands);
-  order.forEach((t, n) => { if (n && order[n - 1].d !== t.d) cost += .7; });
-  items.forEach(t => { delete t.k; });
-  return { items, cost, start, ready: done, hands: items.reduce((n, t) => n + t.hands, 0),
-           clash: hot.some((a, n) => hot.slice(n + 1).some(b => clash(a.x, b.x) && a.at[0] < b.at[1] && b.at[0] < a.at[1])) };
+  const ovens = D.filter(x => x.win), lastDue = Math.max(0, ...D.map(x => x.due));
+  const clashes = () => { const at = ovens.map(span); return ovens.some((a, n) => ovens.some((b, m) => m > n && clash(a, b) && at[n][0] < at[m][1] && at[m][0] < at[n][1])); };
+  const done = () => D.map(x => Math.max(...x.steps.map(k => k.at.end)));
+
+  // What makes a plan bad, in minutes: starting early, hot food standing, a hot oven or
+  // oil waiting, and chopping and changing between dishes and kinds of work.
+  const score = () => {
+    let cost = lastDue - Math.min(...items.map(t => t.start));
+    done().forEach((end, n) => { cost += (D[n].due - end) * (D[n].keeps ? .1 : 3); });
+    items.forEach(t => {
+      if (!t.k.succs.length || t.k.ahead) return;
+      const wait = t.until - t.end;
+      cost += wait * (t.pre === "oil" ? 5 : t.pre ? .8 : /\bfry\b/i.test(t.s.text) ? 2 : t.s.passive ? (/ris|proof|rest\b/i.test(t.s.text) ? .5 : .02) : .3);
+    });
+    work.sort((a, b) => a.start - b.start);
+    work.forEach((t, n) => {
+      const p = work[n - 1], same = p && p.k.kind && p.k.kind === t.k.kind;
+      if (t.k.kind && !same) cost += KINDS[t.k.kind].setup;
+      if (p && p.d !== t.d) cost += same ? .1 : .7;
+      if (same && p.k.raw && !t.k.raw) cost += 6;   // vegetables first, meat last on the board
+    });
+    return cost;
+  };
+
+  /* Put similar prep side by side: take a step, set it down next to another of its kind,
+     and let what was between them shuffle up into the space it left. Keep the change if
+     nothing breaks and the plan is better for it. */
+  const put = (t, start) => { t.start = start; t.handsEnd = start + t.hands; t.end = t.handsEnd + t.free; };
+  const holds = () => D.every(x => x.steps.every(k => k.at.end <= x.due && (!k.preds.length || k.at.start >= ready(k)) &&
+    !(k.ahead && k.at.until - k.at.end > k.sit))) && !clashes();
+  const group = () => {
+    let cost = score();
+    // Raw meat mustn't stand out, and nobody wants onions chopped the day before.
+    D.forEach(x => x.steps.forEach(k => { k.sit = Math.max(k.raw ? 30 : 240, k.at.until - k.at.end); }));
+    for (let again = true, n = 0; again && n < 40; n++) {
+      again = false;
+      const kinds = work.filter(t => t.k.kind), before = times();
+      search: for (const t of kinds) for (const g of kinds) {
+        if (g === t || g.k.kind !== t.k.kind) continue;
+        const a = work.indexOf(g), b = work.indexOf(t);
+        if (Math.abs(a - b) === 1 && !(g.k.raw && a < b)) continue;
+        if (a < b) {
+          const between = work.slice(a + 1, b); let at = g.handsEnd;
+          put(t, at); at = t.handsEnd;
+          between.forEach(o => { if (o.start < at) put(o, at); at = o.handsEnd; });
+        } else {
+          const between = work.slice(b + 1, a).reverse(); let at = g.start - t.hands;
+          put(t, at);
+          between.forEach(o => { if (o.handsEnd > at) put(o, at - o.hands); at = o.start; });
+        }
+        settle();
+        if (bedtimeBefore(t.start, t.handsEnd) === null && holds()) {
+          const now = score();
+          if (now < cost - .01) { cost = now; again = true; break search; }
+        }
+        back(before); work.sort((x, y) => x.start - y.start);
+      }
+    }
+    return cost;
+  };
+
+  const tidy = () => {
+    const cost = group();
+    items.sort((a, b) => a.start - b.start || (a.hands ? 1 : 0) - (b.hands ? 1 : 0) || a.d - b.d || a.i - b.i);
+    // Runs of the same work across dishes, for the page to point out.
+    const runs = [];
+    let run = null;
+    items.filter(t => t.hands).forEach(t => {
+      if (!run || !t.k.kind || run.kind !== t.k.kind || t.start - run.to > 10 || (run.raw && !t.k.raw)) { run = t.k.kind ? { kind: t.k.kind, from: t.start, items: [] } : null; if (run) runs.push(run); }
+      if (run) { run.items.push(t); run.to = t.handsEnd; run.raw = t.k.raw; }
+    });
+    const shared = runs.filter(x => new Set(x.items.map(t => t.d)).size > 1);
+    shared.forEach(x => x.items.forEach((t, n) => { t.run = x; t.nth = n + 1; }));
+    items.forEach(t => { t.ahead = t.k.ahead; t.raw = t.k.raw && t.k.ahead; delete t.k; });
+    return { items, cost, runs: shared, start: items.length ? items[0].start : 0, ready: done(),
+             hands: items.reduce((n, t) => n + t.hands, 0), clash: clashes() };
+  };
+  return { cost: score(), clash: clashes(), tidy };
 }
 
 /* ---------------- menu planner: your menus ----------------
@@ -6082,6 +6175,7 @@ function cleanMenu(raw) {
   m.id = String(raw.id);
   m.items = raw.items.filter(x => x && typeof x.id === "string").map(x => Object.assign({ id: x.id, course: courseById(x.course).id },
     typeof x.name === "string" ? { name: x.name } : {}, typeof x.desc === "string" ? { desc: x.desc } : {}));
+  if (raw.late === true) m.late = true;
   m.done = Array.isArray(raw.done) ? raw.done.filter(k => typeof k === "string") : [];
   return m;
 }
@@ -6139,7 +6233,7 @@ function serveMinutes(m) {
 }
 let planned = { key: "", out: null };   // the same menu is asked for on every tap
 function menuPlan(m) {
-  const key = JSON.stringify([m.time, m.serve, m.items.map(x => [x.id, x.course, store.servings[x.id], store.pans[x.id]]), RECIPES.length]);
+  const key = JSON.stringify([m.time, !!m.late, m.serve, m.items.map(x => [x.id, x.course, store.servings[x.id], store.pans[x.id]]), RECIPES.length]);
   if (planned.key !== key) planned = { key, out: makePlan(m) };
   return planned.out;
 }
@@ -6149,7 +6243,7 @@ function makePlan(m) {
   const first = Math.min(...used.map(x => courseById(x.it.course).gap));
   const dishes = used.map(x => ({ r: x.r, course: x.it.course,
     due: at + (m.serve === "courses" ? courseById(x.it.course).gap - first : 0) }));
-  return { dishes, at, plan: planCooking(dishes) };
+  return { dishes, at, plan: Object.assign(planCooking(dishes, m.late), { late: !!m.late }) };
 }
 
 const DISH_COLOURS = ["#a04f2c", "#3f6f8f", "#5d7a3a", "#86589a", "#a8740f", "#2f7f78", "#b04a6a", "#6b6257"];
@@ -6216,24 +6310,15 @@ function dishesHTML(m) {
     '<button class="dl" data-m="card">Make the menu card →</button></div>';
 }
 function summaryHTML(dishes, at, plan) {
-  const far = plan.start < 0;
-  return '<p class="msum">Start at <b>' + esc(whenOf(plan.start)) + "</b> · <b>" + fmtMins(plan.hands) +
+  const far = plan.start < 0 && !plan.late;
+  return '<p class="msum">Start at <b>' + esc(plan.late ? clockOf(plan.start) : whenOf(plan.start)) + "</b> · <b>" + fmtMins(plan.hands) +
     "</b> of hands-on work · on the table at <b>" + clockOf(at) + "</b>" +
     (!far && plan.hands >= 90 && plan.hands > .88 * (at - plan.start) ? '<br><span class="ctl-label">There’s little slack in this one. For a calmer evening, start 20 minutes early or ask for a hand.</span>' : "") +
-    (far ? '<br><span class="ctl-label">Something here has to wait overnight, so it starts early.</span>' : "") + "</p>";
+    (far ? '<br><span class="ctl-label">Something here has to wait overnight, so it starts early.</span>' : "") +
+    dishes.flatMap(x => compsOf(x.r).filter(c => c.instead).map(c => '<br><span class="ctl-label">' + esc(splitTitle(x.r.title)[0]) + ": this leaves out " + esc(c.label.replace(/\s*\(instead\)/i, "")) + ". Open the recipe for that version.</span>")).join("") + "</p>";
 }
 
 /* ---- cook ---- */
-function stepAmounts(r, s) {
-  const f = scaleOf(r);
-  const binds = (s.uses || []).map(k => r.ingredients.find(i => i.key === k)).filter(Boolean).map(ing =>
-    '<span class="bind"><b>' + esc(amount(ing, f, store.units)) + "</b> " + esc(ing.name.toLowerCase()) + (ing.optional ? " (opt)" : "") + "</span>").join("");
-  return binds ? '<div class="binds">' + binds + "</div>" : "";
-}
-function stepText(r, s, full) {
-  const t = full ? s.detail || s.text : s.text;
-  return s.countsServings && !full ? t.replace(/\b\d+\b/, String(store.servings[r.id] || r.servings.base)) : t;
-}
 function stepTimer(r, t) {
   const n = roundsOf(r, t.s);
   const mins = n > 1 ? t.s.mins : t.free || (t.hands >= 3 ? t.hands : 0);   // one batch, or the part that runs without you
@@ -6241,6 +6326,12 @@ function stepTimer(r, t) {
     esc(splitTitle(r.title)[0] + ": " + t.s.text) + '" title="Start a ' + fmtMins(mins) + ' timer">⏱ ' + fmtMins(mins) + (n > 1 ? " × " + n : "") + "</button>" : "";
 }
 const stepBatches = (r, t) => roundsOf(r, t.s) > 1 ? '<div class="tl-n">' + roundsOf(r, t.s) + " batches, about " + fmtMins(t.hands) + " in all</div>" : "";
+// A word about prep: where you are in a run of it, and how to leave things.
+const runName = x => KINDS[x.kind].icon + " " + KINDS[x.kind].name;
+const stepPrep = t => (t.run ? '<div class="tl-n">' + KINDS[t.run.kind].icon + " " + t.nth + " of " + t.run.items.length + " " + KINDS[t.run.kind].now + "</div>" : "") + stepCare(t);
+const stepCare = t => !t.ahead ? "" :
+  t.raw ? '<div class="tl-n">Raw meat: wash the board, the knife and your hands before anything else.</div>' :
+  /potato(es)?\b/i.test(t.s.text) && !/potato (starch|flour)/i.test(t.s.text) && t.until - t.end > 10 ? '<div class="tl-n">Keep the potatoes in cold water until ' + clockOf(t.until) + ", so they don’t brown.</div>" : "";
 // What happens once your part is over: "Looks after itself; back to it at 6:12".
 function stepAfter(t) {
   if (t.free < 5) return "";
@@ -6263,9 +6354,9 @@ function cookHTML(m) {
       "<li><b>" + esc(name(t)) + "</b> " + esc(t.s.text) + " <i>" + (t.pre ? "Hot by " + clockOf(t.end) : "Back to it at " + clockOf(t.until)) + "</i></li>").join("");
     const next = plan.items.filter(t => !isDone(t))[1];
     html += '<section class="now" style="--dc:' + colourOf(now.d) + '"><div class="now-top"><span>' +
-        (m.done.length ? "Now" : "First") + " · " + esc(whenOf(now.start)) + "</span><span>" + left + " to go</span></div>" + head(now) +
+        (m.done.length ? "Now" : "First") + " · " + esc(plan.late ? clockOf(now.start) : whenOf(now.start)) + "</span><span>" + left + " to go</span></div>" + head(now) +
       '<p class="now-x">' + esc(stepText(r, now.s, true)) + "</p>" + stepAmounts(r, now.s) +
-      (now.s.tip ? '<div class="stip">' + esc(now.s.tip) + "</div>" : "") + stepBatches(r, now) + stepAfter(now) +
+      (now.s.tip ? '<div class="stip">' + esc(now.s.tip) + "</div>" : "") + stepBatches(r, now) + stepPrep(now) + stepAfter(now) +
       '<div class="now-acts"><button class="dl go" data-m="done">✓ Done, next</button>' + stepTimer(r, now) +
         (m.done.length ? '<button class="dl" data-m="undo">← Back</button>' : "") + "</div>" +
       (going ? '<div class="now-going"><span>Meanwhile</span><ul>' + going + "</ul></div>" : "") +
@@ -6292,7 +6383,7 @@ const duesOf = dishes => [...new Set(dishes.map(x => x.due))].sort((a, b) => a -
 
 // One step after another. Serving times and long gaps are rows of their own.
 function listHTML({ dishes, plan, now, isDone, head }) {
-  const rows = [], days = plan.start < 0;
+  const rows = [], days = plan.start < 0 && !plan.late;
   let day = null, busy = plan.start;
   const dues = duesOf(dishes);
   const serve = due => '<li class="tl-serve"><span class="tl-t">' + clockOf(due) + "</span><span>" + serveText(dishes, due) + "</span></li>";
@@ -6300,11 +6391,12 @@ function listHTML({ dishes, plan, now, isDone, head }) {
     while (dues.length && dues[0] <= t.start && dishes[t.d].due !== dues[0]) rows.push(serve(dues.shift()));
     if (days && dayOf(t.start) !== day) { day = dayOf(t.start); rows.push('<li class="tl-day">' + day + "</li>"); }
     if (t.hands && t.start - busy >= 15) rows.push('<li class="tl-gap">Nothing to do for ' + fmtMins(t.start - busy) + "</li>");
+    if (t.nth === 1) rows.push('<li class="tl-run">' + runName(t.run) + " · " + t.run.items.length + " things, about " + fmtMins(t.run.to - t.run.from) + "</li>");
     if (t.hands) busy = Math.max(busy, t.handsEnd);
     const r = dishes[t.d].r, on = isDone(t);
     rows.push('<li class="tl' + (on ? " done" : "") + (t === now ? " cur" : "") + '" data-tl="' + esc(stepKey(dishes, t)) + '" style="--dc:' + colourOf(t.d) + '">' +
       '<span class="tl-t">' + clockOf(t.start) + '</span><button class="tl-ck" aria-pressed="' + on + '" aria-label="Done: ' + esc(t.s.text) + '">✓</button>' +
-      "<div>" + head(t) + '<div class="tl-x">' + esc(stepText(r, t.s)) + stepTimer(r, t) + "</div>" + stepAmounts(r, t.s) + stepBatches(r, t) + stepAfter(t) + "</div></li>");
+      "<div>" + head(t) + '<div class="tl-x">' + esc(stepText(r, t.s)) + stepTimer(r, t) + "</div>" + stepAmounts(r, t.s) + stepBatches(r, t) + stepCare(t) + stepAfter(t) + "</div></li>");
   });
   dues.forEach(d => rows.push(serve(d)));
   return '<ol class="tline">' + rows.join("") + "</ol>";
@@ -6327,7 +6419,7 @@ function chartHTML({ dishes, plan, now, isDone }) {
     const extra = () => { sizes.push("auto"); return line++; };
     items.filter(t => t.start === at && stop(t) === at).forEach(t => own.set(t, extra()));
     if (dues.includes(at)) full.push([extra(), "", clockOf(at) + " · " + serveText(dishes, at)]);
-    if (plan.start < 0 && dayOf(at) !== day && at < dues[dues.length - 1]) { day = dayOf(at); full.push([extra(), " day", day]); }
+    if (plan.start < 0 && !plan.late && dayOf(at) !== day && at < dues[dues.length - 1]) { day = dayOf(at); full.push([extra(), " day", day]); }
     last[at] = line;
   });
   // A recipe can have two things on the go (potatoes boiling, onions being chopped).
@@ -6350,6 +6442,11 @@ function chartHTML({ dishes, plan, now, isDone }) {
     out.push(cell(left[d], last[mine[0].start], first[x.due], "g-thread", "", dc, to));
   });
   full.forEach(([row, cls, text]) => out.push(wide(row, row + 1, "g-row" + cls, "<span>" + text + "</span>")));
+
+  plan.runs.forEach(x => {
+    const a = last[x.from], b = first[x.to];
+    out.push(wide(a, b, "g-band", ""), cell(1, a, b, "g-run", runName(x)));
+  });
 
   // Times down the side: whenever something starts. Long stretches with nothing to do say so.
   const marks = [...new Set(items.map(t => t.start))].sort((a, b) => a - b), hands = items.filter(t => t.hands);
@@ -6549,19 +6646,29 @@ $("m-body").addEventListener("click", e => {
     case "less": case "more": bumpServings(r, b.dataset.m === "more" ? 1 : -1); save(); renderMenu(); break;
     case "cook": case "card": goMenuTab(b.dataset.m); window.scrollTo(0, 0); $("side").scrollTop = 0; break;
     case "done": case "retime": {
-      const { dishes, at, plan } = menuPlan(m), t = plan.items.find(t => !m.done.includes(stepKey(dishes, t)));
+      const { dishes, plan } = menuPlan(m), t = plan.items.find(t => !m.done.includes(stepKey(dishes, t)));
       if (!t) break;
       if (b.dataset.m === "done") {
         follow = true; markStep(m, stepKey(dishes, t), true);
         const again = $("m-body").querySelector('[data-m="done"]'); if (again) again.focus({ preventScroll: true });
         break;
       }
-      const d = new Date(), then = d.getHours() * 60 + d.getMinutes() + (at - t.start), up = Math.ceil(then / 5) * 5 % DAY;
-      m.time = String(Math.floor(up / 60)).padStart(2, "0") + ":" + String(up % 60).padStart(2, "0");
+      // A plan normally keeps out of the night. If that pushes the step away from now,
+      // you're plainly up, so plan straight through instead.
+      const d = new Date(), now = d.getHours() * 60 + d.getMinutes();
+      const next = () => { const p = menuPlan(m); return { at: p.at, start: p.plan.items.find(t => !m.done.includes(stepKey(p.dishes, t))).start }; };
+      let up;
+      for (const late of [false, true]) {
+        if (late) m.late = true; else delete m.late;
+        const n = next();
+        up = ((Math.ceil((now + n.at - n.start) / 5) * 5) % DAY + DAY) % DAY;
+        m.time = String(Math.floor(up / 60)).padStart(2, "0") + ":" + String(up % 60).padStart(2, "0");
+        if (((next().start - now) % DAY + DAY) % DAY < 5) break;
+      }
       save(); renderMenu(); toast("Re-timed: on the table at " + clockOf(up) + "."); break;
     }
     case "undo": follow = true; m.done.pop(); save(); renderMenu(); break;
-    case "reset": m.done = []; save(); renderMenu(); break;
+    case "reset": m.done = []; delete m.late; save(); renderMenu(); break;
     case "print": $("book").innerHTML = paperHTML(cardData(m)); use("menu-print"); runPrint("print-book", cardData(m).t); break;
     case "share": shareMenu(); break;
     case "full": showGuest(cardData(m), false); break;
@@ -6570,7 +6677,7 @@ $("m-body").addEventListener("click", e => {
 $("m-body").addEventListener("change", e => {
   const m = theMenu(), x = e.target;
   if (x.dataset.course) { m.items.find(i => i.id === x.dataset.course).course = x.value; save(); renderMenu(); }
-  else if (x.id === "m-time" && x.value) { m.time = x.value; save(); renderMenu(); }
+  else if (x.id === "m-time" && x.value) { m.time = x.value; delete m.late; save(); renderMenu(); }
 });
 let wordTimer;
 $("m-body").addEventListener("input", e => {
@@ -6656,9 +6763,7 @@ $("surprise").addEventListener("click", () => {
   if (live.length) openRecipe(live[Math.floor(Math.random() * live.length)].id, "surprise");
 });
 function bump(dir) {
-  const r = current, s = store.servings[r.id] || r.servings.base;
-  const step = r.servings.base >= 8 ? 2 : 1;
-  store.servings[r.id] = Math.min(r.servings.max, Math.max(r.servings.min, s + dir*step));
+  bumpServings(current, dir);
   use("scale"); renderDetail();
 }
 $("minus").addEventListener("click", ()=>bump(-1));

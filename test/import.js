@@ -71,4 +71,12 @@ r2.$("#add-json").value = "```json\n" + JSON.stringify({ ...recipe, title: "Fenc
 r2.click(r2.$("#add-import"));
 t.eq(r2.$$(".card").length, n0 + 1, "markdown-fenced JSON still imports");
 
+r2.w.__odd = { ...recipe, title: "Odd Soup", source: { site: "Odd", url: "javascript:alert(1)" }, servings: { base: 0 },
+  components: [{ id: "broth", label: "Broth" }, { id: "finish", label: "Finish", optional: true, instead: true }],
+  steps: recipe.steps.map(s => ({ ...s, ahead: false })) };
+const odd = r2.w.eval("normaliseImported(__odd).recipe");
+t.eq(odd.source.url, "", "a link that isn't a web page is dropped");
+t.eq(odd.servings.base, 4, "servings of 0 can't break the amounts");
+t.eq(odd.components[1].optional + " " + odd.components[1].instead + " " + odd.steps[0].ahead, "true true false", "optional parts and prep hints are kept");
+
 t.done();
