@@ -41,12 +41,15 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
   30 min or less…), combinable with each other and the search. Types come from the tags, so imported
   recipes fall into them too. The counts follow the search, and greyed-out pills would find nothing.
 - **Menu planner.** Press *＋ Menu* on several recipes and the *Menu* button turns them into one meal:
+  - *Ingredients* is one list of everything to get out, by where it's kept, at the servings you've set.
+    The same thing under different names is added up ("Garlic clove" and "Minced garlic"), with each
+    dish's share beside it. Tick things off as you find them; needing more of something unticks it.
   - *Cook* merges every step into one order, planned backwards from when you want to eat. Each step is
     split into the minutes that need your hands and the minutes it runs by itself, so one dish's rising
     or baking is filled with another's chopping. It tries about a hundred orders and keeps the one
     that starts latest with the least hot food standing around, then moves prep that keeps into any
     gaps. Similar prep is put together across dishes where nothing suffers for it: all the chopping
-    while the board is out, vegetables before raw meat, then the sauces and dry mixes. It assumes one cook and one oven: dishes needing
+    while the board is out, vegetables before raw meat, then the sauces and dry mixes, each with one list of what it takes. It assumes one cook and one oven: dishes needing
     different heats take turns. The next step is shown large, with its amounts, a timer, what's going
     on meanwhile, and a button to re-time everything if you're running late. Below it is the whole
     order, as columns (one per recipe, time running down, like a Gantt chart) or as a list.

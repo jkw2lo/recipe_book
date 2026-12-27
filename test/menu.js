@@ -62,6 +62,25 @@ t.eq(pot.start >= 1140 - 100, true, "without starting any earlier");
 const tea = plan([dish("thaiicedtea-hotthaikitchen")]);
 t.eq(tea.items.length + " " + tea.items.some(x => x.s.comp === "american"), "6 false", "an \"instead\" version isn't made as well");
 
+t.section("one list of ingredients");
+const list = (ids, units = "us") => { a.w.__d = ids.map(id => ({ r: rec(id) })); a.w.__u = units; return Object.fromEntries(ev("gather(menuIngredients(__d), __u)").map(x => [x.id, x])); };
+const spoons = q => { a.w.__q = q; return ev("fmtSpoons(__q)"); };
+t.eq([1.5, 3, 4, 7.5, 12, 16, 48, 150, 80].map(spoons).join(" | "), "1 1/2 tsp | 1 Tbsp | 1 Tbsp + 1 tsp | 2 1/2 Tbsp | 1/4 cup | 1/3 cup | 1 cup | 3 cups + 2 Tbsp | 1 2/3 cups", "spoons add up to cups the way you'd measure them");
+const four = ["gamjajorim-koreanbapsang", "potatochickenwings-goldendennis", "oimuchim-pupswithchopsticks", "macaronisalad-mykoreankitchen"], all4 = list(four);
+t.eq(all4.garlic.total + " / " + all4.garlic.from.map(x => x.amt).join(", "), "about 4 cloves / 1 tsp minced, 2 cloves, 1 clove", "garlic is added up, with each dish's share");
+t.eq(all4.soy_sauce.from.length > 1 && !Object.keys(all4).some(k => /water|^ice$/.test(k)), true, "shared bottles are listed once, and water isn't");
+const pasta = list(["macaronisalad-mykoreankitchen", "fettuccinealfredo-allrecipes"].filter(rec));
+t.eq(Object.keys(pasta).filter(k => /macaroni|fettuccine|pasta/.test(k)).includes("dried_pasta"), false, "different pastas stay apart");
+t.eq(!!list(["thaiicedtea-hotthaikitchen"]).half_and_half, false, "nothing for an \"instead\" version");
+// Whatever is added up in metric must equal the recipes' own numbers, and nothing may go missing.
+let lost = 0, wrong = 0;
+R.forEach(r => { const rows = Object.values(list([r.id], "metric")), want = r.ingredients.filter(i => { a.w.__n = i.name; return ev("groceryOf(__n)") && !((r.components || []).find(c => c.id === i.comp) || {}).instead; });
+  a.w.__r = r; const got = new Set(want.map(i => { a.w.__n = i.name; return ev("groceryOf(__n)").id; }));
+  if (got.size !== rows.length) lost++; if (rows.some(x => /NaN|undefined|Infinity/.test(x.total + x.name))) wrong++; });
+t.eq(lost + " " + wrong, "0 0", "every ingredient of every recipe is on its list");
+const grams = list(R.map(r => r.id), "metric").butter.total;
+t.eq(grams, ev("fmtMetric(RECIPES.flatMap(r => r.ingredients).filter(i => (groceryOf(i.name) || {}).id === 'butter').reduce((n, i) => n + i.metric.qty * scaleOf(RECIPES.find(r => r.ingredients.includes(i))), 0))") + " g", "and the sums are right");
+
 t.section("a known dinner");
 const p = plan(["karaage-justonecookbook", "matchacookies-justonecookbook", "sigeumchinamul-mykoreankitchen"].map(id => dish(id)));
 t.eq(p.items.length, 9 + 12 + 6, "every step of every dish is there");
@@ -118,6 +137,22 @@ t.eq(a.$("#d-title").textContent, "Tonkatsu (Pork Katsu)", "a dish opens its rec
 a.click(a.$("#back"));
 t.eq(a.$("#menu").classList.contains("hidden"), false, "and closing that comes back to the menu");
 
+t.section("getting everything out");
+a.click(a.$('#m-tabs [data-tab="ings"]'));
+const rowsN = a.$$("[data-have]").length;
+t.eq(rowsN > 20 && a.$(".in-top").textContent.includes(rowsN + " of " + rowsN), true, "the Ingredients tab lists the lot");
+const eggs = () => a.$('[data-have="eggs"]');
+a.click(eggs());
+t.eq(eggs().getAttribute("aria-pressed") + " " + a.$(".in-top").textContent.includes(rowsN - 1 + " of " + rowsN), "true true", "tapping one ticks it off");
+t.eq(ev("listText(theMenu())").includes("Eggs"), false, "and leaves it out of what's copied");
+t.eq(ev("cleanMenu(JSON.parse(JSON.stringify(theMenu()))).have.eggs") === ev("theMenu().have.eggs"), true, "ticks are kept in a backup");
+a.click(a.$('[data-munits="metric"]'));
+t.eq(eggs().getAttribute("aria-pressed"), "true", "changing units keeps the tick");
+a.click(a.$('[data-munits="us"]'));
+ev("bumpServings(RECIPES.find(r => r.id === 'tonkatsu-justonecookbook'), 1); bumpServings(RECIPES.find(r => r.id === 'tonkatsu-justonecookbook'), 1); renderMenu()");
+t.eq(a.$('[data-have="panko"]') && eggs().getAttribute("aria-pressed"), "false", "needing more unticks it");
+ev("delete store.servings['tonkatsu-justonecookbook']; theMenu().have = {}; save(); renderMenu()");
+
 t.section("cooking through it");
 a.click(a.$('#m-tabs [data-tab="cook"]'));
 const steps = ev("menuDishes(theMenu()).reduce((n, x) => n + stepGraph(x.r).length, 0)");
@@ -161,6 +196,16 @@ const off = ev(`(() => {
   return out.join();
 })()`);
 t.eq(off, "", "re-timing puts the next step at now, to the nearest 5 minutes, at any hour");
+
+t.section("held upright");
+const turn = (w, h) => { a.w.innerWidth = w; a.w.innerHeight = h; a.w.dispatchEvent(new a.w.Event("resize")); return a.$$(".gantt").length ? "columns" : "list"; };
+ev("store.menuView = undefined; renderMenu()");
+t.eq([turn(1180, 820), turn(600, 960), turn(820, 1180), turn(375, 812)].join(), "columns,list,columns,list", "columns when four dishes fit across, otherwise the list");
+ev("store.menuView = 'list'; renderMenu()");
+for (let i = 0; i < 4; i++) a.click(a.$('[data-m="done"]'));
+t.eq(a.$(".tl-past summary").textContent + " / " + a.$$(".tl-past .tl.done").length, "✓ 4 steps done / 4", "finished steps fold away");
+t.eq(a.$("#m-body > .tline > .tl").classList.contains("cur"), true, "so the step you're on comes first");
+ev("theMenu().done = []; save(); renderMenu()"); turn(1024, 768);
 
 t.section("the card");
 a.click(a.$('#m-tabs [data-tab="card"]'));

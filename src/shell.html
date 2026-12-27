@@ -386,7 +386,7 @@ mark { background:var(--accent-soft); color:var(--accent); padding:0 .0625rem; b
 .mhead h2 { margin:0; }
 .mhead .sortsel { max-width:13rem; text-overflow:ellipsis; }
 .mhead .linkish { margin:0; color:var(--ink-3); }
-#m-tabs { margin-bottom:1rem; }
+#m-tabs, #m-wake { margin-bottom:1rem; }
 .mfield { display:inline-flex; align-items:center; gap:.5rem; }
 .mfield .search { flex:none; min-width:0; width:auto; }
 .mtitle { flex:1 1 100%; }
@@ -428,6 +428,32 @@ mark { background:var(--accent-soft); color:var(--accent); padding:0 .0625rem; b
 .tl-n { font-size:.7813rem; color:var(--passive); margin-top:.3125rem; }
 .tl-day { font-weight:650; margin:1rem 0 .5rem; }
 .tl-run { font-weight:600; font-size:.875rem; color:var(--ink-2); padding:.625rem 0 .375rem; }
+.runlist { font-weight:400; font-size:.875rem; color:var(--ink-2); margin-top:.5rem; border:1px solid var(--line); border-radius:.5rem; background:var(--bg); padding:0 .75rem; }
+.runlist summary { cursor:pointer; padding:.5rem 0; font-weight:550; }
+.runlist ul { list-style:none; margin:0; padding:0 0 .5rem; columns:18rem 2; column-gap:1.5rem; }
+.runlist li { break-inside:avoid; padding:.3125rem 0; border-top:1px solid var(--line); }
+.runlist li b { color:var(--ink); font-weight:600; }
+.in-top { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; }
+.in-top .msum { margin:.5rem 0 1rem; }
+.in-top .seg { flex:none; }
+.in-cols { columns:20rem 2; column-gap:1.25rem; }
+.in-sec { break-inside:avoid; margin-bottom:1.25rem; }
+.in-sec h4 { margin:0 0 .5rem; }
+.in-list { list-style:none; margin:0; padding:0; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+.in-list li + li { border-top:1px solid var(--line); }
+.in-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.625rem; width:100%; align-items:start; border:0; background:none; font:inherit; color:inherit; text-align:left; padding:.5625rem .75rem; cursor:pointer; }
+.in-row:hover { background:var(--bg); }
+.in-ck { width:1.25rem; height:1.25rem; border-radius:50%; border:1.5px solid var(--line-2); color:transparent; font-size:.6875rem; line-height:1.125rem; text-align:center; margin-top:.0625rem; }
+.in-q { font-weight:600; text-align:right; max-width:9rem; font-variant-numeric:tabular-nums; }
+.in-from { display:flex; flex-wrap:wrap; gap:0 .75rem; font-size:.7813rem; color:var(--ink-3); }
+.in-f::before { content:""; display:inline-block; width:.4375rem; height:.4375rem; border-radius:50%; background:var(--dc); margin-right:.3125rem; vertical-align:.0625rem; }
+.in-f b, .runlist .in-f b { white-space:nowrap; font-weight:600; color:var(--ink-2); }
+.in-row.have .in-ck { background:var(--accent); border-color:var(--accent); color:#fff; }
+.in-row.have .in-n, .in-row.have .in-q { opacity:.5; }
+.in-row.have .in-nm, .in-row.have .in-q { text-decoration:line-through; }
+.tl-past { margin-bottom:.625rem; }
+.tl-past summary { cursor:pointer; color:var(--ink-3); font-size:.875rem; padding:.375rem 0; }
+.g-more { color:var(--accent); font-weight:550; margin-left:auto; }
 .tl-gap { color:var(--ink-3); font-size:.8125rem; text-align:center; padding:.375rem 0 .625rem; }
 .tl-serve { display:grid; grid-template-columns:4.75rem minmax(0,1fr); gap:.5rem; background:var(--accent-soft); color:var(--accent); font-weight:600;
   border-radius:.5rem; padding:.625rem .75rem .625rem 1rem; margin:.5rem 0 .875rem; }
@@ -612,6 +638,16 @@ html.guesting :is(#timers, .expand) { display:none !important; }
   html.tablet .gb { font-size:.875rem; }
   html.tablet .g-time { font-size:.8125rem; }
   html.tablet .now-acts .tbtn { min-height:2.75rem; margin:0; }
+  html.tablet .tl-past summary { padding:.75rem 0; font-size:1rem; }
+  html.tablet .ctl-label, html.tablet .mname small, html.tablet .chip, html.tablet .now-top, html.tablet .now-going, html.tablet .now-next,
+  html.tablet .now-going > span, html.tablet .gkey, html.tablet .mwords label, html.tablet .opt { font-size:.875rem; }
+  html.tablet .side h4, html.tablet .num, html.tablet .g-run, html.tablet .g-free, html.tablet .g-back { font-size:.8125rem; }
+  html.tablet .gb .tl-ck { width:1.75rem; height:1.75rem; margin:0 0 .125rem .25rem; font-size:.875rem; }   /* the whole block takes the tap */
+  html.tablet .in-row { padding:.75rem .875rem; font-size:1rem; }
+  html.tablet .in-ck { width:1.625rem; height:1.625rem; line-height:1.5rem; font-size:.875rem; }
+  html.tablet .in-from { font-size:.875rem; }
+  html.tablet .runlist { font-size:1rem; }
+  html.tablet .runlist summary { padding:.75rem 0; }
   html.tablet .mwords summary { padding:.75rem 0; font-size:.9375rem; }
 }
 @media (max-width: 480px) { .looks { grid-template-columns:repeat(4, minmax(0,1fr)); gap:.375rem; } .looks button { font-size:.6875rem; line-height:1.2; } .tl { grid-template-columns:4.25rem 1.5rem minmax(0,1fr); padding-inline:.5rem; gap:.375rem; } }
@@ -938,7 +974,7 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
     </div>
     <div class="dl-row" style="margin-top:0">
       <div class="seg" id="m-tabs" role="group" aria-label="Menu planner view">
-        <button data-tab="dishes">Dishes</button><button data-tab="cook">Cook</button><button data-tab="card">Menu card</button>
+        <button data-tab="dishes">Dishes</button><button data-tab="ings">Ingredients</button><button data-tab="cook">Cook</button><button data-tab="card">Menu card</button>
       </div>
       <button class="wake hidden" id="m-wake" aria-pressed="false" title="Stop the screen dimming while you cook">☼ Keep screen awake</button>
     </div>
@@ -1051,7 +1087,8 @@ function fmtMetric(n) {
 }
 /* Units that inflect. Weights and abbreviations (g, ml, tsp, Tbsp, oz, lb) never do. */
 const SING = { cups:"cup", stalks:"stalk", heads:"head", cloves:"clove", pods:"pod",
-               leaves:"leaf", sticks:"stick", drops:"drop", pieces:"piece" };
+               leaves:"leaf", sticks:"stick", drops:"drop", pieces:"piece",
+               links:"link", slices:"slice", yolks:"yolk", whites:"white", servings:"serving" };
 const PLUR = Object.fromEntries(Object.entries(SING).map(([p,s]) => [s,p]));
 function unitFor(u, q) {
   if (!u) return "";
@@ -2671,7 +2708,7 @@ const FEATURE_NAMES = {
   "pdf-recipe":"Printed a recipe", "pdf-book":"Printed the book", "export-json":"Exported JSON",
   "export-picker":"Exported for the meal picker", backup:"Opened backup", import:"Imported a recipe",
   remove:"Removed a recipe", restore:"Restored a recipe", shuffle:"Other ideas", textsize:"Bigger text", tablet:"Tablet mode",
-  "menu-add":"Added to a menu", "menu-cook":"Menu cooking order", "menu-card":"Menu card", "menu-print":"Printed a menu", "menu-share":"Shared a menu"
+  "menu-add":"Added to a menu", "menu-cook":"Menu cooking order", "menu-ings":"Menu ingredients", "menu-card":"Menu card", "menu-print":"Printed a menu", "menu-share":"Shared a menu"
 };
 
 /* Bucketed opens for the column chart: days of the month, months of the year,
@@ -3250,11 +3287,12 @@ function tryPlan(dishes, margin, far, noise, tilt) {
 /* ---------------- menu planner: your menus ----------------
    store.menus holds them all; store.menuId is the one ＋ Menu adds to. */
 const newMenu = () => ({ id: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), title: "", note: "",
-  time: "19:00", serve: "together", look: "classic", items: [], done: [] });
+  time: "19:00", serve: "together", look: "classic", items: [], done: [], have: {} });
 function theMenu() {
   if (!store.menus.length) store.menus.push(newMenu());
   let m = store.menus.find(x => x.id === store.menuId);
   if (!m) { m = store.menus[store.menus.length - 1]; store.menuId = m.id; }
+  if (!m.have) m.have = {};   // menus saved before the ingredients list
   return m;
 }
 // Saved or restored data in a shape the planner can rely on; null if it isn't a menu.
@@ -3266,6 +3304,7 @@ function cleanMenu(raw) {
   m.items = raw.items.filter(x => x && typeof x.id === "string").map(x => Object.assign({ id: x.id, course: courseById(x.course).id },
     typeof x.name === "string" ? { name: x.name } : {}, typeof x.desc === "string" ? { desc: x.desc } : {}));
   if (raw.late === true) m.late = true;
+  if (raw.have && typeof raw.have === "object") Object.keys(raw.have).forEach(k => { if (typeof raw.have[k] === "string") m.have[k] = raw.have[k]; });
   m.done = Array.isArray(raw.done) ? raw.done.filter(k => typeof k === "string") : [];
   return m;
 }
@@ -3357,14 +3396,24 @@ function renderMenu() {
     ? '<div class="empty"><p><b>Nothing on this menu yet.</b></p><p>Press <b>＋ Menu</b> on the recipes you want to serve. ' +
       'Then <i>Cook</i> gives you one order for all of them, and <i>Menu card</i> dresses it up like a restaurant’s.</p>' +
       (isDesk() ? "" : '<p><button class="dl" data-m="browse">Browse recipes</button></p>') + "</div>"
-    : menuTab === "cook" ? cookHTML(m) : menuTab === "card" ? cardHTML(m) : dishesHTML(m);
+    : menuTab === "cook" ? cookHTML(m) : menuTab === "ings" ? ingsHTML(m) : menuTab === "card" ? cardHTML(m) : dishesHTML(m);
   if (menuTab === "card" && !empty) renderCard();
   const g = document.querySelector("#m-body .gantt");
   $("menu").classList.toggle("wide", !!g);
+  chartHint();
   if (g && kept) { g.scrollTop = kept[0]; g.scrollLeft = kept[1]; }
   if (g && (follow || (!kept && m.done.length))) followChart(g);
   follow = false;
 }
+function chartHint() {
+  const g = document.querySelector("#m-body .gantt");
+  if (g) document.querySelector("#m-body .g-more").classList.toggle("hidden", g.scrollWidth <= g.clientWidth + 8);
+}
+// Turning a tablet can change which view fits.
+window.addEventListener("resize", () => {
+  if (!menuOpen() || menuTab !== "cook" || !menuDishes(theMenu()).length) return;
+  if ((menuView() === "chart") !== !!document.querySelector("#m-body .gantt")) renderMenu(); else chartHint();
+});
 // Bring the step you're on into view, inside the chart only: the page itself stays put.
 let follow = false;
 function followChart(g) {
@@ -3396,7 +3445,8 @@ function dishesHTML(m) {
         '<button data-serve="courses" aria-pressed="' + (m.serve === "courses") + '">In courses</button></div></div>' +
     '<ul class="mlist">' + menuDishes(m).map(row).join("") + "</ul>" +
     summaryHTML(dishes, at, plan) +
-    '<div class="dl-row"><button class="dl go" data-m="cook">See the cooking order →</button>' +
+    '<div class="dl-row"><button class="dl go" data-m="ings">Get the ingredients out →</button>' +
+    '<button class="dl" data-m="cook">See the cooking order →</button>' +
     '<button class="dl" data-m="card">Make the menu card →</button></div>';
 }
 function summaryHTML(dishes, at, plan) {
@@ -3408,6 +3458,142 @@ function summaryHTML(dishes, at, plan) {
     dishes.flatMap(x => compsOf(x.r).filter(c => c.instead).map(c => '<br><span class="ctl-label">' + esc(splitTitle(x.r.title)[0]) + ": this leaves out " + esc(c.label.replace(/\s*\(instead\)/i, "")) + ". Open the recipe for that version.</span>")).join("") + "</p>";
 }
 
+/* ---- ingredients: one list for the whole menu ----
+   The same thing goes by several names ("Garlic clove", "Minced garlic"), so entries are
+   matched on the picker's ids (ingId). Those are a little too broad for a kitchen in
+   places: these are the ones where two names really are two things to get out. */
+const APART = new Set(["dried_pasta", "dashi", "dark_chocolate", "yeast", "brown_sugar", "rice_vinegar"]);
+const NAMES = { eggs: "Eggs", scallion: "Green onions", garlic: "Garlic", potato: "Potatoes", carrot: "Carrots", onion: "Onions", lemon: "Lemons", cucumber: "Cucumbers",
+  salt: "Salt", sugar: "Sugar", powdered_sugar: "Powdered sugar", butter: "Butter", milk: "Milk", flour: "Flour", cooking_oil: "Neutral oil", sesame_oil: "Sesame oil",
+  sesame_seeds: "Sesame seeds", vanilla_extract: "Vanilla extract", black_pepper: "Black pepper", heavy_cream: "Heavy cream", chicken_thigh: "Chicken thighs",
+  soy_sauce: "Soy sauce", yogurt: "Yogurt", chinese_sausage: "Chinese sausage", shiitake: "Shiitake mushrooms", gochugaru: "Gochugaru (Korean pepper flakes)", glutinous_rice_flour: "Glutinous rice flour" };
+const SHELVES = [
+  { id: "veg",    label: "Vegetables, fruit & herbs", test: /onion|garlic|shallot|scallion|negi|leek|chive|ginger|galangal|lemon|lime|carrot|potato(?!_starch)|daikon|radish|burdock|cabbage|spinach|shungiku|lettuce|celery|cucumber|pepper(?!corn|_flake)(?<!black_pepper|white_pepper)|chili(?<!dried_chili)|tomato|shiitake|enoki|maitake|mushroom|corn$|banana|grape|apple|berr|basil|thyme|rosemary|cilantro|parsley|mint|bay_lea|broccoli|bean_sprout|zucchini|eggplant|okra|pumpkin|squash|avocado|bok_choy/ },
+  { id: "meat",   label: "Meat & fish", test: /beef|pork|chicken|oxtail|ox_tail|wings|sausage|char_siu|bacon|ham$|lamb|duck|turkey|fish|salmon|tuna|shrimp|prawn|squid|scallop|clam|mussel|crab|narutomaki|eomuk/ },
+  { id: "fridge", label: "Fridge", test: /^eggs$|milk|butter|cream|cheese|parmesan|romano|yogurt|tofu|inari_age|half_and_half|kimchi|rice_cake|shirataki|mayo|miso/ },
+  { id: "dry",    label: "Cupboard", test: /./ }
+];
+const CUPBOARD = /stock|sauce|powder|dried|starch|flour|canned|tinned|condensed|evaporated|coconut|chocolate|cream_of|peanut|rice_wine|pecan|walnut|syrup|noodle|seed|extract|_salt|ground_(?!beef|pork|chicken|turkey|meat)|oil$|vinegar|dressing/;
+const placeOf = id => CUPBOARD.test(id) ? "dry" : SHELVES.find(p => p.test.test(id)).id;
+// "2 stalks" of green onion is just 2 green onions, and "1" garlic is a clove.
+const COUNTED = { scallion: { stalk: "" }, chinese_sausage: { link: "" }, garlic: { "": "clove" } };
+
+function groceryOf(name) {
+  let id = ingId(name);
+  if (!id || isWaterId(id)) return null;
+  const known = id = TO_VOCAB[id] || TO_NEW[id] || id;
+  // "Sesame, poppy or cheese" is a choice, so it isn't added to anything.
+  if (APART.has(id) || /, .+ or /.test(name)) id = cleanName(name).replace(/ /g, "_");
+  const form = id === "eggs" ? (/\byolk/i.test(name) ? "yolks" : /\bwhite/i.test(name) ? "whites" : "") :
+    id === "lemon" && /juice/i.test(name) ? "juice" : id === "garlic" && /minced/i.test(name) ? "minced" : id === "scallion" && /chopped/i.test(name) ? "chopped" : "";
+  return { id, form, place: placeOf(known) };
+}
+// Teaspoons, as you'd measure them: 150 is "3 cups + 2 Tbsp".
+function fmtSpoons(t) {
+  if (t < 3 - 1e-6) return fmtQty(t) + " tsp";
+  const spoons = x => {
+    x = Math.round(x * 4) / 4;
+    const w = Math.floor(x / 3 + 1e-6), rest = x - w * 3;
+    if (rest < .1) return w + " Tbsp";
+    return Math.abs(rest - 1.5) < .1 ? fmtQty(w + .5) + " Tbsp" : (w ? w + " Tbsp + " : "") + fmtQty(rest) + " tsp";
+  };
+  if (t < 12 - 1e-6) return spoons(t);
+  const c = t / 48, whole = Math.floor(c + .01), f = [0, 1/4, 1/3, 1/2, 2/3, 3/4].find(f => Math.abs(c - whole - f) < .011);
+  if (f !== undefined) return fmtQty(whole + f) + " " + unitFor("cups", whole + f);
+  const q = Math.floor(c * 4 + .01) / 4, half = Math.round((t - q * 48) / 1.5) * 1.5;   // to half a tablespoon
+  return half >= 12 ? fmtSpoons((q + .25) * 48) : fmtQty(q) + " " + unitFor("cups", q) + (half ? " + " + spoons(half) : "");
+}
+function fmtOunces(q) {
+  const lb = q / 16;
+  if (lb < 1) return fmtQty(q) + " oz";
+  if (Math.abs(lb * 4 - Math.round(lb * 4)) < .08) return fmtQty(Math.round(lb * 4) / 4) + " lb";
+  return Math.floor(lb) + " lb + " + fmtQty(Math.round((q % 16) * 2) / 2) + " oz";
+}
+/* parts: [{ ing, f, form, id }] of one thing. Adds up what can be added (spoons with cups,
+   ounces with pounds) and joins what can't: "2 cloves + 1 tsp minced". */
+const SPOONS = { tsp: 1, Tbsp: 3, cup: 48 }, OUNCES = { oz: 1, lb: 16 };
+function addUp(parts, units, total) {
+  const sums = new Map(), loose = new Set();
+  parts.forEach(({ ing, f, form, id }) => {
+    // Eggs are counted, even where a recipe also gives their weight.
+    const metric = units === "metric" && id !== "eggs", side = metric ? ing.metric : ing.us;
+    const q = side ? side.qty * (ing.scalable === false ? 1 : f) : 0;
+    let u = side ? SING[side.unit] || side.unit : "";
+    if (!q) { if (u && u !== "optional") loose.add(u); return; }
+    if (COUNTED[id] && u in COUNTED[id]) u = COUNTED[id][u];
+    const kind = !metric && SPOONS[u] ? "spoons" : !metric && OUNCES[u] ? "ounces" : u;
+    const key = kind + "|" + form, had = sums.get(key) || { kind, form, q: 0, n: 0, qty: q, u };
+    had.q += q * (kind === "spoons" ? SPOONS[u] : kind === "ounces" ? OUNCES[u] : 1);
+    had.n++; sums.set(key, had);
+  });
+  // Garlic comes in cloves, however it's measured: about a teaspoon (5 g) each.
+  if (total && parts[0].id === "garlic" && sums.size > 1) {
+    const each = x => x.kind === "clove" || x.kind === "spoons" ? x.q : /^(g|ml)$/.test(x.kind) ? x.q / 5 : 0;
+    const n = Math.ceil([...sums.values()].reduce((a, x) => a + each(x), 0) - .01);
+    return "about " + n + " " + unitFor("cloves", n);
+  }
+  const out = [...sums.values()].map(({ kind, form, q, n, qty, u }) => {
+    const txt = n === 1 ? (units === "metric" && u ? fmtMetric(qty) : fmtQty(qty)) + (u ? " " + unitFor(u, qty) : "") : kind === "spoons" ? fmtSpoons(q) : kind === "ounces" ? fmtOunces(q) :
+      (units === "metric" && kind ? fmtMetric(q) : fmtQty(q)) + (kind ? " " + unitFor(kind, q) : "");
+    return txt + (form ? " " + unitFor(form, q) : "");
+  });
+  if (!out.length) return [...loose].join(", ");
+  return out.join(" + ") + (loose.size ? ", plus " + (loose.size === 1 && /^(to |for )/.test([...loose][0]) ? "some " + [...loose][0] : "a bit extra") : "");
+}
+/* used: [{ r, d, ing }] → one row per thing to get out: { id, name, place, total, optional,
+   sig, from: [{ d, amt, name, optional }] }. */
+function gather(used, units) {
+  const rows = new Map();
+  used.forEach(({ r, d, ing }) => {
+    const g = groceryOf(ing.name);
+    if (!g) return;
+    const row = rows.get(g.id) || { id: g.id, place: g.place, parts: [] };
+    row.parts.push({ ing, d, f: scaleOf(r), form: g.form, id: g.id });
+    rows.set(g.id, row);
+  });
+  return [...rows.values()].map(({ id, place, parts }) => {
+    const names = [...new Set(parts.map(p => p.ing.name))], each = [...new Set(parts.map(p => p.d))];
+    if (names.length === 1) parts.forEach(p => { p.form = ""; });   // the name says it already
+    return { id, place, total: addUp(parts, units, true), sig: addUp(parts, "us"), optional: parts.every(p => p.ing.optional),
+      name: names.length === 1 ? names[0].replace(/, (for|to|beaten|melted|room|grated|finely|such).*$/, "") : NAMES[id] || names.map(n => n.split(",")[0]).sort((a, b) => a.length - b.length)[0],
+      from: each.map(d => { const mine = parts.filter(p => p.d === d); return { d, amt: addUp(mine, units), optional: mine.every(p => p.ing.optional) }; }) };
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+// Everything the plan uses: an "instead" version isn't made, so it isn't fetched either.
+function menuIngredients(dishes) {
+  return dishes.flatMap(({ r }, d) => {
+    const skip = new Set(compsOf(r).filter(c => c.instead).map(c => c.id));
+    return r.ingredients.filter(i => !skip.has(i.comp)).map(ing => ({ r, d, ing }));
+  });
+}
+const fromHTML = (row, dishes) => row.from.map(x => '<span class="in-f" style="--dc:' + colourOf(x.d) + '">' + esc(splitTitle(dishes[x.d].r.title)[0]) +
+  (row.from.length > 1 && x.amt ? " <b>" + esc(x.amt) + "</b>" : "") + (x.optional && !row.optional ? " (optional)" : "") + "</span>").join("");
+
+// A tick remembers the amount it was for, so needing more unticks it.
+const haveIt = (m, row) => m.have[row.id] === "✓" + row.sig;
+function ingsHTML(m) {
+  const { dishes } = menuPlan(m), rows = gather(menuIngredients(dishes), store.units), left = rows.filter(x => !haveIt(m, x)).length;
+  return '<div class="in-top"><p class="msum"><b>' + (left ? left + " of " + rows.length + " to get out" : "You’ve got everything") + "</b><br>" +
+      '<span class="ctl-label">For the whole menu, at the servings you’ve set. Tick things off as you find them.</span></p>' +
+    '<div class="seg" id="m-units" role="group" aria-label="Units">' + [["us", "US"], ["metric", "Metric"]].map(([v, l]) => '<button data-munits="' + v + '" aria-pressed="' + (store.units === v) + '">' + l + "</button>").join("") + "</div></div>" +
+    '<div class="in-cols">' + SHELVES.map(p => {
+      const mine = rows.filter(x => x.place === p.id);
+      return mine.length ? '<section class="in-sec"><h4>' + esc(p.label) + '</h4><ul class="in-list">' + mine.map(x => {
+        const on = haveIt(m, x);
+        return '<li><button class="in-row' + (on ? " have" : "") + '" data-have="' + esc(x.id) + '" aria-pressed="' + on + '"><span class="in-ck" aria-hidden="true">✓</span>' +
+          '<span class="in-n"><span class="in-nm">' + esc(x.name) + "</span>" + (x.optional ? ' <span class="opt">optional</span>' : "") + '<span class="in-from">' + fromHTML(x, dishes) + "</span></span>" +
+          '<span class="in-q">' + esc(x.total) + "</span></button></li>";
+      }).join("") + "</ul></section>" : "";
+    }).join("") + "</div>" +
+    '<div class="dl-row"><button class="dl go" data-m="cook">See the cooking order →</button><button class="dl" data-m="copylist">Copy what’s left</button>' +
+      (left < rows.length ? '<button class="dl" data-m="nohave">Untick everything</button>' : "") + '<span class="ctl-label" id="m-copied" role="status"></span></div>';
+}
+function listText(m) {
+  const { dishes } = menuPlan(m), rows = gather(menuIngredients(dishes), store.units).filter(x => !haveIt(m, x));
+  return SHELVES.map(p => { const mine = rows.filter(x => x.place === p.id);
+    return mine.length ? p.label + "\n" + mine.map(x => "- " + x.name + (x.total ? ": " + x.total : "") + (x.optional ? " (optional)" : "")).join("\n") : ""; }).filter(Boolean).join("\n\n");
+}
+
 /* ---- cook ---- */
 function stepTimer(r, t) {
   const n = roundsOf(r, t.s);
@@ -3416,6 +3602,14 @@ function stepTimer(r, t) {
     esc(splitTitle(r.title)[0] + ": " + t.s.text) + '" title="Start a ' + fmtMins(mins) + ' timer">⏱ ' + fmtMins(mins) + (n > 1 ? " × " + n : "") + "</button>" : "";
 }
 const stepBatches = (r, t) => roundsOf(r, t.s) > 1 ? '<div class="tl-n">' + roundsOf(r, t.s) + " batches, about " + fmtMins(t.hands) + " in all</div>" : "";
+// Everything a run of prep needs, added up across its dishes.
+const runRows = (run, dishes) => gather(run.items.flatMap(t => (t.s.uses || []).map(k => dishes[t.d].r.ingredients.find(i => i.key === k)).filter(Boolean)
+  .map(ing => ({ r: dishes[t.d].r, d: t.d, ing }))), store.units);
+function runHTML(run, dishes, open) {
+  const rows = runRows(run, dishes);
+  return rows.length ? '<details class="runlist"' + (open ? " open" : "") + "><summary>" + (run.kind === "board" ? "To chop" : "To measure") + " for all " + run.items.length + " (" + rows.length + ")</summary><ul>" +
+    rows.map(x => "<li><b>" + esc(x.name) + "</b> <span>" + esc(x.total) + '</span><span class="in-from">' + fromHTML(x, dishes) + "</span></li>").join("") + "</ul></details>" : "";
+}
 // A word about prep: where you are in a run of it, and how to leave things.
 const runName = x => KINDS[x.kind].icon + " " + KINDS[x.kind].name;
 const stepPrep = t => (t.run ? '<div class="tl-n">' + KINDS[t.run.kind].icon + " " + t.nth + " of " + t.run.items.length + " " + KINDS[t.run.kind].now + "</div>" : "") + stepCare(t);
@@ -3446,7 +3640,7 @@ function cookHTML(m) {
     html += '<section class="now" style="--dc:' + colourOf(now.d) + '"><div class="now-top"><span>' +
         (m.done.length ? "Now" : "First") + " · " + esc(plan.late ? clockOf(now.start) : whenOf(now.start)) + "</span><span>" + left + " to go</span></div>" + head(now) +
       '<p class="now-x">' + esc(stepText(r, now.s, true)) + "</p>" + stepAmounts(r, now.s) +
-      (now.s.tip ? '<div class="stip">' + esc(now.s.tip) + "</div>" : "") + stepBatches(r, now) + stepPrep(now) + stepAfter(now) +
+      (now.s.tip ? '<div class="stip">' + esc(now.s.tip) + "</div>" : "") + stepBatches(r, now) + stepPrep(now) + (now.run ? runHTML(now.run, dishes, now.nth === 1) : "") + stepAfter(now) +
       '<div class="now-acts"><button class="dl go" data-m="done">✓ Done, next</button>' + stepTimer(r, now) +
         (m.done.length ? '<button class="dl" data-m="undo">← Back</button>' : "") + "</div>" +
       (going ? '<div class="now-going"><span>Meanwhile</span><ul>' + going + "</ul></div>" : "") +
@@ -3463,10 +3657,13 @@ function cookHTML(m) {
   const x = { dishes, plan, now, isDone, head };
   return html + (chart ? chartHTML(x) : listHTML(x));
 }
-// Columns need some width, so a phone starts on the list; either way your choice sticks.
+// Columns need width. Held upright, a phone or tablet starts on the list if they wouldn't
+// all fit; either way your choice sticks.
 function menuView() {
   if (store.menuView === "chart" || store.menuView === "list") return store.menuView;
-  return typeof window.matchMedia === "function" && window.matchMedia("(max-width: 599px)").matches ? "list" : "chart";
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const need = (4.75 + 10 * menuDishes(theMenu()).length) * rem + 48;
+  return window.innerWidth < 600 || (window.innerHeight > window.innerWidth && window.innerWidth < need) ? "list" : "chart";
 }
 const serveText = (dishes, due) => "🍽 Serve " + dishes.filter(x => x.due === due).map(x => esc(splitTitle(x.r.title)[0])).join(", ");
 const duesOf = dishes => [...new Set(dishes.map(x => x.due))].sort((a, b) => a - b);
@@ -3475,13 +3672,19 @@ const duesOf = dishes => [...new Set(dishes.map(x => x.due))].sort((a, b) => a -
 function listHTML({ dishes, plan, now, isDone, head }) {
   const rows = [], days = plan.start < 0 && !plan.late;
   let day = null, busy = plan.start;
+  // What's behind you folds away, so the step you're on is at the top.
+  const past = now ? plan.items.indexOf(now) : 0;
   const dues = duesOf(dishes);
   const serve = due => '<li class="tl-serve"><span class="tl-t">' + clockOf(due) + "</span><span>" + serveText(dishes, due) + "</span></li>";
-  plan.items.forEach(t => {
+  plan.items.forEach((t, n) => {
+    if (n && n === past && past >= 3) {
+      rows.splice(0, rows.length, '<li class="tl-past"><details><summary>✓ ' + past + ' steps done</summary><ol class="tline">' + rows.join("") + "</ol></details></li>");
+      if (t.run && t.nth > 1) rows.push('<li class="tl-run">' + runName(t.run) + " · " + (t.run.items.length - t.nth + 1) + " left</li>");
+    }
     while (dues.length && dues[0] <= t.start && dishes[t.d].due !== dues[0]) rows.push(serve(dues.shift()));
     if (days && dayOf(t.start) !== day) { day = dayOf(t.start); rows.push('<li class="tl-day">' + day + "</li>"); }
     if (t.hands && t.start - busy >= 15) rows.push('<li class="tl-gap">Nothing to do for ' + fmtMins(t.start - busy) + "</li>");
-    if (t.nth === 1) rows.push('<li class="tl-run">' + runName(t.run) + " · " + t.run.items.length + " things, about " + fmtMins(t.run.to - t.run.from) + "</li>");
+    if (t.nth === 1) rows.push('<li class="tl-run">' + runName(t.run) + " · " + t.run.items.length + " things, about " + fmtMins(t.run.to - t.run.from) + runHTML(t.run, dishes, false) + "</li>");
     if (t.hands) busy = Math.max(busy, t.handsEnd);
     const r = dishes[t.d].r, on = isDone(t);
     rows.push('<li class="tl' + (on ? " done" : "") + (t === now ? " cur" : "") + '" data-tl="' + esc(stepKey(dishes, t)) + '" style="--dc:' + colourOf(t.d) + '">' +
@@ -3562,7 +3765,7 @@ function chartHTML({ dishes, plan, now, isDone }) {
     put(last[t.start], first[t.handsEnd], "", words + (split ? "" : stepTimer(r, t) + back));
     if (split) put(last[t.handsEnd], first[t.end], " wait tail", stepTimer(r, t) + back);
   });
-  return '<p class="gkey"><span><i class="hand"></i>Needs your hands</span><span><i class="wait"></i>Looks after itself</span></p>' +
+  return '<p class="gkey"><span><i class="hand"></i>Needs your hands</span><span><i class="wait"></i>Looks after itself</span><span class="g-more hidden">Slide sideways for the other dishes →</span></p>' +
     '<div class="gantt" tabindex="0" role="group" aria-label="Cooking order, a column per recipe" style="grid-template-columns:4.75rem ' + width.map(w => w > 1 ? "repeat(" + w + ",minmax(7rem,.7fr))" : "minmax(8.75rem,1fr)").join(" ") + ';grid-template-rows:' + sizes.join(" ") + '">' + out.join("") + "</div>";
 }
 
@@ -3646,6 +3849,12 @@ function unpackCard(s) {
   } catch (e) { console.warn("menu link unreadable", e); return null; }
 }
 const menuLink = m => location.href.split("#")[0] + "#menu=" + packCard(cardData(m));
+async function copyList(text) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { console.warn("copy failed", e); }
+  const msg = $("m-copied");
+  if (msg) msg.textContent = !text ? "Nothing left to copy." : ok ? "Copied." : "Couldn’t copy here.";
+}
 async function shareMenu() {
   const m = theMenu(), url = menuLink(m), msg = $("m-msg");
   use("menu-share");
@@ -3722,6 +3931,14 @@ $("m-body").addEventListener("click", e => {
   if (b && b.classList.contains("tbtn")) { use("timer", { mins: Number(b.dataset.mins) }); addTimer(b.dataset.tlabel, Number(b.dataset.mins)); return; }
   if (jumpToCourse(e)) return;
   if (b && b.dataset.view) { store.menuView = b.dataset.view; save(); renderMenu(); return; }
+  if (b && b.dataset.have) {
+    const row = gather(menuIngredients(menuPlan(m).dishes), store.units).find(x => x.id === b.dataset.have), k = b.dataset.have;
+    if (haveIt(m, row)) delete m.have[k]; else m.have[k] = "✓" + row.sig;
+    save(); renderMenu();
+    const again = [...$("m-body").querySelectorAll("[data-have]")].find(x => x.dataset.have === k); if (again) again.focus({ preventScroll: true });
+    return;
+  }
+  if (b && b.dataset.munits) { store.units = b.dataset.munits; save(); renderMenu(); return; }
   if (b && b.dataset.serve) { m.serve = b.dataset.serve; save(); renderMenu(); return; }
   if (b && b.dataset.form) { cardForm = b.dataset.form; renderMenu(); return; }
   if (b && b.dataset.look) { m.look = b.dataset.look; save(); renderMenu(); return; }
@@ -3734,7 +3951,7 @@ $("m-body").addEventListener("click", e => {
     case "open": openRecipe(id, "menu"); break;
     case "drop": toggleInMenu(id); break;
     case "less": case "more": bumpServings(r, b.dataset.m === "more" ? 1 : -1); save(); renderMenu(); break;
-    case "cook": case "card": goMenuTab(b.dataset.m); window.scrollTo(0, 0); $("side").scrollTop = 0; break;
+    case "cook": case "card": case "ings": goMenuTab(b.dataset.m); window.scrollTo(0, 0); $("side").scrollTop = 0; break;
     case "done": case "retime": {
       const { dishes, plan } = menuPlan(m), t = plan.items.find(t => !m.done.includes(stepKey(dishes, t)));
       if (!t) break;
@@ -3758,6 +3975,8 @@ $("m-body").addEventListener("click", e => {
       save(); renderMenu(); toast("Re-timed: on the table at " + clockOf(up) + "."); break;
     }
     case "undo": follow = true; m.done.pop(); save(); renderMenu(); break;
+    case "nohave": m.have = {}; save(); renderMenu(); break;
+    case "copylist": copyList(listText(m)); break;
     case "reset": m.done = []; delete m.late; save(); renderMenu(); break;
     case "print": $("book").innerHTML = paperHTML(cardData(m)); use("menu-print"); runPrint("print-book", cardData(m).t); break;
     case "share": shareMenu(); break;
