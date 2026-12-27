@@ -458,12 +458,9 @@ mark { background:var(--accent-soft); color:var(--accent); padding:0 .0625rem; b
 .gkey .hand { background:color-mix(in srgb, var(--dc) 45%, #fff); }
 .gb.wait { border-left-style:dotted; color:var(--ink-2); }
 .gb.tail { margin-top:-1px; border-top-left-radius:0; border-top-right-radius:0; }
-.gb.over { z-index:2; }
-.gb.label { background:none; border-color:transparent; }
-.gb.heat { padding:0; width:.3125rem; justify-self:end; border:0; z-index:3; background:var(--dc); opacity:.55; }
 .gb.cur { outline:2px solid var(--dc); outline-offset:-1px; }
 .gb.done { border-left-color:color-mix(in srgb, var(--dc) 40%, #fff); }
-.gb.done:not(.wait):not(.label):not(.heat) { background:color-mix(in srgb, var(--dc) 6%, #fff); }
+.gb.done:not(.wait) { background:color-mix(in srgb, var(--dc) 6%, #fff); }
 .gb.done > * { opacity:.45; }
 .gb.done .g-x { text-decoration:line-through; }
 .gb .tl-ck { float:right; margin:0 0 .125rem .25rem; width:1.25rem; height:1.25rem; background:#fff; }
@@ -486,10 +483,15 @@ html.split .side > #menu.wide, html.tablet .side > #menu.wide { max-width:none; 
 .mwords .saved { height:auto; }
 .mpreview { min-width:0; }
 
-.card-paper, .card-phone, .guest-x { --cb:#fbf6ea; --ci:#2b241e; --cm:#74675a; --ca:#8a2f1d; --cf:"Hoefler Text","Baskerville","Palatino Linotype",Georgia,"Hiragino Mincho ProN","Songti SC",serif;
+.card-paper, .card-phone, .guest-x, .look-classic { --cb:#fbf6ea; --ci:#2b241e; --cm:#74675a; --ca:#8a2f1d; --cf:"Hoefler Text","Baskerville","Palatino Linotype",Georgia,"Hiragino Mincho ProN","Songti SC",serif;
   background:var(--cb); color:var(--ci); font-family:var(--cf); print-color-adjust:exact; -webkit-print-color-adjust:exact; }
 .look-night { --cb:#1c1917; --ci:#f2e8d8; --cm:#b3a48f; --ca:#e0a458; }
 .look-modern { --cb:#fff; --ci:#161616; --cm:#6a6a6a; --ca:#161616; --cf:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif; }
+.look-chalk { --cb:#27332d; --ci:#f4f1e6; --cm:#b9c2b4; --ca:#f3cf6b; --cf:"Chalkduster","Chalkboard SE","Marker Felt","Segoe Print","Comic Neue",cursive; }
+.look-tasting { --cb:#f5f4f0; --ci:#1f1f1d; --cm:#6b6962; --ca:#6b6962; --cf:"Didot","Bodoni 72","Playfair Display","Hiragino Mincho ProN",Georgia,serif; }
+.look-diner { --cb:#fffaf0; --ci:#173f47; --cm:#54696d; --ca:#c3222f; --cf:"Rockwell","Roboto Slab","Rokkitt","Courier New",serif; }
+.look-garden { --cb:#f6f8f0; --ci:#26331f; --cm:#5f6e54; --ca:#4c6b36; --cf:"Iowan Old Style","Palatino","Palatino Linotype","Hiragino Mincho ProN",Georgia,serif; --sprig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M6 6C40 22 74 52 104 104' fill='none' stroke='%23688a4e' stroke-width='1.6' stroke-linecap='round'/%3E%3Cg fill='%2386a56b'%3E%3Cpath d='M30 19c2-13 14-17 26-15-3 12-14 19-26 15z'/%3E%3Cpath d='M52 36c3-13 16-17 28-13-4 12-16 18-28 13z'/%3E%3Cpath d='M73 58c4-13 17-15 28-10-5 11-17 16-28 10z'/%3E%3C/g%3E%3Cg fill='%23b3c79c'%3E%3Cpath d='M24 16c-12 3-16 15-13 26 11-4 17-15 13-26z'/%3E%3Cpath d='M46 31c-13 3-17 15-13 27 12-4 18-16 13-27z'/%3E%3Cpath d='M67 51c-13 4-16 17-11 28 11-5 17-17 11-28z'/%3E%3Cpath d='M88 77c-12 5-14 17-8 27 10-6 14-17 8-27z'/%3E%3C/g%3E%3C/svg%3E"); }
+.look-slip { --cb:#fffdfa; --ci:#2a2020; --cm:#7a6662; --ca:#c02a1e; --cf:"Songti SC","Hiragino Mincho ProN","Noto Serif SC","SimSun",Georgia,serif; }
 .card-paper { width:100%; max-width:34rem; margin:0 auto; min-height:44rem; padding:1rem; display:flex; box-shadow:0 .375rem 1.5rem rgba(0,0,0,.13); }
 .c-in { flex:1; display:flex; flex-direction:column; justify-content:center; gap:1.875rem; padding:2.25rem 1.75rem; text-align:center; border:1px solid var(--ca); outline:1px solid var(--ca); outline-offset:-.3125rem; }
 .c-title { font-size:2.25rem; line-height:1.15; letter-spacing:.005em; overflow-wrap:anywhere; }
@@ -513,6 +515,60 @@ html.split .side > #menu.wide, html.tablet .side > #menu.wide { max-width:none; 
 .look-modern .c-course { font-size:.9375rem; font-weight:600; border-top:2px solid var(--ci); padding-top:.5rem; }
 .look-modern .c-name { font-weight:600; font-size:1.0625rem; }
 
+/* chalkboard: a wooden frame and smudges */
+.card-paper.look-chalk { padding:0; border:.875rem solid #8b6a45; }
+.look-chalk:is(.card-paper, .card-phone) { background-image:radial-gradient(60% 26% at 24% 18%, rgba(255,255,255,.07), transparent), radial-gradient(50% 22% at 78% 64%, rgba(255,255,255,.055), transparent), radial-gradient(44% 16% at 34% 90%, rgba(255,255,255,.05), transparent); }
+.look-chalk .c-in { border:0; outline:0; }
+.look-chalk .c-title { font-size:2rem; }
+.look-chalk header .c-title::after { content:""; display:block; width:9rem; height:.5rem; margin:.625rem auto 0; border-bottom:2px solid var(--ca); border-radius:50%; }
+.look-chalk :is(.c-note, .c-course, .c-diet) { font-style:normal; }
+.look-chalk .c-name { font-size:1.0625rem; }
+.look-chalk :is(.c-desc, .c-alt, .c-note) { font-size:.8125rem; }
+/* tasting menu: narrow, quiet, a hairline between courses */
+.look-tasting .c-in { border:0; outline:0; gap:1.5rem; padding:3rem 3.5rem; }
+.look-tasting .c-title { font-size:1.75rem; }
+.look-tasting section::before { content:""; display:block; width:2.25rem; border-top:1px solid var(--cm); margin:0 auto 1.375rem; }
+.look-tasting .c-course { font-size:.875rem; margin-bottom:.625rem; }
+.look-tasting .c-name { font-size:1.375rem; }
+.look-tasting .c-alt { display:none; }
+.look-tasting .c-desc { font-size:.875rem; }
+.card-paper.look-tasting.tight section::before { margin-bottom:.75rem; }
+/* diner: checkerboard, painted course signs, two columns */
+.look-diner { --chk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%23fff' d='M0 0h2v2H0z'/%3E%3Cpath fill='%23c3222f' d='M0 0h1v1H0zM1 1h1v1H1z'/%3E%3C/svg%3E"); }
+.card-paper.look-diner { padding:0; }
+.card-paper.look-diner .c-in { border:0; outline:0; text-align:left; display:block; columns:2; column-gap:1.75rem; padding:3.25rem 1.75rem; position:relative; }
+.card-paper.look-diner .c-in::before, .card-paper.look-diner .c-in::after { content:""; position:absolute; left:0; right:0; height:1.25rem; background:var(--chk) 0 0 / 1.25rem 1.25rem; }
+.card-paper.look-diner .c-in::before { top:0; }
+.card-paper.look-diner .c-in::after { bottom:0; }
+.card-paper.look-diner header { column-span:all; text-align:center; margin-bottom:1.75rem; }
+.look-diner .c-title { color:var(--ca); font-weight:700; font-size:2.625rem; }
+.card-paper.look-diner section { break-inside:avoid; margin-bottom:1.5rem; }
+.look-diner :is(.c-note, .c-course, .c-diet) { font-style:normal; }
+.look-diner .c-course { background:var(--ci); color:var(--cb); font-weight:700; font-size:1.0625rem; padding:.3125rem .75rem; border-radius:.25rem; }
+.look-diner .c-name { font-weight:700; font-size:1.0625rem; }
+.look-diner .c-alt { font-weight:400; }
+/* garden: a sprig in two corners, a written title */
+.look-garden .c-in { border:0; outline:0; }
+.card-paper.look-garden .c-in { gap:1.25rem; padding:1.75rem 1.75rem 3.75rem; }
+.card-paper.look-garden.tight .c-in { gap:.875rem; padding:.75rem 1.5rem 2rem; }
+.card-paper.look-garden section:last-child .c-desc { max-width:16rem; margin-inline:auto; }   /* clear of the lower sprig */
+.card-paper.look-garden { background-image:var(--sprig); background-repeat:no-repeat; background-size:6.5rem; background-position:.5rem .5rem; position:relative; }
+.card-paper.look-garden::after { content:""; position:absolute; right:.5rem; bottom:.5rem; width:6.5rem; height:6.5rem; background:var(--sprig) center / contain no-repeat; transform:rotate(180deg); }
+.look-garden .c-title { font-family:"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT",cursive; font-size:2.75rem; color:var(--ca); padding:0 .25em; }
+/* dim sum slip: the ruled sheet you tick with a pencil */
+.look-slip .c-in { border:2px solid var(--ca); outline:0; padding:0; gap:0; text-align:left; justify-content:flex-start; }
+.card-paper.look-slip header { text-align:center; padding:1.25rem 1rem; }
+.look-slip .c-title { font-size:1.875rem; font-weight:700; color:var(--ca); }
+.look-slip :is(.c-note, .c-course, .c-diet) { font-style:normal; }
+.look-slip section .c-course { background:var(--ca); color:#fff; font-size:1rem; font-weight:700; margin:0; padding:.3125rem .875rem; }
+.look-slip section .c-dish { position:relative; border-bottom:1px solid color-mix(in srgb, var(--ca) 45%, transparent); padding:.625rem 4rem .625rem .875rem; }
+.look-slip section .c-dish + .c-dish { margin-top:0; }
+.look-slip .c-dish::before { content:""; position:absolute; right:0; top:0; bottom:0; width:3.25rem; border-left:1px solid color-mix(in srgb, var(--ca) 45%, transparent); }
+.look-slip .c-dish::after { content:""; position:absolute; right:1.0625rem; top:50%; width:1.0625rem; height:1.0625rem; margin-top:-.5625rem; border:1.5px solid var(--ca); border-radius:.125rem; }
+.card-paper.look-slip.tight .c-in { padding:0; gap:0; }
+.card-paper.look-slip.tight section .c-dish { margin:0; padding-block:.25rem; }
+.card-paper.look-slip.tight section .c-course { margin:0; padding-block:.125rem; }
+.card-paper.look-slip.tight header { padding:.75rem 1rem; }
 .phone-frame { width:min(100%, 23.5rem); height:43rem; margin:0 auto; border:.625rem solid #26221e; border-radius:2.25rem; overflow:auto; background:#26221e; }
 .card-phone { min-height:100%; padding:0 0 3rem; }
 .card-phone header { padding:2.75rem 1.5rem 1.75rem; text-align:center; }
@@ -526,7 +582,19 @@ html.split .side > #menu.wide, html.tablet .side > #menu.wide { max-width:none; 
 .card-phone.look-modern header { text-align:left; max-width:34rem; margin-inline:auto; }
 .card-phone.look-modern .c-course { font-size:1.125rem; }
 #guest { position:fixed; inset:0; z-index:100; overflow-y:auto; display:flex; flex-direction:column; }
+.card-phone.look-chalk nav { background:#2f3d36; }
+.card-phone.look-diner header { padding-top:3.5rem; background:var(--chk) 0 0 / 1.25rem 1.25rem repeat-x; }
+.card-phone.look-garden header { background:var(--sprig) -.75rem -.75rem / 7rem no-repeat; padding-top:4.5rem; }
+.card-phone.look-tasting section { text-align:center; }
+.card-phone.look-tasting .c-dish { border-bottom:0; }
+.card-phone.look-tasting .c-course { font-size:.9375rem; }
+.card-phone.look-slip section { padding:1.25rem 1rem 0; }
 #guest .card-phone { flex:1 0 auto; }
+/* choosing one: a scrap of each */
+.looks { display:grid; grid-template-columns:repeat(auto-fill, minmax(6.25rem, 1fr)); gap:.5rem; width:100%; }
+.looks button { border:1px solid var(--line); border-radius:.5rem; padding:0 0 .375rem; overflow:hidden; background:var(--card); color:var(--ink-2); font:inherit; font-size:.8438rem; cursor:pointer; }
+.looks button > span { display:grid; place-items:center; height:2.75rem; font-size:1.375rem; background-color:var(--cb); color:var(--ci); font-family:var(--cf); border-bottom:.1875rem solid var(--ca); margin-bottom:.3125rem; }
+.looks button[aria-pressed="true"] { outline:2px solid var(--accent); outline-offset:1px; color:var(--ink); font-weight:600; }
 .guest-x { border:0; font-size:.875rem; color:var(--cm); min-height:3rem; cursor:pointer; flex:none; }
 html.guesting, html.guesting body { overflow:hidden; }
 html.guesting :is(#timers, .expand) { display:none !important; }
@@ -546,7 +614,7 @@ html.guesting :is(#timers, .expand) { display:none !important; }
   html.tablet .now-acts .tbtn { min-height:2.75rem; margin:0; }
   html.tablet .mwords summary { padding:.75rem 0; font-size:.9375rem; }
 }
-@media (max-width: 480px) { .tl { grid-template-columns:4.25rem 1.5rem minmax(0,1fr); padding-inline:.5rem; gap:.375rem; } }
+@media (max-width: 480px) { .looks { grid-template-columns:repeat(4, minmax(0,1fr)); gap:.375rem; } .looks button { font-size:.6875rem; line-height:1.2; } .tl { grid-template-columns:4.25rem 1.5rem minmax(0,1fr); padding-inline:.5rem; gap:.375rem; } }
 @media print {
   .card-paper { max-width:none; min-height:244mm; box-shadow:none; padding:4mm; }
   .card-paper section { break-inside:avoid; }
@@ -999,11 +1067,14 @@ function amount(ing, factor, units) {
   return (txt ? txt + (u ? " " : "") : "") + u;
 }
 function fmtMins(m) {
+  if (m < 5 && m % 1 === .5) return (m > 1 ? Math.floor(m) : "") + "½ min";
   m = Math.round(m);
   if (m < 60) return m + " min";
   const h = Math.floor(m/60), r = m%60;
   return r ? h+" hr "+r+" min" : h+" hr";
 }
+// "3 min × 4" for a step done in batches: the timer is for one of them.
+const timeLabel = (r, s) => fmtMins(s.mins) + (roundsOf(r, s) > 1 ? " × " + roundsOf(r, s) : "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const totalOf = r => r.time.active + r.time.passive + r.time.cook;
 /* Optional `sizes` on a recipe: pan sizes, each a multiplier on top of servings. */
@@ -1388,7 +1459,7 @@ function renderDetail() {
       // so clicking it must not also toggle the step's done state.
       const time = s.mins
         ? ' <button class="stime tbtn'+(s.passive?" pass":"")+'" data-mins="'+s.mins+
-          '" data-tlabel="'+esc(s.text)+'" title="Start a '+fmtMins(s.mins)+' timer">⏱ '+fmtMins(s.mins)+"</button>"
+          '" data-tlabel="'+esc(s.text)+'" title="Start a '+fmtMins(s.mins)+' timer'+(roundsOf(r,s)>1?", one for each batch":"")+'">⏱ '+timeLabel(r,s)+"</button>"
         : "";
       fl += '<li class="'+cls+'" data-step="'+i+'"><span class="num">'+n+"</span>"+
             '<div class="stext">'+esc(s.detail||s.text)+time+"</div>"+
@@ -1629,7 +1700,12 @@ function buildPrompt(src) {
 "2. Each step has its own \"mins\", and \"passive\": true if it is waiting rather than working.",
 "   If a working step then runs unattended (bake 40 min, simmer 1 hr), add \"free\": the",
 "   minutes of it you could walk away for.",
+"   If a step is repeated batch by batch (frying, crêpes, one flatbread at a time), \"mins\"",
+"   is for ONE batch and \"rounds\" is how many batches there are at the base servings.",
 "   The step minutes should roughly add up to active + passive + cook.",
+"   A step is taken to need the one before it. When that's not so (chopping onions while",
+"   the potatoes boil), add \"after\": the step numbers it really waits for, counting",
+"   from 1 in the order of \"steps\"; [] if it can be done at any time.",
 "",
 "3. COMPONENTS split the recipe into the parts you actually make (Dough / Filling /",
 "   Sauce / Marinade / Fry). Order them the way you would really work — if one part",
@@ -1698,9 +1774,12 @@ function normaliseImported(raw) {
     uses: Array.isArray(s.uses) ? s.uses.filter(k => keys.has(k)) : [],
     mins: num(s.mins, 0) || undefined,
     passive: s.passive === true || undefined,
-    free: typeof s.free === "number" && s.free >= 0 ? s.free : undefined
+    free: typeof s.free === "number" && s.free >= 0 ? s.free : undefined,
+    rounds: num(s.rounds, 0) > 1 ? num(s.rounds, 0) : undefined,
+    after: Array.isArray(s.after) ? s.after.map(Number).filter(n => Number.isInteger(n) && n > 0) : undefined
   })).filter(s => s.text);
   if (!steps.length) return { ok:false, why:"No step had any text." };
+  if (steps.length !== raw.steps.length) steps.forEach(s => delete s.after);   // the numbers no longer line up
 
   // Components must exist for every comp referenced, or grouping silently drops content.
   let comps = Array.isArray(raw.components) ? raw.components
@@ -1862,7 +1941,7 @@ function printableRecipe(r) {
       if (s.countsServings) t = t.replace(/\b\d+\b/, String(servings));
       steps += '<li class="' + (s.passive ? "passive" : "") + '"><span class="num">' + n + "</span>" +
         '<div class="stext">' + esc(t) +
-        (s.mins ? ' <span class="stime' + (s.passive ? " pass" : "") + '">' + fmtMins(s.mins) + "</span>" : "") + "</div>" +
+        (s.mins ? ' <span class="stime' + (s.passive ? " pass" : "") + '">' + timeLabel(r, s) + "</span>" : "") + "</div>" +
         (binds ? '<div class="binds">' + binds + "</div>" : "") +
         (s.tip ? '<div class="stip">' + esc(s.tip) + "</div>" : "") + "</li>";
     });
@@ -2815,25 +2894,32 @@ function guessCourse(r) {
   return "main";
 }
 // Fine made ahead, so it gives way to food that has to be eaten hot.
-const keepsWell = (r, course) => course === "dessert" || course === "side" || course !== "drink" && hasTag(r, "make-ahead", "cold", "salad", "bread");
+const keepsWell = (r, course) => !hasTag(r, "fried") && (course === "dessert" || course === "side" || course !== "drink" && hasTag(r, "make-ahead", "cold", "salad", "bread"));
 
 const PREHEAT = /\bpreheat\b|\bheat (the )?oven\b/i;
 const UNWATCHED = /\b(bake|roast|steam|braise|simmer|oven|boil|stew|slow[- ]cook)\b/i;
-const WATCHED = /\bfr(y|ied|ying)\b|saut|stirring|\bbatch|at a time|\d at |\bheat\b[^.;]*\boil\b/i;   // hot oil is never left alone
+const WATCHED = /\bfr(y|ied|ying)\b|saut|stirring|\bbatch|at a time|\d at |\bheat\b[^.;]*\boil\b/i;
 function longestMins(text) {
   let best = 0;
   for (const m of text.matchAll(/(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*(hours?|hrs?|min)/gi))
     best = Math.max(best, Number(m[2] || m[1]) * (/^h/i.test(m[3]) ? 60 : 1));
   return best;
 }
+/* Some steps are one batch, over and over: `mins` is then the time for one, and `rounds`
+   how many there are at the base servings. */
+const roundsOf = (r, s) => s.rounds ? Math.max(1, Math.ceil(s.rounds * scaleOf(r) - 1e-6)) : 1;
+// Half a minute between batches, to swap them over and let the pan come back to heat.
+const stepMins = (s, rounds) => Math.ceil((s.mins || 0) * rounds + (rounds - 1) / 2);
 /* { hands, free }: a recipe can say so itself with `free` on a step; otherwise it's
    read from the text. When in doubt a step needs you, which costs time, not dinner. */
-function stepParts(s) {
-  const mins = s.mins || 0;
+function stepParts(s, rounds) {
+  const mins = stepMins(s, rounds || 1);
+  if (rounds > 1) return { hands: mins, free: 0 };
   if (typeof s.free === "number") { const free = Math.min(Math.max(s.free, 0), mins); return { hands: mins - free, free }; }
   if (s.passive) return { hands: 0, free: mins };
   if (mins < 8) return { hands: mins, free: 0 };
   if (PREHEAT.test(s.text)) return { hands: 3, free: mins - 3 };
+  if (HOT_OIL.test(s.text)) return { hands: 2, free: mins - 2 };   // you stay in the kitchen, but can bread the next cutlet
   if (!(UNWATCHED.test(s.text) || ovenUse(s)) || WATCHED.test(s.text)) return { hands: mins, free: 0 };
   const least = /\b(peel|chop|cut|slice|dice)\b/i.test(s.text) ? 6 : 2;   // some of it is knife work
   const said = longestMins(s.text);
@@ -2861,107 +2947,214 @@ function bedtimeBefore(from, to) {
 
 /* dishes: [{ r, course, due }]. Returns { items, start, hands, ready }, items in the
    order you do them: { d, i, s, start, handsEnd, end, until }. `until` is when the
-   dish next needs you, which can be later than `end` if you're busy elsewhere. */
+   dish next needs you, which can be later than `end` if you're busy elsewhere.
+
+   Works backwards from serving, one pair of hands. There's no quick way to find the
+   best order, so it tries a few dozen (always the same ones, so a menu always gets
+   the same plan) and keeps the one that starts latest with least hot food waiting. */
+const TRIES = [[0, 0, 0]].concat(...[0, .05, .2, .6].map(far =>   // how much to favour long recipes, shuffle steps, shuffle dishes
+  [[4, 0], [10, 0], [20, 0], [45, 0], [0, 10], [2, 20], [2, 40], [5, 80]].flatMap(([n, m]) => [0, 1, 2].map(() => [far, n, m]))));
 function planCooking(dishes) {
+  let best = null, seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   // Dishes that need the oven at different heats take turns. How long each turn will
   // run is only known once it's planned, so leave a margin, check, and widen it if
   // two overlap; null is the cautious plan that always works, just less tightly.
   for (const margin of [10, 60, 180, null]) {
-    const plan = tryPlan(dishes, margin);
-    if (margin === null || !plan.clash) return plan;
+    for (const [far, noise, tilt] of TRIES) {
+      const plan = tryPlan(dishes, margin, far, () => noise * rnd(), dishes.map(() => tilt * rnd()));
+      if (!plan.clash && (!best || plan.cost < best.cost)) best = plan;
+    }
+    if (best) return best;
   }
+  return tryPlan(dishes, null, 0, () => 0, dishes.map(() => 0));
 }
-function tryPlan(dishes, margin) {
+
+/* What has to be finished before each step. A recipe says so with `after`; without it
+   a step follows the one before. Something that only heats up (the oven, a pot of oil)
+   waits for nothing: it just has to be hot in time, so its link to the next step is
+   "soft" (your part of it comes first) and the hard one is to the step that needs it. */
+const HOT_OIL = /\bheat\b[^.;]*\boil\b[^.;]*\d+\s*°/i;
+function stepGraph(r) {
+  const S = r.steps.map((s, i) => ({ s, i, oven: ovenUse(s), pre: null, preds: [], succs: [] }));
+  S.forEach(k => {
+    if (k.oven && PREHEAT.test(k.s.text)) {
+      const next = S.findIndex(n => n.i > k.i && n.oven && PREHEAT.test(n.s.text));
+      k.heats = S.filter(n => n.i > k.i && (next < 0 || n.i < next) && n.oven);
+      if (k.heats.length) k.pre = "oven";
+    } else if (HOT_OIL.test(k.s.text) && S[k.i + 1]) {
+      k.heats = [S.find(n => n.i > k.i && /\bfry/i.test(n.s.text)) || S[k.i + 1]];
+      k.pre = "oil";
+    }
+  });
+  const link = (a, b, soft) => {
+    const old = b.preds.find(p => p.k === a);
+    if (old) { if (!soft) { old.soft = false; a.succs.find(p => p.k === b).soft = false; } return; }
+    b.preds.push({ k: a, soft }); a.succs.push({ k: b, soft });
+  };
+  S.forEach(k => { if (k.pre) k.heats.forEach(n => link(k, n, false)); });
+  S.forEach(k => {
+    if (Array.isArray(k.s.after)) k.s.after.forEach(n => { const p = S[n - 1]; if (p && p.i < k.i) link(p, k, !!p.pre); });
+    else if (!k.pre) {
+      const before = S.slice(0, k.i).reverse(), prev = before.find(n => !n.pre);
+      if (prev) link(prev, k, false);
+      if (before[0] && before[0].pre) link(before[0], k, true);
+    }
+  });
+  return S;
+}
+// Worth doing early if there's time: it keeps. Dough, batter and anything hot doesn't.
+const PREP = /\b(chop|slice|dice|cut|cube|shred|grate|mince|grind|trim|crush|halve|scrub|rinse|grease|sift|set out|mix|stir|whisk|combine|season|juice)\b/i;
+const NOT_AHEAD = /\b(fr(y|ied)|boil|simmer|saut[eé]|heat|hot|warm|bake|dough|batter|yeast|knead|roll|fold|beat|whip|peaks|frothy|cream|serve|toss|dredge|coat|unroll|spread|noodles|ice|pack|potatoes|bananas|slam|glaze|steam|wok|pour|unmould|porridge|drained|into the|rounds)\b/i;
+const RAW = /\b(chicken|pork|beef|wings|thighs?|oxtail|shrimp|fish)\b/i;
+function keepsAhead(k, r) {
+  const comp = compsOf(r).find(c => c.id === k.s.comp);
+  k.raw = RAW.test(k.s.text + " " + (comp && comp.label || ""));
+  return k.hands > 0 && !k.free && !k.pre && !k.oven && PREP.test(k.s.text) && (k.raw || !NOT_AHEAD.test(k.s.text));
+}
+
+function tryPlan(dishes, margin, far, noise, tilt) {
   const D = dishes.map((x, d) => {
-    const steps = x.r.steps.map((s, i) => {
-      const oven = ovenUse(s);
-      return Object.assign({ s, i, oven, pre: !!oven && PREHEAT.test(s.text) }, stepParts(s));
-    });
-    const ov = steps.filter(k => k.oven);
-    const temps = ov.flatMap(k => k.oven.temps);
-    return { d, due: x.due, steps, next: steps.length - 1, at: [], keeps: keepsWell(x.r, x.course),
-             left: steps.reduce((n, k) => n + k.hands + k.free, 0),
-             ov0: ov.length ? ov[0].i : -1, ov1: ov.length ? ov[ov.length - 1].i : -1,
+    const steps = stepGraph(x.r).map(k => Object.assign(k, stepParts(k.s, roundsOf(x.r, k.s))));
+    steps.forEach(k => { k.head = Math.max(0, ...k.preds.map(p => p.k.head + p.k.hands + (p.soft ? 0 : p.k.free))); k.ahead = keepsAhead(k, x.r); });
+    const ov = steps.filter(k => k.oven), temps = ov.flatMap(k => k.oven.temps);
+    return { d, due: x.due, steps, keeps: keepsWell(x.r, x.course), left: steps.length, ovLeft: ov.length,
              ovLen: ov.length ? steps.slice(ov[0].i, ov[ov.length - 1].i + 1).reduce((n, k) => n + k.hands + k.free, 0) : 0,
              lo: Math.min(...temps), hi: Math.max(...temps), win: null };
   });
   // Two dishes can share the oven only if neither ever needs it more than 10°C from the other.
   const clash = (a, b) => Math.max(a.hi, b.hi) - Math.min(a.lo, b.lo) > 10;
-  let handsFree = Infinity, last = null, seq = 0;
-  const items = [];
+  const busy = [];   // [from, to] when your hands are full, latest first
+  let last = null;
+  const hold = (from, to) => { const n = busy.findIndex(b => b[0] < from); busy.splice(n < 0 ? busy.length : n, 0, [from, to]); };
+  // The latest `mins` you have free that's over by `to`.
+  const latest = (to, mins) => { for (const b of busy) if (b[1] > to - mins && b[0] < to) to = b[0]; return to; };
 
-  // Where would this dish's next step (working backwards) go? null while the oven is taken.
-  const slot = x => {
-    const k = x.steps[x.next], after = x.at.slice(k.i + 1);
-    const real = x.steps.slice(k.i + 1).find(n => !n.pre);
-    const startOf = n => n ? x.at[n.i].start : x.due;
-    // The oven heats while you get on with the next thing; it only has to be hot in time.
-    let end = k.pre ? Math.min(startOf(x.steps.slice(k.i + 1).find(n => n.oven && !n.pre)),
-                               (after.length ? after[0].start : x.due) + k.free)
-                    : startOf(real);
-    if (x.ov1 >= 0 && k.i <= x.ov1 && k.i >= x.ov0) {
+  // Where would this step (working backwards) go? null while the oven is taken.
+  const slot = (x, k) => {
+    let end = Math.min(x.due, ...k.succs.map(n => n.k.at.start + (n.soft ? k.free : 0)));
+    if (k.oven) {
       const others = D.filter(o => o !== x && o.win && clash(o, x));
       if (margin === null) {
         if (others.some(o => !o.win.closed)) return null;
         end = Math.min(end, ...others.map(o => o.win.start));
-      } else if (k.i === x.ov1) {
+      } else if (!x.win) {
         for (let o; (o = others.find(o => o.win.start < end && o.win.end > end - x.ovLen - margin)); ) end = o.win.start;
       }
     }
-    if (k.hands) end = Math.min(end, handsFree + k.free);
     // Nobody kneads at 3 am: go back to the evening before, if what comes next can sit overnight.
-    const n = real && real.s, long = n && n.passive && (n.mins >= 180 || /chill|fridge|refrigerat|overnight|soak|freez/i.test(n.text));
-    if (k.hands || (k.free && !k.s.passive)) {
-      if (long || (!real && x.keeps)) {
-        for (let b; (b = bedtimeBefore(end - k.free - k.hands, k.s.passive ? end - k.free : end)) !== null; ) end = b;
-      }
+    const sits = k.ahead || (!k.succs.length && x.keeps) ||
+      k.succs.some(n => n.k.s.passive && (n.k.s.mins >= 180 || /chill|fridge|refrigerat|overnight|soak|freez/i.test(n.k.s.text)));
+    for (;;) {
+      if (k.hands) end = latest(end - k.free, k.hands) + k.free;
+      const bed = sits && (k.hands || (k.free && !k.s.passive)) ? bedtimeBefore(end - k.free - k.hands, end) : null;
+      if (bed === null) break;
+      end = bed;
     }
     let start = end - k.free - k.hands;
-    if (k.s.passive && k.i === 0 && k.free >= 180) { const b = bedtimeBefore(start, start + 1); if (b !== null) start = b; }
-    return { x, k, start, handsEnd: end - k.free, end };
+    if (k.s.passive && !k.preds.length && k.free >= 180) { const b = bedtimeBefore(start, start + 1); if (b !== null) { start = b; end = start + k.free; } }
+    return { x, k, start, handsEnd: start + k.hands, end };
   };
 
-  for (;;) {
-    const open = D.filter(x => x.next >= 0);
-    if (!open.length) break;
-    const cand = open.map(slot).filter(Boolean);
-    const best = cand.find(c => !c.k.hands) || cand.sort((a, b) =>
-      b.handsEnd - a.handsEnd ||            // finish as late as possible
-      a.x.keeps - b.x.keeps ||              // hot food closest to the table
-      (b.x === last) - (a.x === last) ||    // stay with one dish rather than hop about
-      b.x.left - a.x.left || a.x.d - b.x.d)[0];
+  const items = [];
+  while (D.some(x => x.left)) {
+    const cand = [];
+    D.forEach(x => x.steps.forEach(k => { if (!k.at && k.succs.every(n => n.k.at)) { const c = slot(x, k); if (c) cand.push(c); } }));
+    // Waiting needs no hands, and hot oil is wanted right before the frying: those first.
+    let best = cand.find(c => !c.k.hands) || cand.find(c => c.k.pre === "oil");
+    if (!best) {
+      cand.forEach(c => { c.score = c.handsEnd + tilt[c.x.d] + far * c.k.head - (c.x.keeps ? .5 : 0) + (c.x === last ? .25 : 0) + noise(); });   // finish as late as possible
+      best = cand.reduce((a, c) => c.score > a.score ? c : a);
+    }
     const { x, k } = best;
-    x.at[k.i] = best; x.next--; x.left -= k.hands + k.free;
-    if (k.hands) { handsFree = best.start; last = x; }
-    if (k.i === x.ov1) x.win = { closed: false, end: best.end, start: best.end - x.ovLen - (margin || 0) };
-    if (k.i === x.ov0) x.win = { closed: true, end: x.win.end, start: best.start };
-    items.push({ d: x.d, i: k.i, s: k.s, pre: k.pre, hands: k.hands, free: k.free,
-                 start: best.start, handsEnd: best.handsEnd, end: best.end, seq: seq++ });
+    k.at = best; x.left--;
+    if (k.hands) { hold(best.start, best.handsEnd); last = x; }
+    if (k.oven) {
+      x.ovLeft--;
+      if (!x.win) x.win = { end: best.end, start: best.end - x.ovLen - (margin || 0), low: best.start };
+      x.win.low = Math.min(x.win.low, best.start); x.win.end = Math.max(x.win.end, best.end);
+      if (!x.ovLeft) { x.win.closed = true; x.win.start = x.win.low; }
+    }
+    items.push({ d: x.d, i: k.i, k, s: k.s, pre: k.pre, hands: k.hands, free: k.free, start: best.start, handsEnd: best.handsEnd, end: best.end });
+    k.at = items[items.length - 1];
   }
 
-  // Waiting starts the moment the step before it is done, and lasts until you're back.
-  const find = (d, i) => items.find(t => t.d === d && t.i === i);
-  D.forEach(x => {
+  const ready = k => Math.max(...k.preds.map(p => p.soft ? p.k.at.handsEnd : p.k.at.end));
+  // Waiting starts the moment what it waits for is done, and lasts until you're back.
+  const settle = () => D.forEach(x => {
     x.steps.forEach(k => {
-      const it = find(x.d, k.i);
-      const prev = x.steps.slice(0, k.i).reverse().find(n => !n.pre);
-      const nxt = x.steps.slice(k.i + 1).find(n => k.pre ? n.oven && !n.pre : !n.pre);
-      it.until = nxt ? x.at[nxt.i].start : x.due;
-      if (k.s.passive && prev) {
-        it.start = it.handsEnd = Math.min(it.start, find(x.d, prev.i).end);
-        it.end = it.start + k.free;
-        x.at[k.i].start = it.start;
-        find(x.d, prev.i).until = it.start;   // so the step before it hands over then, not later
-      }
+      if (k.s.passive && !k.hands && k.preds.length) { k.at.start = k.at.handsEnd = Math.min(k.at.start, ready(k)); k.at.end = k.at.start + k.free; }
+    });
+    x.steps.forEach(k => {
+      const hard = k.succs.filter(n => !n.soft);
+      k.at.until = hard.length ? Math.min(...hard.map(n => n.k.at.start)) : Math.max(k.at.end, x.due);
     });
   });
-  items.sort((a, b) => a.start - b.start || b.seq - a.seq);
-  const wins = D.filter(x => x.win);
-  const overlap = wins.some((a, n) => wins.slice(n + 1).some(b =>
-    clash(a, b) && a.win.start < b.win.end && b.win.start < a.win.end));
-  return { items, clash: overlap, start: items.length ? items[0].start : 0,
-           hands: items.reduce((n, t) => n + t.hands, 0),
-           ready: D.map(x => Math.max(...items.filter(t => t.d === x.d).map(t => t.end))) };
+  settle();
+  const from = Math.min(...items.map(t => t.start));
+
+  // Everything is now as late as it can be, which leaves you idle early and rushed at
+  // the end. So move prep that keeps into the gaps, earliest first. Raw meat only
+  // moves if it isn't then left standing out.
+  const work = items.filter(t => t.hands);
+  const pull = skip => {
+    for (let moved = true, n = 0; moved && n < 4; n++) {
+      moved = false;
+      work.sort((a, b) => a.start - b.start);
+      for (const t of work.slice()) {
+        if (!t.k.ahead || (skip.has(t.d) && t.k.raw)) continue;
+        let at = Math.max(from, t.start - 240, t.k.preds.length ? ready(t.k) : -Infinity);
+        for (const o of work) if (o !== t && o.handsEnd > at && o.start < at + t.hands) at = o.handsEnd;
+        if (at > t.start - 5 || bedtimeBefore(at, at + t.hands) !== null) continue;
+        t.start = at; t.handsEnd = t.end = at + t.hands; moved = true;
+        work.sort((a, b) => a.start - b.start); settle();
+      }
+    }
+  };
+  // Whatever ends in the fridge can go there sooner: move all the work before it as one block.
+  const lead = (x, k, set = new Set()) => { k.preds.forEach(p => { if (!set.has(p.k)) { set.add(p.k); lead(x, p.k, set); } }); return set; };
+  D.forEach(x => x.steps.forEach(k => {
+    if (!k.s.passive || k.hands || !k.preds.length || !/chill|fridge|refrigerat/i.test(k.s.text)) return;
+    const before = [...lead(x, k)];
+    if (before.some(b => b.oven || b.pre)) return;
+    const mine = before.map(b => b.at), rest = work.filter(t => !mine.includes(t));
+    const first = Math.min(...mine.map(t => t.start));
+    for (let by = Math.min(first - from, 240); by >= 5; by--) {
+      if (bedtimeBefore(first - by, first) !== null) continue;
+      if (mine.some(t => t.hands && rest.some(o => o.start < t.handsEnd - by && o.handsEnd > t.start - by))) continue;
+      mine.forEach(t => { t.start -= by; t.handsEnd -= by; t.end -= by; });
+      settle(); break;
+    }
+  }));
+  const was = items.map(t => [t.start, t.handsEnd, t.end]);
+  const back = () => { items.forEach((t, n) => { [t.start, t.handsEnd, t.end] = was[n]; }); settle(); };
+  const skip = new Set();
+  for (;;) {
+    pull(skip);
+    const out = items.find((t, n) => t.k.raw && t.k.ahead && t.start < was[n][0] && t.until - t.end > 30 && !skip.has(t.d));
+    if (!out) break;
+    skip.add(out.d); back();
+  }
+
+  items.sort((a, b) => a.start - b.start || (a.hands ? 1 : 0) - (b.hands ? 1 : 0) || a.d - b.d || a.i - b.i);
+  const span = x => { const o = x.steps.filter(k => k.oven).map(k => k.at); return [Math.min(...o.map(t => t.start)), Math.max(...o.map(t => t.end))]; };
+  const hot = D.filter(x => x.win).map(x => ({ x, at: span(x) }));
+  const start = items.length ? items[0].start : 0;
+  // What makes a plan bad, in minutes: starting early, hot food standing, a hot oven or oil waiting.
+  let cost = Math.max(0, ...D.map(x => x.due)) - start;
+  const done = D.map(x => Math.max(...x.steps.map(k => k.at.end)));
+  D.forEach((x, n) => { cost += (x.due - done[n]) * (x.keeps ? .1 : 3); });
+  items.forEach(t => {
+    if (!t.k.succs.length || t.k.ahead) return;
+    const wait = t.until - t.end;
+    cost += wait * (t.pre === "oil" ? 5 : t.pre ? .8 : /\bfry\b/i.test(t.s.text) ? 2 : t.s.passive ? (/ris|proof|rest\b/i.test(t.s.text) ? .5 : .02) : .3);
+  });
+  // Every change of dish is something to keep in your head.
+  const order = items.filter(t => t.hands);
+  order.forEach((t, n) => { if (n && order[n - 1].d !== t.d) cost += .7; });
+  items.forEach(t => { delete t.k; });
+  return { items, cost, start, ready: done, hands: items.reduce((n, t) => n + t.hands, 0),
+           clash: hot.some((a, n) => hot.slice(n + 1).some(b => clash(a.x, b.x) && a.at[0] < b.at[1] && b.at[0] < a.at[1])) };
 }
 
 /* ---------------- menu planner: your menus ----------------
@@ -3037,7 +3230,13 @@ function serveMinutes(m) {
   const x = /^(\d\d?):(\d\d)/.exec(m.time || "");
   return x ? Number(x[1]) * 60 + Number(x[2]) : 19 * 60;
 }
+let planned = { key: "", out: null };   // the same menu is asked for on every tap
 function menuPlan(m) {
+  const key = JSON.stringify([m.time, m.serve, m.items.map(x => [x.id, x.course, store.servings[x.id], store.pans[x.id]]), RECIPES.length]);
+  if (planned.key !== key) planned = { key, out: makePlan(m) };
+  return planned.out;
+}
+function makePlan(m) {
   const at = serveMinutes(m), used = menuDishes(m);
   // The first course you're actually serving goes out at the serving time.
   const first = Math.min(...used.map(x => courseById(x.it.course).gap));
@@ -3113,6 +3312,7 @@ function summaryHTML(dishes, at, plan) {
   const far = plan.start < 0;
   return '<p class="msum">Start at <b>' + esc(whenOf(plan.start)) + "</b> · <b>" + fmtMins(plan.hands) +
     "</b> of hands-on work · on the table at <b>" + clockOf(at) + "</b>" +
+    (!far && plan.hands >= 90 && plan.hands > .88 * (at - plan.start) ? '<br><span class="ctl-label">There’s little slack in this one. For a calmer evening, start 20 minutes early or ask for a hand.</span>' : "") +
     (far ? '<br><span class="ctl-label">Something here has to wait overnight, so it starts early.</span>' : "") + "</p>";
 }
 
@@ -3128,15 +3328,17 @@ function stepText(r, s, full) {
   return s.countsServings && !full ? t.replace(/\b\d+\b/, String(store.servings[r.id] || r.servings.base)) : t;
 }
 function stepTimer(r, t) {
-  const mins = t.free || (t.hands >= 3 ? t.hands : 0);   // time the part that runs without you
+  const n = roundsOf(r, t.s);
+  const mins = n > 1 ? t.s.mins : t.free || (t.hands >= 3 ? t.hands : 0);   // one batch, or the part that runs without you
   return mins ? ' <button class="stime tbtn' + (t.s.passive ? " pass" : "") + '" data-mins="' + mins + '" data-tlabel="' +
-    esc(splitTitle(r.title)[0] + ": " + t.s.text) + '" title="Start a ' + fmtMins(mins) + ' timer">⏱ ' + fmtMins(mins) + "</button>" : "";
+    esc(splitTitle(r.title)[0] + ": " + t.s.text) + '" title="Start a ' + fmtMins(mins) + ' timer">⏱ ' + fmtMins(mins) + (n > 1 ? " × " + n : "") + "</button>" : "";
 }
+const stepBatches = (r, t) => roundsOf(r, t.s) > 1 ? '<div class="tl-n">' + roundsOf(r, t.s) + " batches, about " + fmtMins(t.hands) + " in all</div>" : "";
 // What happens once your part is over: "Looks after itself; back to it at 6:12".
 function stepAfter(t) {
   if (t.free < 5) return "";
   const back = t.pre ? "hot by " + clockOf(t.end) : t.until > t.end + 5 ? "ready " + clockOf(t.end) + ", back to it at " + clockOf(t.until) : "back to it at " + clockOf(t.until);
-  return '<div class="tl-n">' + (t.pre ? "Heats up on its own" : "Looks after itself") + " · " + back + "</div>";
+  return '<div class="tl-n">' + (t.pre === "oil" ? "Stay near it while it heats" : t.pre ? "Heats up on its own" : "Looks after itself") + " · " + back + "</div>";
 }
 function cookHTML(m) {
   const { dishes, at, plan } = menuPlan(m);
@@ -3150,16 +3352,13 @@ function cookHTML(m) {
   let html = "";
   if (now) {
     const r = dishes[now.d].r;
-    const going = dishes.map((x, d) => {
-      const mine = plan.items.filter(t => t.d === d), last = mine.filter(isDone).pop();
-      return last && last.free >= 5 && mine.some(t => !isDone(t)) && d !== now.d
-        ? "<li><b>" + esc(splitTitle(x.r.title)[0]) + "</b> " + esc(last.s.text) + " <i>Back to it at " + clockOf(last.until) + "</i></li>" : "";
-    }).join("");
+    const going = plan.items.filter(t => isDone(t) && t.free >= 5 && t.until > now.start).map(t =>
+      "<li><b>" + esc(name(t)) + "</b> " + esc(t.s.text) + " <i>" + (t.pre ? "Hot by " + clockOf(t.end) : "Back to it at " + clockOf(t.until)) + "</i></li>").join("");
     const next = plan.items.filter(t => !isDone(t))[1];
     html += '<section class="now" style="--dc:' + colourOf(now.d) + '"><div class="now-top"><span>' +
         (m.done.length ? "Now" : "First") + " · " + esc(whenOf(now.start)) + "</span><span>" + left + " to go</span></div>" + head(now) +
       '<p class="now-x">' + esc(stepText(r, now.s, true)) + "</p>" + stepAmounts(r, now.s) +
-      (now.s.tip ? '<div class="stip">' + esc(now.s.tip) + "</div>" : "") + stepAfter(now) +
+      (now.s.tip ? '<div class="stip">' + esc(now.s.tip) + "</div>" : "") + stepBatches(r, now) + stepAfter(now) +
       '<div class="now-acts"><button class="dl go" data-m="done">✓ Done, next</button>' + stepTimer(r, now) +
         (m.done.length ? '<button class="dl" data-m="undo">← Back</button>' : "") + "</div>" +
       (going ? '<div class="now-going"><span>Meanwhile</span><ul>' + going + "</ul></div>" : "") +
@@ -3198,7 +3397,7 @@ function listHTML({ dishes, plan, now, isDone, head }) {
     const r = dishes[t.d].r, on = isDone(t);
     rows.push('<li class="tl' + (on ? " done" : "") + (t === now ? " cur" : "") + '" data-tl="' + esc(stepKey(dishes, t)) + '" style="--dc:' + colourOf(t.d) + '">' +
       '<span class="tl-t">' + clockOf(t.start) + '</span><button class="tl-ck" aria-pressed="' + on + '" aria-label="Done: ' + esc(t.s.text) + '">✓</button>' +
-      "<div>" + head(t) + '<div class="tl-x">' + esc(stepText(r, t.s)) + stepTimer(r, t) + "</div>" + stepAmounts(r, t.s) + stepAfter(t) + "</div></li>");
+      "<div>" + head(t) + '<div class="tl-x">' + esc(stepText(r, t.s)) + stepTimer(r, t) + "</div>" + stepAmounts(r, t.s) + stepBatches(r, t) + stepAfter(t) + "</div></li>");
   });
   dues.forEach(d => rows.push(serve(d)));
   return '<ol class="tline">' + rows.join("") + "</ol>";
@@ -3224,13 +3423,24 @@ function chartHTML({ dishes, plan, now, isDone }) {
     if (plan.start < 0 && dayOf(at) !== day && at < dues[dues.length - 1]) { day = dayOf(at); full.push([extra(), " day", day]); }
     last[at] = line;
   });
-  const cell = (col, a, b, cls, inner, attrs) => '<div class="' + cls + '" style="grid-area:' + a + "/" + col + "/" + b + "/" + (Number(col) + 1) + (attrs || '"') + ">" + inner + "</div>";
+  // A recipe can have two things on the go (potatoes boiling, onions being chopped).
+  // Those sit side by side, so its column is as many lanes wide as it ever needs.
+  const lane = new Map(), width = [], left = [];
+  dishes.forEach((x, d) => {
+    const mine = items.filter(t => t.d === d && !own.has(t)), meets = (a, b) => a.start < stop(b) && b.start < stop(a);
+    mine.forEach((t, n) => { let l = 0; while (mine.slice(0, n).some(o => lane.get(o)[0] === l && meets(o, t))) l++; lane.set(t, [l, l + 1]); });
+    width[d] = Math.max(1, ...mine.map(t => lane.get(t)[1]));
+    left[d] = d ? left[d - 1] + width[d - 1] : 2;
+    mine.forEach(t => { const at = lane.get(t); while (at[1] < width[d] && !mine.some(o => o !== t && lane.get(o)[0] === at[1] && meets(o, t))) at[1]++; });
+  });
+  const cell = (col, a, b, cls, inner, attrs, to) => '<div class="' + cls + '" style="grid-area:' + a + "/" + col + "/" + b + "/" + (to || Number(col) + 1) + (attrs || '"') + ">" + inner + "</div>";
   const wide = (a, b, cls, inner) => '<div class="' + cls + '" style="grid-area:' + a + "/1/" + b + '/-1">' + inner + "</div>";
   const out = ['<div class="g-corner" style="grid-area:1/1"></div>', '<div class="g-top" style="grid-area:1/1/2/-1"></div>', '<div class="g-side" style="grid-area:2/1/' + line + '/2"></div>'];
   dishes.forEach((x, d) => {
     const mine = items.filter(t => t.d === d), dc = ";--dc:" + colourOf(d) + '"';
-    out.push(cell(d + 2, 1, 2, "g-name", esc(splitTitle(x.r.title)[0]), dc));
-    out.push(cell(d + 2, last[mine[0].start], first[x.due], "g-thread", "", dc));
+    const to = left[d] + width[d];
+    out.push(cell(left[d], 1, 2, "g-name", esc(splitTitle(x.r.title)[0]), dc, to));
+    out.push(cell(left[d], last[mine[0].start], first[x.due], "g-thread", "", dc, to));
   });
   full.forEach(([row, cls, text]) => out.push(wide(row, row + 1, "g-row" + cls, "<span>" + text + "</span>")));
 
@@ -3246,30 +3456,20 @@ function chartHTML({ dishes, plan, now, isDone }) {
   });
 
   items.forEach(t => {
-    const r = dishes[t.d].r, key = esc(stepKey(dishes, t)), on = isDone(t), col = t.d + 2;
-    const at = 'data-tl="' + key + '"', dc = ";--dc:" + colourOf(t.d) + '" ' + at;
-    const state = (on ? " done" : "") + (t === now ? " cur" : "");
+    const r = dishes[t.d].r, key = esc(stepKey(dishes, t)), on = isDone(t);
+    const dc = ";--dc:" + colourOf(t.d) + '" data-tl="' + key + '"', state = (on ? " done" : "") + (t === now ? " cur" : "");
     const words = '<button class="tl-ck" aria-pressed="' + on + '" aria-label="Done: ' + esc(t.s.text) + '">✓</button><span class="g-x">' + esc(stepText(r, t.s)) + "</span>";
     const back = t.free >= 5 ? '<span class="g-back">' + (t.pre ? "hot by " + clockOf(t.end) : t.s.passive || t.until <= t.end + 5 ? "until " + clockOf(t.until) : "ready " + clockOf(t.end)) + "</span>" : "";
-    if (own.has(t)) { out.push(cell(col, own.get(t), own.get(t) + 1, "gb" + state, words, dc)); return; }
-    if (!t.hands) {
-      // The oven can be switched on during the same recipe's wait; keep the words clear of it.
-      const a = last[t.start], b = first[stop(t)];
-      const over = items.find(o => o.d === t.d && o.pre && o.hands && o.start < stop(t) && o.handsEnd > t.start);
-      out.push(cell(col, a, b, "gb wait" + state, over ? "" : words + stepTimer(r, t) + back, dc));
-      if (over) {
-        const above = last[over.start] > a;
-        out.push(cell(col, above ? a : first[over.handsEnd], above ? last[over.start] : b, "gb label" + (on ? " done" : ""), words + stepTimer(r, t) + back, dc));
-      }
-      return;
-    }
+    const l = left[t.d], [from, to] = lane.get(t) || [0, width[t.d]];
+    const put = (a, b, cls, inner) => out.push(cell(l + from, a, b, "gb" + cls + state, inner, dc, l + to));
+    if (own.has(t)) { put(own.get(t), own.get(t) + 1, "", words); return; }
+    if (!t.hands) { put(last[t.start], first[stop(t)], " wait", words + stepTimer(r, t) + back); return; }
     const split = t.free && first[t.end] > last[t.handsEnd];
-    out.push(cell(col, last[t.start], first[t.handsEnd], "gb over" + state, words + (t.pre || !split ? stepTimer(r, t) + back : ""), dc));
-    if (split) out.push(t.pre ? cell(col, last[t.handsEnd], first[t.end], "gb heat" + (on ? " done" : ""), "", dc)
-                              : cell(col, last[t.handsEnd], first[t.end], "gb wait tail" + (on ? " done" : ""), stepTimer(r, t) + back, dc));
+    put(last[t.start], first[t.handsEnd], "", words + (split ? "" : stepTimer(r, t) + back));
+    if (split) put(last[t.handsEnd], first[t.end], " wait tail", stepTimer(r, t) + back);
   });
   return '<p class="gkey"><span><i class="hand"></i>Needs your hands</span><span><i class="wait"></i>Looks after itself</span></p>' +
-    '<div class="gantt" tabindex="0" role="group" aria-label="Cooking order, a column per recipe" style="grid-template-columns:4.75rem repeat(' + dishes.length + ',minmax(8.75rem,1fr));grid-template-rows:' + sizes.join(" ") + '">' + out.join("") + "</div>";
+    '<div class="gantt" tabindex="0" role="group" aria-label="Cooking order, a column per recipe" style="grid-template-columns:4.75rem ' + width.map(w => w > 1 ? "repeat(" + w + ",minmax(7rem,.7fr))" : "minmax(8.75rem,1fr)").join(" ") + ';grid-template-rows:' + sizes.join(" ") + '">' + out.join("") + "</div>";
 }
 
 /* ---- menu card ----
@@ -3301,7 +3501,8 @@ function cardData(m) {
       return [it.name || name, it.name ? "" : alt, it.desc != null ? it.desc : describe(r), (r.tags || []).filter(t => DIET.includes(t))];
     })]).filter(c => c[1].length) };
 }
-const LOOKS = [["classic", "Bistro"], ["night", "Izakaya"], ["modern", "Modern"]];
+const LOOKS = [["classic", "Bistro"], ["tasting", "Tasting menu"], ["garden", "Garden"], ["modern", "Modern"],
+  ["night", "Izakaya"], ["chalk", "Chalkboard"], ["diner", "Diner"], ["slip", "Dim sum slip"]];
 const lookOf = l => LOOKS.some(x => x[0] === l) ? l : "classic";
 const dishHTML = ([name, alt, desc, diet]) => '<div class="c-dish"><div class="c-name">' + esc(name) + (alt ? ' <span class="c-alt">' + esc(alt) + "</span>" : "") + "</div>" +
   (desc ? '<div class="c-desc">' + esc(desc) + "</div>" : "") + (diet.length ? '<div class="c-diet">' + diet.map(esc).join(" · ") + "</div>" : "") + "</div>";
@@ -3321,7 +3522,7 @@ function cardHTML(m) {
   const seg = (id, attr, list, on) => '<div class="seg" id="' + id + '">' + list.map(([v, l]) =>
     "<button data-" + attr + '="' + v + '" aria-pressed="' + (v === on) + '">' + l + "</button>").join("") + "</div>";
   return '<div class="controls">' + seg("m-form", "form", [["paper", "Paper"], ["phone", "Phone"]], cardForm) +
-      seg("m-look", "look", LOOKS, lookOf(m.look)) + "</div>" +
+      '<div class="looks" id="m-look" role="group" aria-label="Style">' + LOOKS.map(([v, l]) => '<button data-look="' + v + '" aria-pressed="' + (v === lookOf(m.look)) + '"><span class="look-' + v + '" aria-hidden="true">Aa</span>' + l + "</button>").join("") + "</div></div>" +
     '<div class="mcols"><div class="mwords"><label>Title<input class="search" data-word="title" value="' + esc(m.title) + '" placeholder="Tonight’s Menu" maxlength="60"></label>' +
       '<label>Line under it<input class="search" data-word="note" value="' + esc(m.note) + '" placeholder="Saturday at ours" maxlength="100"></label>' +
       "<details><summary>Reword the dishes</summary>" + menuDishes(m).map(({ it, r }) =>

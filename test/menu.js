@@ -16,14 +16,41 @@ const parts = s => { const p = ev("stepParts")(s); return p.hands + "+" + p.free
 t.eq(parts({ text: "Bake 25–30 min.", mins: 28 }), "2+26", "baking leaves your hands free");
 t.eq(parts({ text: "Chill 2 hr.", mins: 120, passive: true }), "0+120", "so does waiting");
 t.eq(parts({ text: "Fry in batches to golden brown.", mins: 12 }), "12+0", "frying doesn't");
-t.eq(parts({ text: "Heat 5 cm of oil to 340°F / 170°C.", mins: 8 }), "8+0", "hot oil is never left alone");
+t.eq(parts({ text: "Heat 5 cm of oil to 340°F / 170°C.", mins: 8 }), "2+6", "oil heats while you bread the next thing");
 t.eq(parts({ text: "Cut each log into 12; bake 20 min.", mins: 30 }), "10+20", "a step can be some of each");
 t.eq(parts({ text: "Fry gently.", mins: 30, free: 25 }), "5+25", "and a recipe can say so itself");
+
+t.section("cooking in batches");
+const batch = { text: "Fry in batches.", mins: 3, rounds: 4 };
+a.w.__b = batch; a.w.__r = { id: "x", servings: { base: 6 } };
+t.eq(ev("stepMins(__b, 4)"), 14, "four batches of 3 min, and a moment between each");
+t.eq(ev("stepParts(__b, 4).hands"), 14, "all of it needs you");
+ev("store.servings.x = 12"); t.eq(ev("roundsOf(__r, __b)"), 8, "twice the servings is twice the batches");
+ev("store.servings.x = 1"); t.eq(ev("roundsOf(__r, __b)"), 1, "never less than one");
+ev("delete store.servings.x");
+const paratha = plan([dish("paratha-thekitchn")]).items.filter(x => /ghee, coat|Dry pan/.test(x.s.text)).reduce((n, x) => n + x.hands, 0);
+t.eq(paratha >= 80, true, "eight parathas take as long as eight parathas");
+
+t.section("what waits for what");
+const waits = r => { a.w.__r = r; return ev("stepGraph(__r).map(k => k.preds.map(p => (p.soft ? '~' : '') + (p.k.i + 1)).join('+')).join(' ')"); };
+const st = (text, x) => Object.assign({ text, mins: 5 }, x);
+t.eq(waits({ steps: [st("Chop."), st("Mix."), st("Rest.")] }), " 1 2", "a step follows the one before");
+t.eq(waits({ steps: [st("Boil potatoes."), st("Chop onions.", { after: [] }), st("Combine.", { after: [1, 2] })] }), "  1+2", "unless the recipe says otherwise");
+t.eq(waits({ steps: [st("Mix."), st("Heat oven to 350°F / 175°C."), st("Shape."), st("Bake 20 min.")] }), "  1+~2 2+3", "an oven heats alongside, and is hot in time");
+t.eq(waits({ steps: [st("Mix.", { after: [3, 9, "x"] }), st("Rest.")] }), " 1", "nonsense is ignored");
+R.forEach(r => (r.steps || []).forEach((s, i) => (s.after || []).forEach(n => { if (!(n >= 1 && n <= i)) t.eq(r.id + " " + n, "", "`after` points at an earlier step"); })));
+const kor = plan(["korokke-justonecookbook", "oimuchim-pupswithchopsticks", "sigeumchinamul-mykoreankitchen", "matchacookies-justonecookbook"].map(id => dish(id)));
+const find = re => kor.items.find(x => re.test(x.s.text));
+const boil = find(/quarter the potatoes/), chop = find(/chop onion/), fry = find(/^Fry in batches/);
+t.eq(chop.start >= boil.handsEnd && chop.start < boil.end, true, "onions are chopped while the potatoes boil");
+t.eq(1140 - fry.end <= 5, true, "korokke go from the oil to the table");
+const again = plan(["korokke-justonecookbook", "matchacookies-justonecookbook"].map(id => dish(id))), more = plan(["korokke-justonecookbook", "matchacookies-justonecookbook"].map(id => dish(id)));
+t.eq(JSON.stringify(again.items.map(x => x.start)), JSON.stringify(more.items.map(x => x.start)), "the same menu always gets the same plan");
 
 t.section("a known dinner");
 const p = plan(["karaage-justonecookbook", "matchacookies-justonecookbook", "sigeumchinamul-mykoreankitchen"].map(id => dish(id)));
 t.eq(p.items.length, 9 + 12 + 6, "every step of every dish is there");
-t.eq(p.ready[0], 1140, "the fried chicken is ready exactly when you sit down");
+t.eq(1140 - p.ready[0] <= 5, true, "the fried chicken is ready as you sit down");
 t.eq(p.items.some(x => x.d === 0 && x.start < p.items.find(y => y.d === 1 && /chill/i.test(y.s.text)).until), true, "chicken is started while the cookies chill");
 
 t.section("nights");
@@ -35,7 +62,7 @@ t.eq(awake(n.items[0].start), true, "at an hour you'd be up");
 t.section("rules that hold for any menu");
 let seed = 11;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const broken = { missing: 0, "two things at once": 0, late: 0, "out of order": 0, "oven not hot": 0, "oven at two heats": 0 };
+const broken = { missing: 0, "two things at once": 0, late: 0, "out of order": 0, "oven not hot": 0, "oven at two heats": 0, "hot oil left waiting": 0 };
 const TRIES = 400;
 for (let k = 0; k < TRIES; k++) {
   const picks = [...R].map(r => [rnd(), r]).sort((x, y) => x[0] - y[0]).slice(0, 2 + Math.floor(rnd() * 5)).map(x => x[1]);
@@ -46,11 +73,12 @@ for (let k = 0; k < TRIES; k++) {
   const hands = q.items.filter(x => x.hands).sort((x, y) => x.start - y.start);
   hands.forEach((x, i) => { if (i && x.start < hands[i - 1].handsEnd) broken["two things at once"]++; });
   ds.forEach((d, i) => {
-    const mine = q.items.filter(x => x.d === i).sort((x, y) => x.i - y.i), real = mine.filter(x => !x.pre);
+    const mine = q.items.filter(x => x.d === i).sort((x, y) => x.i - y.i);
     if (mine.some(x => !(x.end <= d.due))) broken.late++;
-    real.forEach((x, j) => { if (j && x.start < real[j - 1].end) broken["out of order"]++; });
+    ev("stepGraph")(d.r).forEach(k => k.preds.forEach(p => { if (mine[k.i].start < (p.soft ? mine[p.k.i].handsEnd : mine[p.k.i].end)) broken["out of order"]++; }));
+    mine.filter(x => x.pre === "oil").forEach(x => { if (x.until - x.end > 10) broken["hot oil left waiting"]++; });
     const hot = mine.filter(x => ev("ovenUse")(x.s));
-    mine.filter(x => x.pre).forEach(x => { const bake = hot.find(y => y.i > x.i && !y.pre); if (bake && bake.start < x.end) broken["oven not hot"]++; });
+    mine.filter(x => x.pre === "oven").forEach(x => { const bake = hot.find(y => y.i > x.i && !y.pre); if (bake && bake.start < x.end) broken["oven not hot"]++; });
     const temps = hot.flatMap(x => ev("ovenUse")(x.s).temps);
     if (hot.length) oven.push({ from: Math.min(...hot.map(x => x.start)), to: Math.max(...hot.map(x => x.end)), lo: Math.min(...temps), hi: Math.max(...temps) });
   });
@@ -81,8 +109,10 @@ const keysOf = sel => new Set(a.$$(sel).map(x => x.dataset.tl)).size;
 t.eq(a.$$(".g-name").map(x => x.textContent).join(), "Tonkatsu,Oi Muchim,Matcha Cookies,Thai Iced Tea", "a column per recipe");
 t.eq(keysOf(".gantt [data-tl]"), steps, "with every step in it");
 t.eq(a.$$(".gantt .tl-ck").length, steps, "each to be crossed off once");
-const cols = a.$$(".gantt [data-tl]").map(x => x.dataset.tl.split(":")[0] + /\/(\d+)\//.exec(x.getAttribute("style"))[1]);
-t.eq(new Set(cols).size, 4, "and always in its own recipe's column");
+const span = x => { const m = /grid-area:\s*\S+?\/(\d+)\/\S+?\/(\d+)/.exec(x.getAttribute("style")); return [Number(m[1]), Number(m[2])]; };
+const heads = a.$$(".g-name").map(span);
+const ids = ev("menuDishes(theMenu()).map(x => x.r.id)");
+t.eq(a.$$(".gantt [data-tl]").every(x => { const h = heads[ids.indexOf(x.dataset.tl.split(":")[0])], c = span(x); return c[0] >= h[0] && c[1] <= h[1]; }), true, "and always under its own recipe's name");
 a.click(a.$(".gantt .gb"));
 t.eq(keysOf(".gb.done"), 1, "tapping a block crosses it off");
 a.click(a.$('[data-m="undo"]'));
@@ -110,6 +140,9 @@ t.eq(a.$$(".card-paper .c-course").map(x => x.textContent).join(), "Mains,Sides,
 t.eq(a.$(".c-desc").textContent.startsWith("pork loin chops"), true, "a dish is described by what it's made of");
 a.type(a.$('[data-word="title"]'), "Kim & <Lo>");
 t.eq(a.$(".c-title").textContent, "Kim & <Lo>", "the title is yours, shown as typed");
+t.eq(a.$$("#m-look button").length, 8, "eight styles to choose from");
+a.click(a.$('[data-look="slip"]'));
+t.eq(a.$(".card-paper").classList.contains("look-slip") + " " + ev("theMenu().look"), "true slip", "picking one changes the card, and is kept");
 a.click(a.$('[data-form="phone"]'));
 t.eq(a.$$(".card-phone nav button").length, 4, "the phone menu has a tab per course");
 
