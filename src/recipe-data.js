@@ -1141,6 +1141,7 @@ const RECIPES = [
   time: { active: 25, passive: 105, cook: 26 },
   claimed: 70,
   components: [
+    { id: "ready",    label: "Get ready" },
     { id: "yolk",     label: "Egg yolk batter" },
     { id: "meringue", label: "Meringue" },
     { id: "bake",     label: "Bake & roll" },
@@ -1166,7 +1167,7 @@ const RECIPES = [
     { key: "vanilla2",comp: "cream", name: "Vanilla extract",   us: { qty: 1, unit: "tsp" },   metric: { qty: 5, unit: "ml" } }
   ],
   steps: [
-    { comp: "yolk", text: "Line a 9×13 in pan; heat oven to 350°F / 176°C.",
+    { comp: "ready", text: "Line a 9×13 in pan; heat oven to 350°F / 176°C.",
       detail: "Line a 9×13-inch baking tray with parchment paper and preheat the oven to 350ºF (176ºC).",
       uses: [], mins: 10 },
     { comp: "yolk", text: "Whisk yolks, sugar, salt, vanilla, oil and milk.",
@@ -1234,6 +1235,7 @@ const RECIPES = [
   time: { active: 40, passive: 120, cook: 28 },
   claimed: 40,
   components: [
+    { id: "ready",  label: "Get ready" },
     { id: "scone",  label: "Scone dough" },
     { id: "bake",   label: "Cut & bake" },
     { id: "glaze",  label: "Vanilla glaze" },
@@ -1261,7 +1263,7 @@ const RECIPES = [
     { comp: "scone", text: "Let the vanilla cream stand 15 min.",
       detail: "Set the vanilla cream aside for 15 minutes to infuse.",
       uses: [], mins: 15, passive: true },
-    { comp: "scone", text: "Heat oven to 350°F / 175°C.",
+    { comp: "ready", text: "Heat oven to 350°F / 175°C.",
       detail: "Preheat the oven to 350ºF (175ºC).",
       uses: [], mins: 10 },
     { comp: "scone", text: "Sift flour, sugar, baking powder and salt together.",
@@ -1616,6 +1618,7 @@ const RECIPES = [
   claimed: 75,
   components: [
     { id: "crust",  label: "Crust" },
+    { id: "ready",  label: "Get ready to bake" },
     { id: "batter", label: "Batter" },
     { id: "bake",   label: "Bake in a water bath" },
     { id: "chill",  label: "Chill & serve" }
@@ -1644,7 +1647,7 @@ const RECIPES = [
       detail: "Refrigerate the base while you make the batter.",
       uses: [], mins: 20, passive: true },
 
-    { comp: "batter", text: "Heat oven to 340°F / 170°C with a deep tray inside.",
+    { comp: "ready", text: "Heat oven to 340°F / 170°C with a deep tray inside.",
       detail: "Preheat the oven to 170ºC (340ºF) and put a deep baking tray in to heat up.",
       uses: [], mins: 15 },
     { comp: "batter", text: "Beat cream cheese, then add sugar, eggs, yogurt, flour, cream and yuzu one at a time.",
@@ -1761,52 +1764,51 @@ const RECIPES = [
   source: { site: "Sally's Baking Addiction", url: "https://sallysbakingaddiction.com/best-banana-bread-recipe/", author: "Sally McKenney" },
   cuisine: "American", tags: ["quick bread", "baking", "banana", "breakfast", "freezer-friendly"],
   servings: { base: 1, unit: "loaf", min: 1, max: 3 },
-  time: { active: 21, passive: 105, cook: 75 },
+  time: { active: 21, passive: 105, cook: 63 },
   claimed: 180,
   components: [
-    { id: "dry",  label: "Dry ingredients" },
-    { id: "wet",  label: "Wet ingredients" },
+    { id: "ready",  label: "Get ready" },
+    { id: "batter", label: "Batter" },
     { id: "bake", label: "Bake & cool" }
   ],
   ingredients: [
-    { key: "flour",   comp: "dry", name: "All-purpose flour", us: { qty: 2, unit: "cups" },   metric: { qty: 250, unit: "g" }, note: "spooned and levelled, not scooped" },
-    { key: "bsoda",   comp: "dry", name: "Baking soda",       us: { qty: 1, unit: "tsp" },    metric: { qty: 5, unit: "g" } },
-    { key: "salt",    comp: "dry", name: "Salt",              us: { qty: 0.25, unit: "tsp" }, metric: { qty: 1.5, unit: "g" } },
-    { key: "cinnamon",comp: "dry", name: "Ground cinnamon",   us: { qty: 0.5, unit: "tsp" },  metric: { qty: 1.5, unit: "g" } },
+    { key: "flour",   comp: "batter", name: "All-purpose flour", us: { qty: 2, unit: "cups" },   metric: { qty: 250, unit: "g" }, note: "spooned and levelled, not scooped" },
+    { key: "bsoda",   comp: "batter", name: "Baking soda",       us: { qty: 1, unit: "tsp" },    metric: { qty: 5, unit: "g" } },
+    { key: "salt",    comp: "batter", name: "Salt",              us: { qty: 0.25, unit: "tsp" }, metric: { qty: 1.5, unit: "g" } },
+    { key: "cinnamon",comp: "batter", name: "Ground cinnamon",   us: { qty: 0.5, unit: "tsp" },  metric: { qty: 1.5, unit: "g" } },
 
-    { key: "butter",  comp: "wet", name: "Unsalted butter",   us: { qty: 0.5, unit: "cup" },  metric: { qty: 113, unit: "g" }, note: "softened; salted works with no other change, and 6 Tbsp also works" },
-    { key: "bsugar",  comp: "wet", name: "Brown sugar",       us: { qty: 0.75, unit: "cup" }, metric: { qty: 150, unit: "g" }, note: "packed; increase to 1 cup for a sweeter loaf" },
-    { key: "eggs",    comp: "wet", name: "Large eggs",        us: { qty: 2, unit: "" },       metric: { qty: 2, unit: "" }, note: "room temperature" },
-    { key: "bananas", comp: "wet", name: "Mashed bananas",    us: { qty: 1.5, unit: "cups" }, metric: { qty: 345, unit: "g" }, note: "about 3–4 ripe; leave some chunks — do not over-mash" },
-    { key: "yogurt",  comp: "wet", name: "Plain Greek yogurt",us: { qty: 0.33, unit: "cup" }, metric: { qty: 80, unit: "g" }, note: "or full-fat sour cream, room temperature" },
-    { key: "vanilla", comp: "wet", name: "Pure vanilla extract", us: { qty: 1, unit: "tsp" }, metric: { qty: 5, unit: "ml" } },
-
-    { key: "nuts",    comp: "bake", name: "Chopped pecans or walnuts", optional: true, us: { qty: 0.75, unit: "cup" }, metric: { qty: 90, unit: "g" } },
-    { key: "chips",   comp: "bake", name: "Semi-sweet chocolate chips", optional: true, us: { qty: 1, unit: "cup" }, metric: { qty: 180, unit: "g" }, note: "instead of the nuts, not as well as" }
+    { key: "butter",  comp: "batter", name: "Unsalted butter",   us: { qty: 0.5, unit: "cup" },  metric: { qty: 113, unit: "g" }, note: "softened; salted works with no other change, and 6 Tbsp also works" },
+    { key: "bsugar",  comp: "batter", name: "Brown sugar",       us: { qty: 0.75, unit: "cup" }, metric: { qty: 150, unit: "g" }, note: "packed; increase to 1 cup for a sweeter loaf" },
+    { key: "eggs",    comp: "batter", name: "Large eggs",        us: { qty: 2, unit: "" },       metric: { qty: 2, unit: "" }, note: "room temperature" },
+    { key: "bananas", comp: "batter", name: "Mashed bananas",    us: { qty: 1.5, unit: "cups" }, metric: { qty: 345, unit: "g" }, note: "about 3–4 ripe; leave some chunks — do not over-mash" },
+    { key: "yogurt",  comp: "batter", name: "Plain Greek yogurt",us: { qty: 0.33, unit: "cup" }, metric: { qty: 80, unit: "g" }, note: "or full-fat sour cream, room temperature" },
+    { key: "vanilla", comp: "batter", name: "Pure vanilla extract", us: { qty: 1, unit: "tsp" }, metric: { qty: 5, unit: "ml" } },
+    { key: "nuts",    comp: "batter", name: "Chopped pecans or walnuts", optional: true, us: { qty: 0.75, unit: "cup" }, metric: { qty: 90, unit: "g" } },
+    { key: "chips",   comp: "batter", name: "Semi-sweet chocolate chips", optional: true, us: { qty: 1, unit: "cup" }, metric: { qty: 180, unit: "g" }, note: "instead of the nuts, not as well as" }
   ],
   steps: [
-    { comp: "dry", text: "Rack to the lower third; heat oven to 350°F / 177°C. Grease a 9×5 in loaf pan.",
+    { comp: "ready", text: "Rack to the lower third; heat oven to 350°F / 177°C. Grease a 9×5 in loaf pan.",
       detail: "Adjust the oven rack to the lower third position and preheat to 350ºF (177ºC). Grease a 9×5-inch loaf pan with nonstick spray.",
       tip: "The low rack is deliberate — it stops the top browning too much before the middle is done.",
       uses: [], mins: 12 },
-    { comp: "dry", text: "Whisk flour, baking soda, salt and cinnamon.",
+    { comp: "batter", text: "Whisk flour, baking soda, salt and cinnamon.",
       detail: "In a medium bowl, whisk the flour, baking soda, salt, and cinnamon together and set aside.",
       uses: ["flour","bsoda","salt","cinnamon"], mins: 3, after: [] },
 
-    { comp: "wet", text: "Mash the bananas — the mixer does this well.",
+    { comp: "batter", text: "Mash the bananas — the mixer does this well.",
       detail: "Break the spotty bananas into large pieces and beat on low, increasing to medium-high, until mashed. Transfer to another bowl and reuse the mixer bowl for the butter — no need to clean it.",
       tip: "Leave some chunks. Over-mashing turns them to liquid, which is the wrong texture going in.",
       uses: ["bananas"], mins: 5, after: [] },
-    { comp: "wet", text: "Cream butter and brown sugar 3 min until light.",
+    { comp: "batter", text: "Cream butter and brown sugar 3 min until light.",
       detail: "In a large bowl with a hand or stand mixer fitted with the paddle, beat the butter and brown sugar on medium-high until light and creamy, about 3 minutes.",
       uses: ["butter","bsugar"], mins: 3, after: [] },
-    { comp: "wet", text: "Add eggs one at a time, beating well between.",
+    { comp: "batter", text: "Add eggs one at a time, beating well between.",
       detail: "With the mixer on medium, add the eggs one at a time, beating well after each and scraping the bowl as needed.",
       uses: ["eggs"], mins: 3 },
-    { comp: "wet", text: "Beat in bananas, yogurt and vanilla.",
+    { comp: "batter", text: "Beat in bananas, yogurt and vanilla.",
       detail: "Beat in the mashed bananas, yogurt or sour cream, and vanilla until combined.",
       uses: ["yogurt","vanilla"], mins: 3, after: [5, 3] },
-    { comp: "wet", text: "Add the dry to the wet on low, just until combined. Fold in add-ins.",
+    { comp: "batter", text: "Add the dry to the wet on low, just until combined. Fold in add-ins.",
       detail: "Add the dry ingredients to the wet and beat on low speed just until combined — do not over-mix. Fold in the nuts or chocolate chips if using. The batter should be thick.",
       uses: ["nuts","chips"], mins: 4, after: [6, 2] },
 
@@ -1937,13 +1939,14 @@ const RECIPES = [
   time: { active: 42, passive: 100, cook: 33 },
   claimed: 45,
   components: [
+    { id: "ready",    label: "Get ready" },
     { id: "batter",   label: "Cake batter" },
     { id: "bake",     label: "Bake & cool" },
     { id: "frosting", label: "Chocolate buttercream" },
     { id: "finish",   label: "Frost" }
   ],
   ingredients: [
-    { key: "pan",     comp: "batter", name: "Baking spray", scalable: false, us: { qty: 0, unit: "for the pans" }, metric: { qty: 0, unit: "for the pans" }, note: "or butter and flour" },
+    { key: "pan",     comp: "ready", name: "Baking spray", scalable: false, us: { qty: 0, unit: "for the pans" }, metric: { qty: 0, unit: "for the pans" }, note: "or butter and flour" },
     { key: "flour",   comp: "batter", name: "All-purpose flour",    us: { qty: 2, unit: "cups" },    metric: { qty: 240, unit: "g" }, note: "spooned and levelled" },
     { key: "sugar",   comp: "batter", name: "Granulated sugar",     us: { qty: 2, unit: "cups" },    metric: { qty: 396, unit: "g" } },
     { key: "cocoa",   comp: "batter", name: "Cocoa powder",         us: { qty: 0.75, unit: "cup" },  metric: { qty: 63, unit: "g" }, note: "unsweetened" },
@@ -1965,7 +1968,7 @@ const RECIPES = [
     { key: "fespresso",comp:"frosting", name: "Espresso powder",    us: { qty: 0.5, unit: "tsp" },   metric: { qty: 1, unit: "g" } }
   ],
   steps: [
-    { comp: "batter", text: "Heat oven to 350°F / 175°C. Grease and flour two 9-in / 23-cm cake pans.",
+    { comp: "ready", text: "Heat oven to 350°F / 175°C. Grease and flour two 9-in / 23-cm cake pans.",
       detail: "Preheat the oven to 350ºF (175ºC). Prepare two 9-inch cake pans by spraying with baking spray, buttering and lightly flouring, or brushing with homemade chocolate pan release.",
       uses: ["pan"], mins: 5 },
     { comp: "batter", text: "Whisk flour, sugar, cocoa, baking powder, soda, salt and espresso powder.",

@@ -51,7 +51,7 @@
       "name": "Banana Bread",
       "mealType": "side",
       "difficulty": "medium",
-      "time": 201,
+      "time": 189,
       "perishables": [
         {
           "id": "eggs",

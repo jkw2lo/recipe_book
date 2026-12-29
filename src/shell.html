@@ -125,12 +125,10 @@ h2 { font-size:1.5rem; margin:0 0 .25rem; letter-spacing:-.015em; font-weight:65
 #detail .backbar { margin-bottom:.375rem; }
 #detail .back { margin:0 auto 0 0; }
 #d-star { font-size:1.375rem; padding:.125rem .25rem; }
-#detail h2 { margin-bottom:.125rem; }
-#detail .byline { margin-bottom:.25rem; }
 .times { font-size:.8125rem; color:var(--ink-2); margin-bottom:.625rem; }
 .times b { color:var(--ink); font-weight:650; }
 .times .pass { color:var(--passive); }
-#detail .claimnote { margin-bottom:.625rem; padding:.3125rem .625rem; }
+#detail .claimnote { padding:.3125rem .625rem; }
 .controls.slim { gap:.5rem; padding:0; border:0; background:none; margin-bottom:0; }
 .controls.slim .stepper span { min-width:0; padding:0 .375rem; white-space:nowrap; }
 .controls.slim .stepper button { width:1.75rem; }
@@ -139,21 +137,16 @@ h2 { font-size:1.5rem; margin:0 0 .25rem; letter-spacing:-.015em; font-weight:65
 .go { border:0; border-radius:.5rem; background:var(--accent); color:#fff; font:inherit; font-size:.8438rem; font-weight:600;
   padding:.4375rem .875rem; cursor:pointer; white-space:nowrap; }
 .go:hover { background:#8a4123; }
-.more { position:relative; }
-.more summary { list-style:none; cursor:pointer; width:1.875rem; height:1.875rem; display:grid; place-items:center;
-  border-radius:.5rem; color:var(--ink-2); font-weight:700; }
-.more summary::-webkit-details-marker { display:none; }
-.more summary:hover, .more[open] summary { background:#efece6; }
-.more > div { position:absolute; right:0; top:calc(100% + .25rem); z-index:25; display:flex; flex-direction:column; gap:.5rem;
-  align-items:flex-start; background:var(--card); border:1px solid var(--line-2); border-radius:.625rem; padding:.625rem;
-  box-shadow:0 6px 22px rgba(0,0,0,.15); }
-.more .tsize { margin:0; }
-html.split:not(.collapsed) .more:not(:has(.wake:not(.hidden))) { display:none; }   /* nothing left in it */
+.rhead { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.875rem; margin-bottom:.5rem; }
+#detail .rhead > * { margin:0; }
+.controls.slim .times { flex:1 1 9.5rem; margin:0 0 0 .25rem; font-size:.75rem; line-height:1.35; }
+#detail .claimnote { margin:.5rem 0 0; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+#wake { padding:.25rem .5rem; font-size:1rem; line-height:1.25; }
 
 /* ---------- step by step: one thing on the screen at a time ---------- */
 #follow { position:fixed; inset:0; z-index:90; background:var(--bg); display:flex; flex-direction:column; outline:0;
   overscroll-behavior:none; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
-#follow.is-wait { background:var(--passive-soft); --fw:var(--passive); }
 #follow.is-notes { background:var(--warn-soft); }
 html.following, html.following body { overflow:hidden; }
 html.following :is(#timers, .expand) { display:none !important; }
@@ -162,6 +155,7 @@ html.following .toast { z-index:110; }
 .fw-bar i { display:block; height:100%; width:100%; background:var(--fw, var(--accent)); transform-origin:left; }
 #follow.is-paused .fw-bar i { opacity:.45; }
 #follow:is(.is-notes, .is-end) .fw-bar { visibility:hidden; }
+#follow.is-ready .fw-bar i { opacity:.35; }
 .fw-top, .fw-foot { display:flex; align-items:center; gap:.75rem; padding:.75rem 1.25rem; flex:none; }
 #fw-where { flex:1; min-width:0; text-align:center; color:var(--ink-2); font-size:.9375rem; }
 #fw-clock { min-width:5rem; text-align:right; font-size:1.375rem; font-weight:650; font-variant-numeric:tabular-nums; }
@@ -174,29 +168,39 @@ html.following .toast { z-index:110; }
 .fw-pill { border:1px solid var(--line-2); border-radius:999px; background:var(--card); color:var(--passive); font:inherit; font-size:.875rem;
   min-height:2.75rem; padding:.25rem 1rem; max-width:min(100%, 24rem); display:flex; gap:.5rem; align-items:center; cursor:pointer; }
 .fw-pill span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.fw-pill b { font-variant-numeric:tabular-nums; color:var(--ink); }
+.fw-pill b { white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--ink); }
 .fw-pill.rang { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
 #fw-main { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:none; display:flex; padding:1rem 1.5rem; }
 #fw-body { margin:auto; width:100%; max-width:50rem; }
 .fw-comp { color:var(--fw, var(--accent)); font-weight:650; font-size:1.0625rem; margin-bottom:.625rem; }
-.fw-text { font-size:clamp(1.5rem, 1rem + 2.2vmin, 2.25rem); line-height:1.35; font-weight:550; letter-spacing:-.01em; }
-.fw-text.long { font-size:clamp(1.25rem, .9rem + 1.6vmin, 1.75rem); }
+/* one size for every direction, long or short; it scrolls if it has to */
+.fw-text { font-size:clamp(1.375rem, 1rem + 1.6vmin, 1.875rem); line-height:1.4; font-weight:550; letter-spacing:-.01em; }
 #follow .binds { gap:.5rem; margin-top:1.25rem; }
 #follow .bind { font-size:1.125rem; padding:.375rem .75rem; white-space:normal; }
 .fw-tip { margin-top:1.25rem; padding:.625rem .875rem; border-left:.25rem solid #e0a94b; background:var(--warn-soft); color:#6d5514;
   font-size:1.0625rem; line-height:1.45; border-radius:0 .5rem .5rem 0; }
-.fw-say { margin-top:1.25rem; color:var(--ink-2); font-size:1.0625rem; min-height:1.6em; }
+.fw-say { margin-top:1.25rem; color:var(--ink-2); font-size:1.0625rem; }
+.fw-say:empty { display:none; }
+.fw-heat { margin-bottom:1.5rem; padding:.75rem 1rem; border-radius:.5rem; background:var(--accent-soft); color:#7d3d20; font-size:1.0625rem; line-height:1.45; }
+#fw-tip { flex:none; display:flex; align-items:center; gap:1rem; max-width:44rem; margin:0 auto; width:calc(100% - 2rem);
+  background:var(--ink); color:#fff; border-radius:.75rem; padding:.75rem 1rem; font-size:1rem; line-height:1.4; }
+#fw-tip span { flex:1; }
 .fw-say b { color:var(--ink); }
 .fw-mid { text-align:center; }
-.fw-big { font-size:clamp(4rem, 20vmin, 9rem); line-height:1.1; font-weight:650; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin:.75rem 0 1rem; }
+.fw-timer { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.5rem; margin-top:1.5rem; }
+.fw-big { font-size:clamp(3rem, 12vmin, 5.5rem); line-height:1; font-weight:650; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
 #follow.is-paused .fw-big { opacity:.5; }
 #follow .go { font-size:1.1875rem; padding:.875rem 2rem; min-height:3.25rem; border-radius:999px; }
 .fw-acts { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; align-items:center; }
 .fw-mid .fw-acts { justify-content:center; }
 .fw-notes { list-style:none; margin:1rem 0 0; padding:0; }
-.fw-notes li { background:var(--card); border:1px solid #f0e4c0; border-left:.25rem solid #e0a94b; border-radius:.5rem; padding:.75rem 1rem;
+.fw-notes li { display:flex; gap:.75rem; align-items:flex-start; background:var(--card); border:1px solid #f0e4c0; border-left:.25rem solid #e0a94b; border-radius:.5rem; padding:.75rem 1rem;
   margin-bottom:.5rem; font-size:1.0625rem; line-height:1.5; }
-.fw-notes li.mine { border-left-color:var(--accent); white-space:pre-wrap; }
+.fw-notes li > span { flex:1; min-width:0; white-space:pre-wrap; }
+.fw-notes li.mine { border-left-color:var(--accent); }
+.fw-notes button { flex:none; width:2.75rem; height:2.75rem; margin:-.625rem -.75rem -.625rem 0; border:0; background:none; color:var(--ink-3);
+  font:inherit; font-size:1.25rem; line-height:1; cursor:pointer; }
+.fw-notes button:hover { color:var(--accent); }
 .fw-notes b { display:block; font-size:.875rem; color:var(--accent); }
 @media (max-width: 480px) { .fw-top, .fw-foot { padding-inline:.75rem; } .fw-btn { min-width:0; } #fw-main { padding-inline:1.125rem; }
   #fw-clock { min-width:3.5rem; font-size:1.125rem; } #fw-where { font-size:.8125rem; } }
@@ -276,6 +280,7 @@ button.tbtn.pass:hover { border-color:var(--passive); color:var(--passive); back
 .bind b { font-weight:650; }
 
 .notes { list-style:none; padding:0; margin:0; }
+.unquiet { border:0; background:none; padding:0; font:inherit; font-size:.75rem; color:var(--ink-3); text-decoration:underline; cursor:pointer; }
 .notes li { padding:.5rem 0 .5rem .875rem; border-left:2px solid var(--line-2); color:var(--ink-2); font-size:.8438rem; margin-bottom:.25rem; }
 textarea { width:100%; min-height:4.625rem; padding:.6875rem .8125rem; font:inherit; font-size:.875rem;
   border:1px solid var(--line-2); border-radius:var(--radius); background:var(--card); color:var(--ink); resize:vertical; }
@@ -283,14 +288,12 @@ textarea:focus { outline:2px solid var(--accent-soft); border-color:var(--accent
 .saved { font-size:.75rem; color:var(--ink-3); margin-top:.3125rem; height:.9375rem; }
 .hidden { display:none !important; }
 
-/* text-size picker: each A previews its own size, relative to the current one's */
-.tsize { margin-left:auto; }
-.tsize button { padding:.3125rem .5rem; line-height:1.2; font-weight:600; }
-.tsize button[data-ts="1"]    { font-size:.75rem; }
-.tsize button[data-ts="1.15"] { font-size:.875rem; }
-.tsize button[data-ts="1.3"]  { font-size:1rem; }
-.tsize button[data-ts="1.5"]  { font-size:1.125rem; }
-html.split:not(.collapsed) #detail .tsize { display:none; }   /* the library's copy is on screen */
+/* text size: each press is one size up, then back to the smallest */
+.asize { border:1px solid var(--line-2); border-radius:.5rem; background:var(--card); color:var(--ink); font:inherit; font-weight:650;
+  font-size:.9375rem; line-height:1; width:1.875rem; height:1.875rem; padding:0; cursor:pointer; }
+.asize:hover { border-color:var(--accent); color:var(--accent); }
+.top .asize { margin-left:auto; align-self:center; }
+html.split:not(.collapsed) #detail .asize { display:none; }   /* the library's copy is on screen */
 
 .dl { border:1px solid #d5cec3; background:var(--card); color:var(--ink-2); border-radius:.5rem;
   padding:.5rem .875rem; font:inherit; font-size:.8125rem; cursor:pointer; white-space:nowrap; }
@@ -309,7 +312,7 @@ html.split:not(.collapsed) #detail .tsize { display:none; }   /* the library's c
   body { background:#fff; }
   .wrap { max-width:none; padding:0; }
   .toolbar, .top .sub, .controls, .back, .foot, .acts, .star, .rm, .dl, .dl-row,
-  .danger, .wake, textarea, .saved, #toast-slot, .claimnote, #d-star, #timers, #welcome,
+  .danger, .wake, .unquiet, textarea, .saved, #toast-slot, .claimnote, #d-star, #timers, #welcome,
   #export-panel, #backup-panel, #stats, #menu, #guest, #follow, .qf, .modebtn, .addm { display:none !important; }
   /* the timer trigger prints as plain text */
   button.tbtn { border:0; background:none; padding:0; color:inherit; }
@@ -766,7 +769,7 @@ html.guesting :is(#timers, .expand) { display:none !important; }
   html.tablet .modebtn, html.tablet .dl, html.tablet .danger, html.tablet .wake, html.tablet .restore {
     min-height:2.75rem; padding:.5rem 1rem; font-size:.9375rem; }
   html.tablet .seg button { min-height:2.75rem; min-width:2.75rem; padding:.375rem 1rem; }
-  html.tablet .seg:not(.tsize) button { font-size:.9375rem; }
+  html.tablet .seg button { font-size:.9375rem; }
   html.tablet .sortwrap span { font-size:.875rem; }
   html.tablet .sortsel { min-height:2.75rem; font-size:1rem; }
   /* 16px or more, or iOS zooms the page when a field is focused */
@@ -808,8 +811,8 @@ html.guesting :is(#timers, .expand) { display:none !important; }
 
   /* the way back stays in reach however far down the recipe you are */
   html.tablet .go { min-height:2.75rem; font-size:1rem; padding:.375rem 1.25rem; }
-  html.tablet .more summary { width:2.75rem; height:2.75rem; font-size:1.25rem; }
-  html.tablet .times { font-size:.9375rem; }
+  html.tablet .asize { width:2.75rem; height:2.75rem; font-size:1.125rem; }
+  html.tablet .controls.slim .times { font-size:.875rem; }
   html.tablet .controls.slim .stepper button { width:2.75rem; }
   html.tablet .controls.slim .stepper span { min-width:0; padding:0 .5rem; }
   html.tablet .controls.slim .seg button { padding:.375rem .875rem; }
@@ -880,12 +883,7 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
 
   <section id="library">
     <div class="top"><h1>Recipe Book</h1><span class="sub" id="count"></span>
-      <div class="seg tsize" role="group" aria-label="Text size" title="Text size">
-        <button data-ts="1" aria-label="Normal text">A</button>
-        <button data-ts="1.15" aria-label="Large text">A</button>
-        <button data-ts="1.3" aria-label="Larger text">A</button>
-        <button data-ts="1.5" aria-label="Largest text">A</button>
-      </div>
+      <button class="asize" title="Text size">A</button>
       <button class="modebtn" id="menu-btn" title="Plan a menu from several recipes">🍽 Menu</button>
       <button class="modebtn" id="tablet" aria-pressed="false" aria-label="Tablet mode" title="Tablet mode: bigger buttons, filters first, one screen at a time">Tablet</button>
       <button class="collapse" id="collapse" title="Hide the recipe list" aria-label="Hide the recipe list">«</button>
@@ -1012,10 +1010,7 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
     <div class="backbar"><button class="back" id="back"><span class="m-only">← All recipes</span><span class="d-only">✕ Close recipe</span></button>
       <button class="addm" id="d-menu" aria-pressed="false">＋ Menu</button>
       <button class="star" id="d-star" title="Favorite" aria-label="Favorite">★</button></div>
-    <h2 id="d-title"></h2>
-    <div class="byline" id="d-by"></div>
-    <div class="times" id="d-chips"></div>
-    <div class="claimnote hidden" id="d-claim"></div>
+    <div class="rhead"><h2 id="d-title"></h2><div class="byline" id="d-by"></div></div>
 
     <div class="controls slim">
       <button class="go" id="d-follow">▶ Start cooking</button>
@@ -1031,20 +1026,11 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
         <button data-m="full" aria-pressed="true">Full</button>
         <button data-m="eff" aria-pressed="false">Efficient</button>
       </div>
-      <details class="more" id="d-more">
-        <summary aria-label="Text size and screen" title="Text size and screen">⋯</summary>
-        <div>
-          <div class="seg tsize" role="group" aria-label="Text size" title="Text size">
-            <button data-ts="1" aria-label="Normal text">A</button>
-            <button data-ts="1.15" aria-label="Large text">A</button>
-            <button data-ts="1.3" aria-label="Larger text">A</button>
-            <button data-ts="1.5" aria-label="Largest text">A</button>
-          </div>
-          <button class="wake hidden" id="wake" aria-pressed="false"
-                  title="Stop the screen dimming while you cook">☼ Keep screen awake</button>
-        </div>
-      </details>
+      <button class="asize" title="Text size">A</button>
+      <button class="wake hidden" id="wake" aria-pressed="false" title="Stop the screen dimming while you cook"></button>
+      <div class="times" id="d-chips"></div>
     </div>
+    <div class="claimnote hidden" id="d-claim"></div>
     <p class="pan-note hidden" id="pan-note"></p>
 
     <div id="view-full">
@@ -1124,6 +1110,7 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
   </div>
   <div id="fw-timers"></div>
   <div id="fw-main"><div id="fw-body" aria-live="polite"></div></div>
+  <div id="fw-tip" class="hidden"><span><b>First time here?</b> Scroll down for the next step, up to go back. Tap anywhere to pause.</span><button class="fw-btn" id="fw-tip-ok">OK</button></div>
   <div class="fw-foot">
     <button class="fw-btn" id="fw-prev">↑ Back</button>
     <button class="fw-btn" id="fw-pause"></button>
@@ -1572,7 +1559,7 @@ function renderDetail() {
 
   const total = totalOf(r);
   const parts = [[r.time.active, "hands-on"], [r.time.passive, "waiting"], [r.time.cook, "cooking"]].filter(x => x[0]);
-  $("d-chips").innerHTML = "<b>" + fmtMins(total) + "</b> start to finish" + (parts.length ? ": " : "") + parts.map(([m, what]) =>
+  $("d-chips").innerHTML = "<b>" + fmtMins(total) + "</b> total" + (parts.length ? ": " : "") + parts.map(([m, what]) =>
     '<span' + (what === "waiting" ? ' class="pass"' : "") + ">" + fmtMins(m) + " " + what + "</span>").join(" · ");
   $("d-follow").classList.toggle("hidden", !r.steps.length);
 
@@ -1611,6 +1598,7 @@ function renderDetail() {
   }).join("");
 
   // ---- steps, grouped by component, numbered continuously ----
+  const ovens = new Set(stepGraph(r).filter(k => k.pre === "oven").map(k => k.i));
   let n = 0, fullHtml = "", effHtml = "";
   comps.forEach(c => {
     const items = stepsIn(r, c.id);
@@ -1622,7 +1610,7 @@ function renderDetail() {
       const cls = (s.passive?"passive ":"")+(done.includes(i)?"done":"");
       // The time badge is the timer trigger. It's a real button inside the li,
       // so clicking it must not also toggle the step's done state.
-      const time = s.mins
+      const time = ovens.has(i) ? ' <span class="stime">'+(s.mins >= 10 ? "takes ~"+fmtMins(s.mins)+" to heat; carry on meanwhile" : "")+"</span>" : s.mins
         ? ' <button class="stime tbtn'+(s.passive?" pass":"")+'" data-mins="'+s.mins+
           '" data-tlabel="'+esc(s.text)+'" title="Start a '+fmtMins(s.mins)+' timer'+(roundsOf(r,s)>1?", one for each batch":"")+'">⏱ '+timeLabel(r,s)+"</button>"
         : "";
@@ -1640,7 +1628,8 @@ function renderDetail() {
 
   if (r.notes && r.notes.length) {
     $("d-notes-wrap").classList.remove("hidden");
-    $("d-notes").innerHTML = r.notes.map(x=>"<li>"+esc(x)+"</li>").join("");
+    $("d-notes").innerHTML = r.notes.map((x, i) => "<li>" + esc(x) + (isQuiet(r, x) ?
+      ' <button class="unquiet" data-unquiet="' + i + '">Not shown when cooking. Show it</button>' : "") + "</li>").join("");
   } else $("d-notes-wrap").classList.add("hidden");
 
   $("view-full").classList.toggle("hidden", mode !== "full");
@@ -1744,13 +1733,13 @@ function updateLayout() {
 function applyTextSize() {
   if (!TEXT_SIZES.includes(store.textSize)) store.textSize = 1;
   document.documentElement.style.setProperty("--ts", String(store.textSize));
-  document.querySelectorAll(".tsize button").forEach(b =>
-    b.setAttribute("aria-pressed", String(Number(b.dataset.ts) === store.textSize)));
+  const n = TEXT_SIZES.indexOf(store.textSize) + 1;
+  document.querySelectorAll(".asize").forEach(b => b.setAttribute("aria-label",
+    "Text size " + n + " of " + TEXT_SIZES.length + ". Press for " + (n < TEXT_SIZES.length ? "larger" : "the smallest")));
   updateLayout();
 }
-document.querySelectorAll(".tsize").forEach(g => g.addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  store.textSize = Number(b.dataset.ts); save(); applyTextSize();
+document.querySelectorAll(".asize").forEach(b => b.addEventListener("click", () => {
+  store.textSize = TEXT_SIZES[(TEXT_SIZES.indexOf(store.textSize) + 1) % TEXT_SIZES.length]; save(); applyTextSize();
   if (store.textSize !== 1) use("textsize", { v: store.textSize });
 }));
 window.addEventListener("resize", updateLayout);
@@ -2032,19 +2021,28 @@ function bumpTimer(id, secs) {
 }
 function dropTimer(id) { store.timers = store.timers.filter(t => t.id !== id); save(); renderTimers(); }
 
-/* Short triple beep via Web Audio — the sandbox blocks external audio files. */
-function beep() {
+/* A triple beep, three times over, via Web Audio — the sandbox blocks external audio files. */
+function soundCtx() {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+  const ctx = beep.ctx || (beep.ctx = new AC());
+  if (ctx.state !== "running" && ctx.resume) { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); }
+  return ctx;
+}
+/* Browsers only allow sound that a press set off, and a timer ends long after its press.
+   So the sound is opened on any press, ready for when it's needed. */
+document.addEventListener("click", () => { try { soundCtx(); } catch (e) { console.warn("sound unavailable", e); } }, true);
+function beep(rounds) {
   try {
-    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    const ctx = beep.ctx || (beep.ctx = new AC());
-    if (ctx.state === "suspended") ctx.resume();
-    [0, 0.28, 0.56].forEach(off => {
+    if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
+    const ctx = soundCtx(); if (!ctx) return;
+    const at = []; for (let n = 0; n < (rounds || 3); n++) at.push(n * 1.6, n * 1.6 + 0.28, n * 1.6 + 0.56);
+    at.forEach(off => {
       const osc = ctx.createOscillator(), gain = ctx.createGain();
       osc.connect(gain); gain.connect(ctx.destination);
       osc.frequency.value = 880; osc.type = "sine";
       const t0 = ctx.currentTime + off;
       gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.exponentialRampToValueAtTime(0.18, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.4, t0 + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
       osc.start(t0); osc.stop(t0 + 0.24);
     });
@@ -2599,7 +2597,7 @@ $("export-copy").addEventListener("click", async () => {
    Timers are deliberately left out. A countdown restored next week would come
    back already expired; it's session state, not data worth keeping.            */
 const BACKUP_KIND = "recipebook-backup";
-const BACKUP_FIELDS = ["units","mode","sort","favs","hidden","servings","pans","mynotes","done","custom","menus","log"];
+const BACKUP_FIELDS = ["units","mode","sort","favs","hidden","servings","pans","mynotes","done","custom","menus","log","quiet"];
 
 function backupPayload() {
   const data = {};
@@ -4239,7 +4237,8 @@ function releaseWake() {
 function syncWake() {
   [$("wake"), $("m-wake")].forEach(b => {
     b.setAttribute("aria-pressed", String(wantWake));
-    b.textContent = wantWake ? "☀ Screen staying awake" : "☼ Keep screen awake";
+    const icon = wantWake ? "☀" : "☼", label = wantWake ? "Screen staying awake" : "Keep screen awake";
+    b.innerHTML = b.id === "wake" ? icon + '<span class="sr">' + label + "</span>" : icon + " " + label;
   });
 }
 function setWake(on) {
@@ -4282,10 +4281,11 @@ $("timers").addEventListener("click", e => {
 
 /* ---------------- step by step ----------------
    One screen at a time, full window: the notes first, then each step with a countdown.
-   A step that includes a wait (resting, baking, two minutes in the pan) is two screens:
-   what to do, then a timer that only starts when you press it. That timer is an ordinary
-   one from the dock, tagged with fw, so it survives a reload and can run on while you
-   get ahead. Scrolling down moves on, a tap pauses. */
+   A step that includes a wait (resting, baking, two minutes in the pan) has a timer instead,
+   which only starts when you press it. That timer is an ordinary one from the dock, tagged
+   with fw, so it survives a reload and can run on while you get ahead. Turning the oven on
+   isn't a step: it's a line on whichever step it has to happen by. Scrolling down moves on,
+   a tap pauses. */
 const TIMED = /\b(rest|chill|cool|rise|proof|soak|steep|marinat|bak(e|ing)|boil|simmer|steam|cook|fry|braise|roast|toast|refrigerat|freeze|leave|stand|wait|blanch|sear|saut|sit|heat)/i;
 const BY_HAND = /\b(knead|whisk|beat|whip|cream butter)\b/i;
 /* { hands, wait }, in minutes, for one batch. The planner's stepParts() counts only the time
@@ -4305,8 +4305,8 @@ const followSecs = (hands, batch) => {
 };
 function followScreens(r) {
   const comps = compsOf(r).filter(c => !c.instead);   // an either/or version isn't cooked as well
-  const steps = comps.flatMap(c => stepsIn(r, c.id).map(x => ({ ...x, comp: c })));
-  const graph = stepGraph(r), out = [];
+  const graph = stepGraph(r), out = [], ovens = graph.filter(k => k.pre === "oven"), all = comps.flatMap(c => stepsIn(r, c.id).map(x => ({ ...x, comp: c })));
+  const steps = all.filter(x => !ovens.some(k => k.i === x.i));
   steps.forEach((x, n) => {
     const g = graph.find(k => k.i === x.i);
     x.n = n + 1; x.count = steps.length; x.of = roundsOf(r, x.s);
@@ -4319,33 +4319,51 @@ function followScreens(r) {
     for (let batch = 1; batch <= steps[a].of; batch++) steps.slice(a, b).forEach((x, j) => {
       const p = followParts(x.s), needs = batch > 1 || j ? x.needs.concat(steps[j ? a + j - 1 : b - 1].i) : x.needs;
       const one = { ...x, batch, needs, key: r.id + ":" + x.i + ":" + batch };
-      out.push({ ...one, k: "step", secs: followSecs(p.hands, batch) });
-      if (p.wait) out.push({ ...one, k: "wait", mins: p.wait });
+      out.push({ ...one, k: "step", wait: p.wait, secs: p.wait ? p.wait * 60 : followSecs(p.hands, batch), hands: p.hands });
     });
     a = b;
   }
-  const notes = (r.notes || []).length || (store.mynotes[r.id] || "").trim() || comps.length < compsOf(r).length;
-  return (notes ? [{ k: "notes" }] : []).concat(out, { k: "end" });
+  /* Each oven goes on where the recipe says, or earlier if that wouldn't leave it time to heat.
+     In the middle of a long wait, it's when that much is left on the timer. */
+  ovens.forEach(k => {
+    const lead = k.s.mins || 15, first = Math.min(...k.heats.map(n => out.findIndex(x => x.i === n.i)).filter(n => n >= 0));
+    const then = all.slice(all.findIndex(x => x.i === k.i) + 1).find(x => steps.some(y => y.i === x.i));
+    if (!isFinite(first)) return;
+    let at = first, got = 0;
+    while (at > 0 && got < lead) got += out[--at].secs / 60;
+    const own = then ? out.findIndex(x => x.i === then.i) : first, x = out[Math.min(at, own)];
+    const left = at < own && x.wait && got - lead > 5 ? Math.round(x.wait - (got - lead)) : 0;
+    (x.heat = x.heat || []).push({ s: k.s, lead, left });
+  });
+  return (followNotes(r).length ? [{ k: "notes" }] : []).concat(out, { k: "end" });
+}
+/* What to read before starting. Closing one with its × stops it coming up here; it's
+   remembered by its words, so a note you've since changed comes back. */
+const isQuiet = (r, text) => ((store.quiet || {})[r.id] || []).includes(text);
+function setQuiet(r, text, on) {
+  store.quiet = store.quiet || {};
+  const kept = (store.quiet[r.id] || []).filter(x => x !== text);
+  store.quiet[r.id] = on ? kept.concat(text) : kept;
+  save();
+}
+function followNotes(r) {
+  const mine = (store.mynotes[r.id] || "").trim();
+  return (mine ? [{ text: mine, mine: true }] : []).concat((r.notes || []).map(text => ({ text })),
+    compsOf(r).filter(c => c.instead).map(c => ({ text: "These steps leave out “" + c.label + "”. It’s in the recipe itself." })))
+    .filter(n => !isQuiet(r, n.text));
 }
 
 let fw = null;   // { r, list, i, left, run, at, hold, say, wake }
 const fwNow = () => fw.list[fw.i];
 const fwTimer = key => store.timers.find(t => t.fw === key);
-const PLACE_KEEPS = 12 * 3600 * 1000;
-function followPlace(r, list) {   // where you'd got to, if it was today's cooking
-  const p = (store.place || {})[r.id];
-  return p && Date.now() - p.t < PLACE_KEEPS ? list.findIndex(x => x.key === p.key && x.k === p.k) : -1;
-}
 function openFollow(r) {
-  const list = followScreens(r), at = followPlace(r, list);
-  fw = { r, list, i: 0, wake: wantWake };
-  fw.resume = at > list.findIndex(x => x.k === "step") ? at : -1;
+  fw = { r, list: followScreens(r), i: 0, wake: wantWake };
   $("follow").classList.remove("hidden");
   document.documentElement.classList.add("following");
   document.querySelector(".wrap").inert = true;
   use("follow");
   if (WAKE_OK) setWake(true);
-  fwGo(list[0].k !== "notes" && fw.resume > 0 ? fw.resume : 0);
+  fwGo(0);
   $("follow").focus();
 }
 function closeFollow() {
@@ -4353,6 +4371,7 @@ function closeFollow() {
   $("follow").classList.add("hidden");
   document.documentElement.classList.remove("following");
   document.querySelector(".wrap").inert = false;
+  renderDetail();   // a note may have been closed
   if (!keep) setWake(false);
   renderTimers();
   $("d-follow").focus();
@@ -4364,65 +4383,58 @@ function fwGo(i, opts) {
   fw.i = i;
   const x = fwNow();
   fw.say = opts.say || ""; fw.hold = null; fw.at = Date.now();
-  fw.left = x.secs || 0; fw.run = !opts.paused;
+  fw.left = x.secs || 0; fw.run = !opts.paused && x.k === "step" && !x.wait;
   if (x.k === "step") {   // don't count down a step whose food isn't ready
     const t = store.timers.find(t => t.fw && remainingOf(t) > 0 && x.needs.some(n => t.fw.startsWith(fw.r.id + ":" + n + ":")));
     if (t) { fw.hold = t.id; fw.run = false; }
   }
-  store.place = store.place || {};
-  if (x.key) store.place[fw.r.id] = { key: x.key, k: x.k, t: Date.now() };
-  else if (x.k === "end") delete store.place[fw.r.id];
-  save();
   fwRender();
   $("fw-main").scrollTop = 0;
 }
 const fwNext = opts => fwGo(fw.i + 1, opts);
 function fwPause() {
   const x = fwNow();
-  if (x.k === "step") { fw.run = !fw.run; fw.hold = null; fw.say = ""; fw.at = Date.now(); }
-  else if (x.k === "wait" && fwTimer(x.key)) toggleTimer(fwTimer(x.key).id);
+  if (x.k !== "step") return;
+  if (!x.wait) { fw.run = !fw.run; fw.hold = null; fw.say = ""; fw.at = Date.now(); }
+  else if (fwTimer(x.key)) toggleTimer(fwTimer(x.key).id);
   else return;
   fwRender();
 }
 function fwStart() {
   const x = fwNow();
-  if (x.k !== "wait" || fwTimer(x.key)) return;
-  addTimer(x.s.text, x.mins, { fw: x.key });
+  if (!x.wait || fwTimer(x.key)) return;
+  addTimer(x.s.text, x.wait, { fw: x.key });
   fwRender();
 }
 
 function fwRender() {
-  const x = fwNow(), r = fw.r, t = x.k === "wait" && fwTimer(x.key), units = store.units;
-  const paused = x.k === "step" ? !fw.run : !!t && t.paused;
-  $("follow").className = "is-" + x.k + (paused ? " is-paused" : "");
+  const x = fwNow(), r = fw.r, t = x.wait && fwTimer(x.key);
+  const paused = x.k === "step" && (x.wait ? !!t && t.paused : !fw.run);
+  $("follow").className = "is-" + x.k + (paused ? " is-paused" : "") + (x.wait && !t ? " is-ready" : "");
   $("fw-where").innerHTML = x.n ? "Step <b>" + x.n + "</b> of " + x.count + (x.of > 1 ? " · batch <b>" + x.batch + "</b> of " + x.of : "") : esc(r.title);
   $("fw-prev").style.visibility = fw.i ? "" : "hidden";
   $("fw-next").style.visibility = x.k === "end" ? "hidden" : "";
-  $("fw-next").textContent = x.k === "wait" && !t ? "Skip ↓" : "Next ↓";
-  $("fw-pause").style.visibility = x.k === "step" || t ? "" : "hidden";
+  $("fw-next").className = x.k === "notes" ? "go" : "fw-btn";
+  $("fw-next").textContent = x.k === "notes" ? "Got it, start" : "Next ↓";
+  $("fw-pause").style.visibility = x.k === "step" && (!x.wait || t) ? "" : "hidden";
   $("fw-pause").textContent = paused ? "▶ Resume" : "⏸ Pause";
-  const comp = x.comp && x.comp.label ? '<div class="fw-comp">' + esc(x.comp.label) + (x.comp.optional ? " (optional)" : "") + "</div>" : "";
+  $("fw-tip").classList.toggle("hidden", !!store.followSeen || x.k !== "step");
   let html = "";
   if (x.k === "notes") {
-    const mine = (store.mynotes[r.id] || "").trim(), other = compsOf(r).filter(c => c.instead).map(c => c.label);
-    html = "<h2>⚠️ Before you start</h2>" + '<ul class="fw-notes">' +
-      (mine ? '<li class="mine"><b>Your notes</b>' + esc(mine) + "</li>" : "") +
-      (r.notes || []).map(n => "<li>" + esc(n) + "</li>").join("") +
-      other.map(l => "<li>These steps leave out “" + esc(l) + "”. It’s in the recipe itself.</li>").join("") + "</ul>" +
-      '<div class="fw-acts"><button class="go" data-fw="next">Got it, start</button>' +
-      (fw.resume > 0 ? '<button class="fw-btn" data-fw="resume">Carry on from step ' + fw.list[fw.resume].n + "</button>" : "") + "</div>" +
-      '<div class="fw-say">Scroll down for the next step. Tap to pause.</div>';
+    html = "<h2>⚠️ Before you start</h2>" + '<ul class="fw-notes">' + followNotes(r).map((n, i) =>
+      '<li class="' + (n.mine ? "mine" : "") + '"><span>' + (n.mine ? "<b>Your notes</b>" : "") + esc(n.text) + "</span>" +
+      '<button data-quiet="' + i + '" aria-label="Don’t show this when cooking" title="Don’t show this when cooking">×</button></li>').join("") + "</ul>";
   } else if (x.k === "step") {
-    const text = stepText(r, x.s, store.mode === "full");
-    html = comp + '<div class="fw-text' + (text.length > 200 ? " long" : "") + '">' + esc(text) + "</div>" + stepAmounts(r, x.s) +
-      (x.s.tip ? '<div class="fw-tip">' + esc(x.s.tip) + "</div>" : "") + '<div class="fw-say" id="fw-say"></div>';
-  } else if (x.k === "wait") {
-    const after = fw.list.slice(fw.i + 1).find(y => y.k === "step"), ahead = after && !after.needs.includes(x.i);
-    html = '<div class="fw-mid">' + comp + '<div class="fw-text long">' + esc(stepText(r, x.s)) + "</div>" +
-      '<div class="fw-big" id="fw-big"></div><div class="fw-acts">' +
-      (t ? '<button class="fw-btn" data-fw="more">+1 min</button>' : '<button class="go" data-fw="start">▶ Start the timer</button>') + "</div>" +
-      '<div class="fw-say">' + (!t ? "It starts when you press the button." :
-        ahead ? "You can get on with the next step while this runs: scroll down." : "It moves on by itself when the time’s up.") + "</div></div>";
+    const after = fw.list[fw.i + 1], ahead = after.k === "step" && !after.needs.includes(x.i);
+    html = (x.heat || []).map(h => '<div class="fw-heat">🔥 ' + (h.left ? "<b>With " + fmtMins(h.left) + " left on this timer:</b> " : "<b>First:</b> ") +
+        esc(h.s.text) + (h.s.mins >= 10 ? " It takes about " + fmtMins(h.lead) + " to heat; carry on meanwhile." : "") + stepAmounts(r, h.s) + "</div>").join("") +
+      (x.comp.label ? '<div class="fw-comp">' + esc(x.comp.label) + (x.comp.optional ? " (optional)" : "") + "</div>" : "") +
+      '<div class="fw-text">' + esc(stepText(r, x.s, store.mode === "full")) + "</div>" + stepAmounts(r, x.s) +
+      (x.s.tip ? '<div class="fw-tip">' + esc(x.s.tip) + "</div>" : "") +
+      (x.wait ? '<div class="fw-timer"><div class="fw-big" id="fw-big"></div>' +
+        (t ? '<button class="fw-btn" data-fw="more">+1 min</button>' : '<button class="go" data-fw="start">▶ Start the timer</button>') + "</div>" +
+        (t && ahead ? '<div class="fw-say">You can get on with the next step while this runs.</div>' : "") : "") +
+      '<div class="fw-say" id="fw-say"></div>';
   } else {
     html = '<div class="fw-mid"><h2>🍽 That’s everything</h2><div class="fw-say">' + esc(r.title) + " is done. Enjoy.</div>" +
       '<div class="fw-acts"><button class="go" data-fw="exit">Back to the recipe</button></div></div>';
@@ -4432,16 +4444,14 @@ function fwRender() {
 }
 // The parts that change every tick.
 function fwPaint() {
-  const x = fwNow(), t = x.k === "wait" && fwTimer(x.key);
-  const left = x.k === "step" ? Math.ceil(fw.left) : x.k === "wait" ? (t ? remainingOf(t) : Math.round(x.mins * 60)) : 0;
-  const total = x.k === "step" ? x.secs : t ? Math.max(t.total, left) : left;
-  $("fw-fill").style.transform = "scaleX(" + (total ? (x.k === "step" ? fw.left : left) / total : 0) + ")";
-  $("fw-clock").textContent = x.k === "step" ? clockText(left) : "";
-  if ($("fw-big")) $("fw-big").textContent = clockText(left);
+  const x = fwNow(), t = x.wait && fwTimer(x.key), step = x.k === "step";
+  const left = !step ? 0 : t ? remainingOf(t) : fw.left, total = t ? Math.max(t.total, left) : x.secs;
+  $("fw-fill").style.transform = "scaleX(" + (step ? Math.max(0, left / total) : 0) + ")";
+  $("fw-clock").textContent = step && !x.wait ? clockText(Math.ceil(left)) : "";
+  if ($("fw-big")) $("fw-big").textContent = clockText(Math.ceil(left));
   if ($("fw-say")) {
     const h = fw.hold && findTimer(fw.hold);
-    const say = h ? "Wait for “" + esc(h.label) + "”: <b>" + clockText(remainingOf(h)) + "</b> to go. Tap to start anyway."
-      : (fw.say ? "<b>" + esc(fw.say) + "</b> " : "") + (fw.run ? "" : "Paused. Tap to carry on.");
+    const say = h ? "Wait for “" + esc(h.label) + "”: <b>" + clockText(remainingOf(h)) + "</b> to go." : fw.say ? "<b>" + esc(fw.say) + "</b>" : "";
     if ($("fw-say").innerHTML !== say) $("fw-say").innerHTML = say;
   }
   const pills = store.timers.filter(y => y !== t).map(y => {
@@ -4456,21 +4466,23 @@ function fwTick() {
   const now = Date.now(), dt = (now - fw.at) / 1000; fw.at = now;
   if (document.hidden) return;   // looking at a message isn't cooking; timers run on regardless
   const x = fwNow();
-  if (x.k === "step") {
-    if (fw.hold) {
-      const h = findTimer(fw.hold);
-      if (!h || h.rang) { if (h) dropTimer(h.id); fw.hold = null; fw.run = true; fw.say = h ? "Time’s up: " + h.label : ""; fwRender(); }
-    } else if (fw.run && (fw.left -= dt) <= 0) { fwNext(); return; }
-  } else if (x.k === "wait") {
+  fw.list.forEach(y => (y.heat || []).forEach(h => {   // the oven, partway through a long wait
+    const t = h.left && !h.told && fwTimer(y.key);
+    if (t && remainingOf(t) <= h.left * 60) { h.told = true; beep(1); toast("🔥 " + h.s.text); }
+  }));
+  if (fw.hold) {
+    const h = findTimer(fw.hold);
+    if (!h || h.rang) { if (h) dropTimer(h.id); fw.hold = null; fw.run = !x.wait; fw.say = h ? "Time’s up: " + h.label : ""; fwRender(); }
+  } else if (x.wait) {
     const t = fwTimer(x.key);
     if (t && t.rang) {   // rang: renderTimers has seen it end, and beeped
-      // After a long wait you may be in another room, so the next step waits to be tapped.
+      // After a long wait you may be in another room, so the next step waits for you.
       const away = t.total > 300 || nowSec() - t.endsAt > 10;
       dropTimer(t.id);
       fwNext({ paused: away, say: "Time’s up." });
       return;
     }
-  }
+  } else if (fw.run && (fw.left -= dt) <= 0) { fwNext(); return; }
   fwPaint();
 }
 setInterval(fwTick, 200);
@@ -4480,17 +4492,24 @@ $("fw-exit").addEventListener("click", closeFollow);
 $("fw-prev").addEventListener("click", () => fwGo(fw.i - 1, { paused: true }));
 $("fw-next").addEventListener("click", () => fwNext());
 $("fw-pause").addEventListener("click", fwPause);
+$("fw-tip-ok").addEventListener("click", () => { store.followSeen = true; save(); fwRender(); });
+$("d-notes").addEventListener("click", e => {
+  const b = e.target.closest("[data-unquiet]"); if (!b) return;
+  setQuiet(current, current.notes[b.dataset.unquiet], false); renderDetail();
+});
 $("fw-timers").addEventListener("click", e => {
   const b = e.target.closest("[data-pill]"), t = b && findTimer(b.dataset.pill); if (!t) return;
   if (!remainingOf(t)) { dropTimer(t.id); fwPaint(); return; }
-  const i = fw.list.findIndex(x => x.k === "wait" && x.key === t.fw);
+  const i = fw.list.findIndex(x => x.wait && x.key === t.fw);
   if (i >= 0) fwGo(i);
 });
 $("fw-main").addEventListener("click", e => {
-  const b = e.target.closest("[data-fw]"), what = b && b.dataset.fw;
-  if (what === "next") fwNext();
-  else if (what === "resume") fwGo(fw.resume, { paused: true });
-  else if (what === "start") fwStart();
+  const b = e.target.closest("[data-fw]"), what = b && b.dataset.fw, q = e.target.closest("[data-quiet]");
+  if (q) {
+    const r = fw.r, text = followNotes(r)[q.dataset.quiet].text, redraw = () => { if (fw && fwNow().k === "notes") fwRender(); };
+    setQuiet(r, text, true); redraw();
+    toast("Won’t come up when cooking. It’s still in the recipe.", "Undo", () => { setQuiet(r, text, false); redraw(); });
+  } else if (what === "start") fwStart();
   else if (what === "more") { bumpTimer(fwTimer(fwNow().key).id, 60); fwRender(); }
   else if (what === "exit") closeFollow();
   else fwPause();
@@ -4525,8 +4544,6 @@ document.addEventListener("keydown", e => {
   else if (e.key === "Escape") closeFollow();
   else if (e.key === "/") { e.preventDefault(); e.stopPropagation(); }
 }, true);
-// The recipe's ⋯ closes when you press anywhere else.
-document.addEventListener("click", e => { if (!e.target.closest("#d-more")) $("d-more").open = false; });
 
 let noteTimer;
 $("d-mynotes").addEventListener("input", e => {

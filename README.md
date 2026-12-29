@@ -77,16 +77,17 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
 - **Scaling.** Change the servings and every quantity recalculates, formatted as real fractions.
 - **Pan size.** Recipes that depend on the pan (shokupan) offer a pan picker that rescales on top of servings.
 - **US / metric**, one system at a time.
-- **Start cooking.** One step at a time, filling the window. The notes come first, as a reminder before you
-  begin. Then each step shows its amounts and a bar counting down the step's estimate plus some time to read
-  and fetch things; it moves on by itself when the bar runs out. Scroll down (or swipe up) to move on early, up to go back,
-  tap to pause. Waiting, baking and pan time gets its own screen, with a timer that starts only when you
-  press it. You can scroll on while it runs: a step that needs it holds until it's done. After a wait of more than 5
-  minutes the next step stays paused until you're back. Steps done in batches go round together, batch by
-  batch. It keeps the screen awake, and remembers your place for 12 hours.
+- **Start cooking.** One step at a time, filling the window. The notes come first, as a reminder; × stops one
+  coming up again (it stays in the recipe, where you can turn it back on). Then each step shows its amounts and a bar
+  counting down its estimate plus some time to read and fetch things, and moves on by itself when the bar runs out.
+  Scroll down (or swipe up) to move on early, up to go back, tap to pause. A step with waiting, baking or pan time has a timer
+  instead, which starts only when you press it, and beeps when it's done. You can scroll on while it runs: a step
+  that needs it holds until it's done. After a wait of more than 5 minutes the next step stays paused until
+  you're back. Turning the oven on isn't a step: it's a line on whichever step leaves it time to heat. Steps done in batches
+  go round together, batch by batch. It keeps the screen awake.
 - **Step timers.** The time badge on any step starts a countdown in a floating dock. Several run at
   once, they survive a reload, and they chime when done.
-- **Cook mode.** A *Keep screen awake* toggle, under *⋯* on each recipe, holds the screen on while your hands are
+- **Cook mode.** A *Keep screen awake* toggle (☼) on each recipe holds the screen on while your hands are
   covered in flour. It re-acquires the lock when you come back from another app (browsers drop it when
   the tab is hidden), releases when you leave the recipe, and hides itself where the API doesn't exist.
 - **Add recipes with any AI.** Generate a prompt, paste the JSON back, import.
