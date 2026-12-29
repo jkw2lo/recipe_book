@@ -119,8 +119,87 @@ h2 { font-size:1.5rem; margin:0 0 .25rem; letter-spacing:-.015em; font-weight:65
 .controls { display:flex; gap:.625rem; align-items:center; flex-wrap:wrap; padding:.75rem .875rem;
   background:var(--card); border:1px solid var(--line); border-radius:var(--radius); margin-bottom:1.25rem; }
 .ctl-label { font-size:.7813rem; color:var(--ink-3); }
-.pan-ctl { display:inline-flex; align-items:center; gap:.5rem; }
 .pan-note { font-size:.8125rem; color:var(--ink-2); margin:.5rem 0 0; }
+/* the recipe's own header: one line each for the source, the times and the controls */
+.backbar { display:flex; align-items:center; gap:.625rem; }
+#detail .backbar { margin-bottom:.375rem; }
+#detail .back { margin:0 auto 0 0; }
+#d-star { font-size:1.375rem; padding:.125rem .25rem; }
+#detail h2 { margin-bottom:.125rem; }
+#detail .byline { margin-bottom:.25rem; }
+.times { font-size:.8125rem; color:var(--ink-2); margin-bottom:.625rem; }
+.times b { color:var(--ink); font-weight:650; }
+.times .pass { color:var(--passive); }
+#detail .claimnote { margin-bottom:.625rem; padding:.3125rem .625rem; }
+.controls.slim { gap:.5rem; padding:0; border:0; background:none; margin-bottom:0; }
+.controls.slim .stepper span { min-width:0; padding:0 .375rem; white-space:nowrap; }
+.controls.slim .stepper button { width:1.75rem; }
+.controls.slim .seg button { padding:.3125rem .625rem; }
+#detail #view-full > h4:first-child, #detail #view-eff > h4:first-child { margin-top:1rem; }
+.go { border:0; border-radius:.5rem; background:var(--accent); color:#fff; font:inherit; font-size:.8438rem; font-weight:600;
+  padding:.4375rem .875rem; cursor:pointer; white-space:nowrap; }
+.go:hover { background:#8a4123; }
+.more { position:relative; }
+.more summary { list-style:none; cursor:pointer; width:1.875rem; height:1.875rem; display:grid; place-items:center;
+  border-radius:.5rem; color:var(--ink-2); font-weight:700; }
+.more summary::-webkit-details-marker { display:none; }
+.more summary:hover, .more[open] summary { background:#efece6; }
+.more > div { position:absolute; right:0; top:calc(100% + .25rem); z-index:25; display:flex; flex-direction:column; gap:.5rem;
+  align-items:flex-start; background:var(--card); border:1px solid var(--line-2); border-radius:.625rem; padding:.625rem;
+  box-shadow:0 6px 22px rgba(0,0,0,.15); }
+.more .tsize { margin:0; }
+html.split:not(.collapsed) .more:not(:has(.wake:not(.hidden))) { display:none; }   /* nothing left in it */
+
+/* ---------- step by step: one thing on the screen at a time ---------- */
+#follow { position:fixed; inset:0; z-index:90; background:var(--bg); display:flex; flex-direction:column; outline:0;
+  overscroll-behavior:none; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+#follow.is-wait { background:var(--passive-soft); --fw:var(--passive); }
+#follow.is-notes { background:var(--warn-soft); }
+html.following, html.following body { overflow:hidden; }
+html.following :is(#timers, .expand) { display:none !important; }
+html.following .toast { z-index:110; }
+.fw-bar { height:.875rem; background:color-mix(in srgb, var(--fw, var(--accent)) 16%, transparent); flex:none; }
+.fw-bar i { display:block; height:100%; width:100%; background:var(--fw, var(--accent)); transform-origin:left; }
+#follow.is-paused .fw-bar i { opacity:.45; }
+#follow:is(.is-notes, .is-end) .fw-bar { visibility:hidden; }
+.fw-top, .fw-foot { display:flex; align-items:center; gap:.75rem; padding:.75rem 1.25rem; flex:none; }
+#fw-where { flex:1; min-width:0; text-align:center; color:var(--ink-2); font-size:.9375rem; }
+#fw-clock { min-width:5rem; text-align:right; font-size:1.375rem; font-weight:650; font-variant-numeric:tabular-nums; }
+#follow.is-paused #fw-clock { color:var(--ink-3); }
+.fw-btn { min-height:2.75rem; min-width:5rem; border:1px solid var(--line-2); border-radius:999px; background:var(--card); color:var(--ink-2);
+  font:inherit; font-size:.9375rem; padding:.375rem 1.125rem; cursor:pointer; white-space:nowrap; }
+.fw-btn:hover { border-color:var(--accent); color:var(--accent); }
+.fw-foot { justify-content:space-between; padding-bottom:max(.875rem, env(safe-area-inset-bottom)); }
+#fw-timers { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; padding:0 1.25rem; flex:none; }
+.fw-pill { border:1px solid var(--line-2); border-radius:999px; background:var(--card); color:var(--passive); font:inherit; font-size:.875rem;
+  min-height:2.75rem; padding:.25rem 1rem; max-width:min(100%, 24rem); display:flex; gap:.5rem; align-items:center; cursor:pointer; }
+.fw-pill span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fw-pill b { font-variant-numeric:tabular-nums; color:var(--ink); }
+.fw-pill.rang { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+#fw-main { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:none; display:flex; padding:1rem 1.5rem; }
+#fw-body { margin:auto; width:100%; max-width:50rem; }
+.fw-comp { color:var(--fw, var(--accent)); font-weight:650; font-size:1.0625rem; margin-bottom:.625rem; }
+.fw-text { font-size:clamp(1.5rem, 1rem + 2.2vmin, 2.25rem); line-height:1.35; font-weight:550; letter-spacing:-.01em; }
+.fw-text.long { font-size:clamp(1.25rem, .9rem + 1.6vmin, 1.75rem); }
+#follow .binds { gap:.5rem; margin-top:1.25rem; }
+#follow .bind { font-size:1.125rem; padding:.375rem .75rem; white-space:normal; }
+.fw-tip { margin-top:1.25rem; padding:.625rem .875rem; border-left:.25rem solid #e0a94b; background:var(--warn-soft); color:#6d5514;
+  font-size:1.0625rem; line-height:1.45; border-radius:0 .5rem .5rem 0; }
+.fw-say { margin-top:1.25rem; color:var(--ink-2); font-size:1.0625rem; min-height:1.6em; }
+.fw-say b { color:var(--ink); }
+.fw-mid { text-align:center; }
+.fw-big { font-size:clamp(4rem, 20vmin, 9rem); line-height:1.1; font-weight:650; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin:.75rem 0 1rem; }
+#follow.is-paused .fw-big { opacity:.5; }
+#follow .go { font-size:1.1875rem; padding:.875rem 2rem; min-height:3.25rem; border-radius:999px; }
+.fw-acts { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; align-items:center; }
+.fw-mid .fw-acts { justify-content:center; }
+.fw-notes { list-style:none; margin:1rem 0 0; padding:0; }
+.fw-notes li { background:var(--card); border:1px solid #f0e4c0; border-left:.25rem solid #e0a94b; border-radius:.5rem; padding:.75rem 1rem;
+  margin-bottom:.5rem; font-size:1.0625rem; line-height:1.5; }
+.fw-notes li.mine { border-left-color:var(--accent); white-space:pre-wrap; }
+.fw-notes b { display:block; font-size:.875rem; color:var(--accent); }
+@media (max-width: 480px) { .fw-top, .fw-foot { padding-inline:.75rem; } .fw-btn { min-width:0; } #fw-main { padding-inline:1.125rem; }
+  #fw-clock { min-width:3.5rem; font-size:1.125rem; } #fw-where { font-size:.8125rem; } }
 .stepper { display:inline-flex; align-items:center; border:1px solid var(--line-2); border-radius:.5rem; overflow:hidden; }
 .stepper button { border:0; background:var(--card); font:inherit; font-size:1rem; width:1.875rem; height:1.875rem; cursor:pointer; color:var(--ink-2); }
 .stepper button:hover:not(:disabled) { background:#f4f1ec; }
@@ -231,7 +310,7 @@ html.split:not(.collapsed) #detail .tsize { display:none; }   /* the library's c
   .wrap { max-width:none; padding:0; }
   .toolbar, .top .sub, .controls, .back, .foot, .acts, .star, .rm, .dl, .dl-row,
   .danger, .wake, textarea, .saved, #toast-slot, .claimnote, #d-star, #timers, #welcome,
-  #export-panel, #backup-panel, #stats, #menu, #guest, .qf, .modebtn, .addm { display:none !important; }
+  #export-panel, #backup-panel, #stats, #menu, #guest, #follow, .qf, .modebtn, .addm { display:none !important; }
   /* the timer trigger prints as plain text */
   button.tbtn { border:0; background:none; padding:0; color:inherit; }
   h4 { margin:14px 0 6px; }
@@ -728,6 +807,12 @@ html.guesting :is(#timers, .expand) { display:none !important; }
   html.tablet .card .star { margin:-.625rem -.75rem -.625rem 0; }
 
   /* the way back stays in reach however far down the recipe you are */
+  html.tablet .go { min-height:2.75rem; font-size:1rem; padding:.375rem 1.25rem; }
+  html.tablet .more summary { width:2.75rem; height:2.75rem; font-size:1.25rem; }
+  html.tablet .times { font-size:.9375rem; }
+  html.tablet .controls.slim .stepper button { width:2.75rem; }
+  html.tablet .controls.slim .stepper span { min-width:0; padding:0 .5rem; }
+  html.tablet .controls.slim .seg button { padding:.375rem .875rem; }
   html.tablet .backbar { position:sticky; top:0; z-index:20; margin:-.5rem -1.5rem .5rem; padding:.5rem 1.5rem; background:var(--bg); }
   html.tablet .back { min-height:2.75rem; margin:0; padding:.5rem 1.125rem; border:1px solid var(--line-2);
     border-radius:999px; background:var(--card); font-size:.9375rem; }
@@ -924,39 +1009,41 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
   </section>
 
   <section id="detail" class="hidden">
-    <div class="backbar"><button class="back" id="back"><span class="m-only">← All recipes</span><span class="d-only">✕ Close recipe</span></button></div>
-    <div class="rtitle">
-      <div><h2 id="d-title"></h2><div class="byline" id="d-by"></div></div>
-      <button class="star" id="d-star" title="Favorite">★</button>
-    </div>
-    <button class="dl" id="d-menu" aria-pressed="false">＋ Add to menu</button>
-    <div class="chips" id="d-chips"></div>
+    <div class="backbar"><button class="back" id="back"><span class="m-only">← All recipes</span><span class="d-only">✕ Close recipe</span></button>
+      <button class="addm" id="d-menu" aria-pressed="false">＋ Menu</button>
+      <button class="star" id="d-star" title="Favorite" aria-label="Favorite">★</button></div>
+    <h2 id="d-title"></h2>
+    <div class="byline" id="d-by"></div>
+    <div class="times" id="d-chips"></div>
     <div class="claimnote hidden" id="d-claim"></div>
 
-    <div class="controls">
-      <span class="ctl-label">Servings</span>
-      <div class="stepper">
-        <button id="minus" aria-label="Fewer">−</button><span id="serv"></span><button id="plus" aria-label="More">+</button>
+    <div class="controls slim">
+      <button class="go" id="d-follow">▶ Start cooking</button>
+      <div class="stepper" role="group" aria-label="Servings">
+        <button id="minus" aria-label="Fewer servings">−</button><span id="serv"></span><button id="plus" aria-label="More servings">+</button>
       </div>
-      <span class="pan-ctl hidden" id="pans-label"><span class="ctl-label">Pan</span>
-        <span class="seg" id="pans" role="group" aria-label="Pan size"></span></span>
-      <div class="spacer"></div>
-      <div class="seg" id="units">
+      <span class="seg hidden" id="pans" role="group" aria-label="Pan size"></span>
+      <div class="seg" id="units" role="group" aria-label="Measurements">
         <button data-u="us" aria-pressed="true">US</button>
         <button data-u="metric" aria-pressed="false">Metric</button>
       </div>
-      <div class="seg" id="mode">
+      <div class="seg" id="mode" role="group" aria-label="How much detail">
         <button data-m="full" aria-pressed="true">Full</button>
         <button data-m="eff" aria-pressed="false">Efficient</button>
       </div>
-      <div class="seg tsize" role="group" aria-label="Text size" title="Text size">
-      <button data-ts="1" aria-label="Normal text">A</button>
-      <button data-ts="1.15" aria-label="Large text">A</button>
-      <button data-ts="1.3" aria-label="Larger text">A</button>
-      <button data-ts="1.5" aria-label="Largest text">A</button>
-    </div>
-      <button class="wake hidden" id="wake" aria-pressed="false"
-              title="Stop the screen dimming while you cook">☼ Keep screen awake</button>
+      <details class="more" id="d-more">
+        <summary aria-label="Text size and screen" title="Text size and screen">⋯</summary>
+        <div>
+          <div class="seg tsize" role="group" aria-label="Text size" title="Text size">
+            <button data-ts="1" aria-label="Normal text">A</button>
+            <button data-ts="1.15" aria-label="Large text">A</button>
+            <button data-ts="1.3" aria-label="Larger text">A</button>
+            <button data-ts="1.5" aria-label="Largest text">A</button>
+          </div>
+          <button class="wake hidden" id="wake" aria-pressed="false"
+                  title="Stop the screen dimming while you cook">☼ Keep screen awake</button>
+        </div>
+      </details>
     </div>
     <p class="pan-note hidden" id="pan-note"></p>
 
@@ -1028,6 +1115,21 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
 <button class="expand" id="expand" title="Show the recipe list" aria-label="Show the recipe list">»<span>Recipes</span></button>
 <button class="expand right" id="show-hello" title="Show the greeting and ideas" aria-label="Show the greeting and ideas">«<span>Ideas</span></button>
 <div id="guest" class="hidden"></div>
+<div id="follow" class="hidden" role="dialog" aria-modal="true" aria-label="Cooking step by step" tabindex="-1">
+  <div class="fw-bar"><i id="fw-fill"></i></div>
+  <div class="fw-top">
+    <button class="fw-btn" id="fw-exit">✕ Exit</button>
+    <div id="fw-where"></div>
+    <div id="fw-clock" role="timer"></div>
+  </div>
+  <div id="fw-timers"></div>
+  <div id="fw-main"><div id="fw-body" aria-live="polite"></div></div>
+  <div class="fw-foot">
+    <button class="fw-btn" id="fw-prev">↑ Back</button>
+    <button class="fw-btn" id="fw-pause"></button>
+    <button class="fw-btn" id="fw-next"></button>
+  </div>
+</div>
 <div id="toast-slot"></div>
 <div id="timers"></div>
 
@@ -1469,11 +1571,10 @@ function renderDetail() {
   $("d-star").classList.toggle("on", store.favs.includes(r.id));
 
   const total = totalOf(r);
-  $("d-chips").innerHTML =
-    '<span class="chip"><b>'+fmtMins(r.time.active)+"</b> hands-on</span>"+
-    '<span class="chip pass"><b>'+fmtMins(r.time.passive)+"</b> waiting</span>"+
-    '<span class="chip"><b>'+fmtMins(r.time.cook)+"</b> cooking</span>"+
-    '<span class="chip"><b>'+fmtMins(total)+"</b> start to finish</span>";
+  const parts = [[r.time.active, "hands-on"], [r.time.passive, "waiting"], [r.time.cook, "cooking"]].filter(x => x[0]);
+  $("d-chips").innerHTML = "<b>" + fmtMins(total) + "</b> start to finish" + (parts.length ? ": " : "") + parts.map(([m, what]) =>
+    '<span' + (what === "waiting" ? ' class="pass"' : "") + ">" + fmtMins(m) + " " + what + "</span>").join(" · ");
+  $("d-follow").classList.toggle("hidden", !r.steps.length);
 
   const claim = $("d-claim");
   if (r.claimed && total > r.claimed * 1.2) {
@@ -1484,7 +1585,7 @@ function renderDetail() {
   $("serv").textContent = servings+" "+r.servings.unit;
   $("minus").disabled = servings <= r.servings.min;
   $("plus").disabled  = servings >= r.servings.max;
-  $("pans-label").classList.toggle("hidden", !pan);
+  $("pans").classList.toggle("hidden", !pan);
   $("pan-note").classList.toggle("hidden", !pan);
   if (pan) {
     $("pans").innerHTML = r.sizes.map(z => '<button data-pan="'+esc(z.id)+'" aria-pressed="'+(z === pan)+'">'+esc(z.label)+"</button>").join("");
@@ -1910,8 +2011,8 @@ function clockText(sec) {
   const p = n => String(n).padStart(2,"0");
   return h ? h+":"+p(m)+":"+p(s) : m+":"+p(s);
 }
-function addTimer(label, mins) {
-  store.timers.push({ id:"t"+Date.now()+Math.random().toString(36).slice(2,5),
+function addTimer(label, mins, extra) {
+  store.timers.push({ ...extra, id:"t"+Date.now()+Math.random().toString(36).slice(2,5),
     label: label, total: Math.round(mins*60), endsAt: nowSec()+Math.round(mins*60),
     paused:false, remain:0, rang:false });
   save(); renderTimers();
@@ -2724,7 +2825,7 @@ const FEATURE_NAMES = {
   note:"Wrote a note", fav:"Favourited", unfav:"Unfavourited", wake:"Kept the screen awake",
   "pdf-recipe":"Printed a recipe", "pdf-book":"Printed the book", "export-json":"Exported JSON",
   "export-picker":"Exported for the meal picker", backup:"Opened backup", import:"Imported a recipe",
-  remove:"Removed a recipe", restore:"Restored a recipe", shuffle:"Other ideas", textsize:"Bigger text", tablet:"Tablet mode",
+  remove:"Removed a recipe", restore:"Restored a recipe", shuffle:"Other ideas", textsize:"Bigger text", tablet:"Tablet mode", follow:"Cooked step by step",
   "menu-add":"Added to a menu", "menu-cook":"Menu cooking order", "menu-ings":"Menu ingredients", "menu-card":"Menu card", "menu-print":"Printed a menu", "menu-share":"Shared a menu"
 };
 
@@ -3347,7 +3448,7 @@ function syncMenuButtons() {
   $("menu-btn").setAttribute("aria-label", "Menu planner, " + plural(n, "dish", "dishes"));
   if (current) {
     const on = inMenu(current.id);
-    $("d-menu").textContent = on ? "✓ On the menu" : "＋ Add to menu";
+    $("d-menu").textContent = on ? "✓ On the menu" : "＋ Menu";
     $("d-menu").setAttribute("aria-pressed", String(on));
   }
 }
@@ -4178,6 +4279,254 @@ $("timers").addEventListener("click", e => {
   else if (b.dataset.tt) toggleTimer(b.dataset.tt);
   else if (b.dataset.tb) bumpTimer(b.dataset.tb, 300);
 });
+
+/* ---------------- step by step ----------------
+   One screen at a time, full window: the notes first, then each step with a countdown.
+   A step that includes a wait (resting, baking, two minutes in the pan) is two screens:
+   what to do, then a timer that only starts when you press it. That timer is an ordinary
+   one from the dock, tagged with fw, so it survives a reload and can run on while you
+   get ahead. Scrolling down moves on, a tap pauses. */
+const TIMED = /\b(rest|chill|cool|rise|proof|soak|steep|marinat|bak(e|ing)|boil|simmer|steam|cook|fry|braise|roast|toast|refrigerat|freeze|leave|stand|wait|blanch|sear|saut|sit|heat)/i;
+const BY_HAND = /\b(knead|whisk|beat|whip|cream butter)\b/i;
+/* { hands, wait }, in minutes, for one batch. The planner's stepParts() counts only the time
+   you're free; a timer needs the time the food takes, so what the text says comes first. */
+function followParts(s) {
+  const mins = s.mins || 0, said = Math.min(longestMins(s.text), mins), p = stepParts(s, 1);
+  if (!mins) return { hands: 2, wait: 0 };
+  if (p.free) return { hands: p.hands, wait: Math.max(p.free, said) };
+  if (!TIMED.test(s.text) || BY_HAND.test(s.text)) return { hands: mins, wait: 0 };
+  if (s.rounds) return { hands: 0, wait: mins };
+  return said ? { hands: mins - said, wait: said } : { hands: mins, wait: 0 };
+}
+// Longer than the estimate: you have to read it and fetch things. Later batches need less.
+const followSecs = (hands, batch) => {
+  const secs = hands * 60 * 1.2 + (batch > 1 ? 0 : 45);
+  return Math.max(batch > 1 ? 30 : 60, Math.ceil(secs / 15) * 15);
+};
+function followScreens(r) {
+  const comps = compsOf(r).filter(c => !c.instead);   // an either/or version isn't cooked as well
+  const steps = comps.flatMap(c => stepsIn(r, c.id).map(x => ({ ...x, comp: c })));
+  const graph = stepGraph(r), out = [];
+  steps.forEach((x, n) => {
+    const g = graph.find(k => k.i === x.i);
+    x.n = n + 1; x.count = steps.length; x.of = roundsOf(r, x.s);
+    x.needs = g ? g.preds.filter(p => !p.soft).map(p => p.k.i) : [];
+  });
+  // Neighbours done in the same number of batches are one loop: fill, turn, take out, again.
+  for (let a = 0; a < steps.length;) {
+    let b = a + 1;
+    while (steps[a].of > 1 && b < steps.length && steps[b].of === steps[a].of && steps[b].comp === steps[a].comp) b++;
+    for (let batch = 1; batch <= steps[a].of; batch++) steps.slice(a, b).forEach((x, j) => {
+      const p = followParts(x.s), needs = batch > 1 || j ? x.needs.concat(steps[j ? a + j - 1 : b - 1].i) : x.needs;
+      const one = { ...x, batch, needs, key: r.id + ":" + x.i + ":" + batch };
+      out.push({ ...one, k: "step", secs: followSecs(p.hands, batch) });
+      if (p.wait) out.push({ ...one, k: "wait", mins: p.wait });
+    });
+    a = b;
+  }
+  const notes = (r.notes || []).length || (store.mynotes[r.id] || "").trim() || comps.length < compsOf(r).length;
+  return (notes ? [{ k: "notes" }] : []).concat(out, { k: "end" });
+}
+
+let fw = null;   // { r, list, i, left, run, at, hold, say, wake }
+const fwNow = () => fw.list[fw.i];
+const fwTimer = key => store.timers.find(t => t.fw === key);
+const PLACE_KEEPS = 12 * 3600 * 1000;
+function followPlace(r, list) {   // where you'd got to, if it was today's cooking
+  const p = (store.place || {})[r.id];
+  return p && Date.now() - p.t < PLACE_KEEPS ? list.findIndex(x => x.key === p.key && x.k === p.k) : -1;
+}
+function openFollow(r) {
+  const list = followScreens(r), at = followPlace(r, list);
+  fw = { r, list, i: 0, wake: wantWake };
+  fw.resume = at > list.findIndex(x => x.k === "step") ? at : -1;
+  $("follow").classList.remove("hidden");
+  document.documentElement.classList.add("following");
+  document.querySelector(".wrap").inert = true;
+  use("follow");
+  if (WAKE_OK) setWake(true);
+  fwGo(list[0].k !== "notes" && fw.resume > 0 ? fw.resume : 0);
+  $("follow").focus();
+}
+function closeFollow() {
+  const keep = fw.wake; fw = null;
+  $("follow").classList.add("hidden");
+  document.documentElement.classList.remove("following");
+  document.querySelector(".wrap").inert = false;
+  if (!keep) setWake(false);
+  renderTimers();
+  $("d-follow").focus();
+}
+/* Go to a screen. opts.paused starts its countdown stopped; opts.say explains why. */
+function fwGo(i, opts) {
+  opts = opts || {};
+  if (i < 0 || i >= fw.list.length) return;
+  fw.i = i;
+  const x = fwNow();
+  fw.say = opts.say || ""; fw.hold = null; fw.at = Date.now();
+  fw.left = x.secs || 0; fw.run = !opts.paused;
+  if (x.k === "step") {   // don't count down a step whose food isn't ready
+    const t = store.timers.find(t => t.fw && remainingOf(t) > 0 && x.needs.some(n => t.fw.startsWith(fw.r.id + ":" + n + ":")));
+    if (t) { fw.hold = t.id; fw.run = false; }
+  }
+  store.place = store.place || {};
+  if (x.key) store.place[fw.r.id] = { key: x.key, k: x.k, t: Date.now() };
+  else if (x.k === "end") delete store.place[fw.r.id];
+  save();
+  fwRender();
+  $("fw-main").scrollTop = 0;
+}
+const fwNext = opts => fwGo(fw.i + 1, opts);
+function fwPause() {
+  const x = fwNow();
+  if (x.k === "step") { fw.run = !fw.run; fw.hold = null; fw.say = ""; fw.at = Date.now(); }
+  else if (x.k === "wait" && fwTimer(x.key)) toggleTimer(fwTimer(x.key).id);
+  else return;
+  fwRender();
+}
+function fwStart() {
+  const x = fwNow();
+  if (x.k !== "wait" || fwTimer(x.key)) return;
+  addTimer(x.s.text, x.mins, { fw: x.key });
+  fwRender();
+}
+
+function fwRender() {
+  const x = fwNow(), r = fw.r, t = x.k === "wait" && fwTimer(x.key), units = store.units;
+  const paused = x.k === "step" ? !fw.run : !!t && t.paused;
+  $("follow").className = "is-" + x.k + (paused ? " is-paused" : "");
+  $("fw-where").innerHTML = x.n ? "Step <b>" + x.n + "</b> of " + x.count + (x.of > 1 ? " · batch <b>" + x.batch + "</b> of " + x.of : "") : esc(r.title);
+  $("fw-prev").style.visibility = fw.i ? "" : "hidden";
+  $("fw-next").style.visibility = x.k === "end" ? "hidden" : "";
+  $("fw-next").textContent = x.k === "wait" && !t ? "Skip ↓" : "Next ↓";
+  $("fw-pause").style.visibility = x.k === "step" || t ? "" : "hidden";
+  $("fw-pause").textContent = paused ? "▶ Resume" : "⏸ Pause";
+  const comp = x.comp && x.comp.label ? '<div class="fw-comp">' + esc(x.comp.label) + (x.comp.optional ? " (optional)" : "") + "</div>" : "";
+  let html = "";
+  if (x.k === "notes") {
+    const mine = (store.mynotes[r.id] || "").trim(), other = compsOf(r).filter(c => c.instead).map(c => c.label);
+    html = "<h2>⚠️ Before you start</h2>" + '<ul class="fw-notes">' +
+      (mine ? '<li class="mine"><b>Your notes</b>' + esc(mine) + "</li>" : "") +
+      (r.notes || []).map(n => "<li>" + esc(n) + "</li>").join("") +
+      other.map(l => "<li>These steps leave out “" + esc(l) + "”. It’s in the recipe itself.</li>").join("") + "</ul>" +
+      '<div class="fw-acts"><button class="go" data-fw="next">Got it, start</button>' +
+      (fw.resume > 0 ? '<button class="fw-btn" data-fw="resume">Carry on from step ' + fw.list[fw.resume].n + "</button>" : "") + "</div>" +
+      '<div class="fw-say">Scroll down for the next step. Tap to pause.</div>';
+  } else if (x.k === "step") {
+    const text = stepText(r, x.s, store.mode === "full");
+    html = comp + '<div class="fw-text' + (text.length > 200 ? " long" : "") + '">' + esc(text) + "</div>" + stepAmounts(r, x.s) +
+      (x.s.tip ? '<div class="fw-tip">' + esc(x.s.tip) + "</div>" : "") + '<div class="fw-say" id="fw-say"></div>';
+  } else if (x.k === "wait") {
+    const after = fw.list.slice(fw.i + 1).find(y => y.k === "step"), ahead = after && !after.needs.includes(x.i);
+    html = '<div class="fw-mid">' + comp + '<div class="fw-text long">' + esc(stepText(r, x.s)) + "</div>" +
+      '<div class="fw-big" id="fw-big"></div><div class="fw-acts">' +
+      (t ? '<button class="fw-btn" data-fw="more">+1 min</button>' : '<button class="go" data-fw="start">▶ Start the timer</button>') + "</div>" +
+      '<div class="fw-say">' + (!t ? "It starts when you press the button." :
+        ahead ? "You can get on with the next step while this runs: scroll down." : "It moves on by itself when the time’s up.") + "</div></div>";
+  } else {
+    html = '<div class="fw-mid"><h2>🍽 That’s everything</h2><div class="fw-say">' + esc(r.title) + " is done. Enjoy.</div>" +
+      '<div class="fw-acts"><button class="go" data-fw="exit">Back to the recipe</button></div></div>';
+  }
+  $("fw-body").innerHTML = html;
+  fwPaint();
+}
+// The parts that change every tick.
+function fwPaint() {
+  const x = fwNow(), t = x.k === "wait" && fwTimer(x.key);
+  const left = x.k === "step" ? Math.ceil(fw.left) : x.k === "wait" ? (t ? remainingOf(t) : Math.round(x.mins * 60)) : 0;
+  const total = x.k === "step" ? x.secs : t ? Math.max(t.total, left) : left;
+  $("fw-fill").style.transform = "scaleX(" + (total ? (x.k === "step" ? fw.left : left) / total : 0) + ")";
+  $("fw-clock").textContent = x.k === "step" ? clockText(left) : "";
+  if ($("fw-big")) $("fw-big").textContent = clockText(left);
+  if ($("fw-say")) {
+    const h = fw.hold && findTimer(fw.hold);
+    const say = h ? "Wait for “" + esc(h.label) + "”: <b>" + clockText(remainingOf(h)) + "</b> to go. Tap to start anyway."
+      : (fw.say ? "<b>" + esc(fw.say) + "</b> " : "") + (fw.run ? "" : "Paused. Tap to carry on.");
+    if ($("fw-say").innerHTML !== say) $("fw-say").innerHTML = say;
+  }
+  const pills = store.timers.filter(y => y !== t).map(y => {
+    const n = remainingOf(y);
+    return '<button class="fw-pill' + (n ? "" : " rang") + '" data-pill="' + esc(y.id) + '"><span>⏱ ' + esc(y.label) + "</span><b>" +
+      (n ? clockText(n) + (y.paused ? " paused" : "") : "Done ×") + "</b></button>";
+  }).join("");
+  if (fw.pills !== pills) { $("fw-timers").innerHTML = pills; fw.pills = pills; }
+}
+function fwTick() {
+  if (!fw) return;
+  const now = Date.now(), dt = (now - fw.at) / 1000; fw.at = now;
+  if (document.hidden) return;   // looking at a message isn't cooking; timers run on regardless
+  const x = fwNow();
+  if (x.k === "step") {
+    if (fw.hold) {
+      const h = findTimer(fw.hold);
+      if (!h || h.rang) { if (h) dropTimer(h.id); fw.hold = null; fw.run = true; fw.say = h ? "Time’s up: " + h.label : ""; fwRender(); }
+    } else if (fw.run && (fw.left -= dt) <= 0) { fwNext(); return; }
+  } else if (x.k === "wait") {
+    const t = fwTimer(x.key);
+    if (t && t.rang) {   // rang: renderTimers has seen it end, and beeped
+      // After a long wait you may be in another room, so the next step waits to be tapped.
+      const away = t.total > 300 || nowSec() - t.endsAt > 10;
+      dropTimer(t.id);
+      fwNext({ paused: away, say: "Time’s up." });
+      return;
+    }
+  }
+  fwPaint();
+}
+setInterval(fwTick, 200);
+
+$("d-follow").addEventListener("click", () => openFollow(current));
+$("fw-exit").addEventListener("click", closeFollow);
+$("fw-prev").addEventListener("click", () => fwGo(fw.i - 1, { paused: true }));
+$("fw-next").addEventListener("click", () => fwNext());
+$("fw-pause").addEventListener("click", fwPause);
+$("fw-timers").addEventListener("click", e => {
+  const b = e.target.closest("[data-pill]"), t = b && findTimer(b.dataset.pill); if (!t) return;
+  if (!remainingOf(t)) { dropTimer(t.id); fwPaint(); return; }
+  const i = fw.list.findIndex(x => x.k === "wait" && x.key === t.fw);
+  if (i >= 0) fwGo(i);
+});
+$("fw-main").addEventListener("click", e => {
+  const b = e.target.closest("[data-fw]"), what = b && b.dataset.fw;
+  if (what === "next") fwNext();
+  else if (what === "resume") fwGo(fw.resume, { paused: true });
+  else if (what === "start") fwStart();
+  else if (what === "more") { bumpTimer(fwTimer(fwNow().key).id, 60); fwRender(); }
+  else if (what === "exit") closeFollow();
+  else fwPause();
+});
+/* Scrolling: a long step scrolls as usual, and only a fresh push past its end moves on.
+   One gesture does one thing, or a trackpad's glide would skip three steps. */
+const fwEdge = dir => { const m = $("fw-main"); return dir > 0 ? m.scrollTop + m.clientHeight >= m.scrollHeight - 2 : m.scrollTop <= 1; };
+const fwScroll = dir => dir > 0 ? fwNext() : fwGo(fw.i - 1, { paused: true });
+let wheelAt = 0, wheelSum = 0, wheelUsed = false;
+$("follow").addEventListener("wheel", e => {
+  if (e.ctrlKey || !e.deltaY) return;
+  if (e.timeStamp - wheelAt > 180) { wheelSum = 0; wheelUsed = !fwEdge(e.deltaY); }
+  wheelAt = e.timeStamp;
+  if (wheelUsed) return;
+  wheelSum += e.deltaMode ? e.deltaY * 40 : e.deltaY;
+  if (Math.abs(wheelSum) >= 40) { wheelUsed = true; fwScroll(wheelSum); }
+}, { passive: true });
+let touch = null;
+$("follow").addEventListener("touchstart", e => {
+  touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, down: fwEdge(1), up: fwEdge(-1) } : null;
+}, { passive: true });
+$("follow").addEventListener("touchend", e => {
+  if (!touch) return;
+  const dy = touch.y - e.changedTouches[0].clientY, dx = touch.x - e.changedTouches[0].clientX, was = touch; touch = null;
+  if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.5 && (dy > 0 ? was.down : was.up)) fwScroll(dy);
+}, { passive: true });
+document.addEventListener("keydown", e => {
+  if (!fw || e.metaKey || e.ctrlKey || e.altKey) return;
+  const dir = { ArrowDown: 1, PageDown: 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1 }[e.key];
+  if (dir) { if (/Right|Left/.test(e.key) || fwEdge(dir)) { e.preventDefault(); if (!e.repeat) fwScroll(dir); } else $("fw-main").scrollBy(0, dir * 120); }
+  else if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); fwPause(); }
+  else if (e.key === "Escape") closeFollow();
+  else if (e.key === "/") { e.preventDefault(); e.stopPropagation(); }
+}, true);
+// The recipe's ⋯ closes when you press anywhere else.
+document.addEventListener("click", e => { if (!e.target.closest("#d-more")) $("d-more").open = false; });
 
 let noteTimer;
 $("d-mynotes").addEventListener("input", e => {

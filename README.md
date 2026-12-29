@@ -77,9 +77,16 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
 - **Scaling.** Change the servings and every quantity recalculates, formatted as real fractions.
 - **Pan size.** Recipes that depend on the pan (shokupan) offer a pan picker that rescales on top of servings.
 - **US / metric**, one system at a time.
+- **Start cooking.** One step at a time, filling the window. The notes come first, as a reminder before you
+  begin. Then each step shows its amounts and a bar counting down the step's estimate plus some time to read
+  and fetch things; it moves on by itself when the bar runs out. Scroll down (or swipe up) to move on early, up to go back,
+  tap to pause. Waiting, baking and pan time gets its own screen, with a timer that starts only when you
+  press it. You can scroll on while it runs: a step that needs it holds until it's done. After a wait of more than 5
+  minutes the next step stays paused until you're back. Steps done in batches go round together, batch by
+  batch. It keeps the screen awake, and remembers your place for 12 hours.
 - **Step timers.** The time badge on any step starts a countdown in a floating dock. Several run at
   once, they survive a reload, and they chime when done.
-- **Cook mode.** A *Keep screen awake* toggle on each recipe holds the screen on while your hands are
+- **Cook mode.** A *Keep screen awake* toggle, under *⋯* on each recipe, holds the screen on while your hands are
   covered in flour. It re-acquires the lock when you come back from another app (browsers drop it when
   the tab is hidden), releases when you leave the recipe, and hides itself where the API doesn't exist.
 - **Add recipes with any AI.** Generate a prompt, paste the JSON back, import.
@@ -96,7 +103,7 @@ src/shell.html       markup, styles and all behaviour; contains the /*__RECIPE_D
 src/recipe-data.js   the recipes — the only file you edit to add one by hand
 build.mjs            inlines the data into the shell
 index.html           built output, committed so GitHub Pages can serve it directly
-test/                jsdom tests: render + search + export, timers, import, backup + wake lock, activity, menu
+test/                jsdom tests: render + search + export, timers, import, backup + wake lock, activity, menu, step by step
 ```
 
 ## Build and test
@@ -104,7 +111,7 @@ test/                jsdom tests: render + search + export, timers, import, back
 ```bash
 npm install     # jsdom, for tests only
 npm run build   # src/ -> index.html
-npm test        # six suites
+npm test        # seven suites
 npm run check   # build then test
 ```
 
@@ -199,7 +206,7 @@ review's numbers against a fixed history.
 | `open` | `id`, `via` (list, search, idea, surprise, stats, menu), `q` if found by search | a recipe opens; not again for the same recipe within 30 min |
 | `search` | `q`, `n` (results) | you pause on a search for 1.5 s, or open a result |
 | `filter` | `k` (cuisine, cat, tab, sort), `v` | a quick filter, tab or sort is chosen |
-| `use` | `f`, `id`, sometimes `mins` / `n` / `v` | a feature is used: `timer`, `step`, `scale`, `pan`, `units-metric`, `view-eff`, `note`, `fav`, `wake`, `pdf-recipe`, `pdf-book`, `export-json`, `export-picker`, `backup`, `import`, `remove`, `restore`, `shuffle`, `textsize`, `tablet`, `menu-add`, `menu-cook`, `menu-card`, `menu-print`, `menu-share`, `stats` |
+| `use` | `f`, `id`, sometimes `mins` / `n` / `v` | a feature is used: `timer`, `step`, `scale`, `pan`, `units-metric`, `view-eff`, `note`, `fav`, `wake`, `pdf-recipe`, `pdf-book`, `export-json`, `export-picker`, `backup`, `import`, `remove`, `restore`, `shuffle`, `textsize`, `tablet`, `follow`, `menu-add`, `menu-cook`, `menu-card`, `menu-print`, `menu-share`, `stats` |
 
 *Export activity (JSON)* writes the log with a title for every recipe id, ready to analyse elsewhere.
 
