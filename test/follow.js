@@ -72,7 +72,26 @@ t.eq(at(), "step6", "without counting down");
 ring(); ring();
 t.eq(ev("fw.run && !fw.hold && !store.timers.length"), true, "until the timer ends");
 
+t.section("skipping a timer");
+const to = n => ev(`fwGo(fw.list.findIndex(x => x.n === ${n}))`), start = () => click($('[data-fw="start"]'));
+const left3 = () => at() + " " + ev("store.timers.length") + " " + $$(".fw-pill").length + " " + ev("!!fw.hold");
+to(7); start(); key("ArrowDown");
+t.eq(left3(), "step8b1 0 0 false", "moving on from one the next step needs drops it: no reminder, no wait");
+click($("#toast-undo"));
+t.eq(left3(), "step7b1 1 0 false", "undo brings it and its step back");
+ev("store.timers = []");
+to(3); start(); click($(".fw-text")); key("ArrowDown");
+t.eq(left3(), "step4 0 0 false", "so does moving on from a paused one");
+to(3); start(); key("ArrowDown"); to(6);
+t.eq(left3(), "step6 1 1 true", "one left running while you got ahead still counts");
+click($(".fw-text"));
+t.eq(left3() + " " + ev("fw.run"), "step6 0 0 false true", "until you start anyway");
+to(3); start(); ev("toggleTimer(store.timers[0].id)"); to(6);
+t.eq($$(".fw-pill").length + " " + ev("!!fw.hold"), "0 false", "one left paused earlier isn't brought up");
+ev("store.timers = []");
+
 t.section("batches go round together");
+to(6);
 pass(9999); const seen = [];
 for (let i = 0; i < 4; i++) { seen.push(at()); key("ArrowDown"); }
 t.eq(seen.join(" "), "step7b1 step8b1 step9b1 step7b2", "fill, fill, flip, then the next batch");
@@ -96,6 +115,11 @@ swipe(500, 300);
 t.eq(at(), "step5", "a swipe does the same");
 swipe(500, 480);
 t.eq(at(), "step5", "a wobble doesn't");
+
+t.section("the finish");
+ev("fwGo(fw.list.length - 1)");
+t.eq($(".fw-done").textContent.includes("Imagawayaki") && $$(".fw-party i").length > 0, true, "a proper finish, naming the dish");
+t.eq(ev('CHEERS.every(c => c.length === 3 && c[2].includes("{dish}"))'), true, "whichever message comes up");
 
 t.section("leaving and coming back");
 click($("#fw-exit"));

@@ -187,6 +187,14 @@ html.following .toast { z-index:110; }
 #fw-tip span { flex:1; }
 .fw-say b { color:var(--ink); }
 .fw-mid { text-align:center; }
+.fw-done { position:relative; }
+#follow .fw-done h2 { font-size:clamp(2.25rem, 1.5rem + 4vmin, 3.75rem); margin:.5rem 0 .75rem; }
+.fw-emoji { font-size:clamp(5rem, 22vmin, 9rem); line-height:1; animation:fw-pop .7s cubic-bezier(.3,1.6,.5,1) both; }
+.fw-party { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+.fw-party i { position:absolute; top:-3rem; font-style:normal; font-size:1.75rem; animation:fw-fall 4s linear 2 both; }
+@keyframes fw-pop { from { transform:scale(.2) rotate(-25deg); opacity:0; } }
+@keyframes fw-fall { to { transform:translateY(calc(100vh + 5rem)) rotate(420deg); } }
+@media (prefers-reduced-motion: reduce) { .fw-party { display:none; } .fw-emoji { animation:none; } }
 .fw-timer { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.5rem; margin-top:1.5rem; }
 .fw-big { font-size:clamp(3rem, 12vmin, 5.5rem); line-height:1; font-weight:650; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
 #follow.is-paused .fw-big { opacity:.5; }
@@ -7334,11 +7342,20 @@ function followNotes(r) {
     .filter(n => !isQuiet(r, n.text));
 }
 
+const CONFETTI = ["🎉", "✨", "🥕", "🧄", "🍋", "🌟", "🍅", "🧈"];
+const CHEERS = [   // [emoji, headline, line]
+  ["👩‍🍳", "Chef’s kiss!", "One {dish}, made by you. The kitchen can recover later."],
+  ["🏆", "Nailed it!", "{dish}: done. Please hold for applause."],
+  ["🎉", "You did it!", "Your {dish} is ready, and it didn’t stand a chance."],
+  ["🥇", "Order up!", "{dish} for the best table in the house: yours."],
+  ["🤤", "Look what you made!", "Go on, take the first bite of {dish}. Cook’s privilege."],
+  ["🍽", "Come and get it!", "{dish} is ready. Whoever didn’t cook does the dishes."]
+];
 let fw = null;   // { r, list, i, left, run, at, hold, say, wake }
 const fwNow = () => fw.list[fw.i];
 const fwTimer = key => store.timers.find(t => t.fw === key);
 function openFollow(r) {
-  fw = { r, list: followScreens(r), i: 0, wake: wantWake };
+  fw = { r, list: followScreens(r), i: 0, wake: wantWake, began: Date.now(), cheer: CHEERS[Math.floor(Math.random() * CHEERS.length)] };
   $("follow").classList.remove("hidden");
   document.documentElement.classList.add("following");
   document.querySelector(".wrap").inert = true;
@@ -7366,16 +7383,33 @@ function fwGo(i, opts) {
   fw.say = opts.say || ""; fw.hold = null; fw.at = Date.now();
   fw.left = x.secs || 0; fw.run = !opts.paused && x.k === "step" && !x.wait;
   if (x.k === "step") {   // don't count down a step whose food isn't ready
-    const t = store.timers.find(t => t.fw && remainingOf(t) > 0 && x.needs.some(n => t.fw.startsWith(fw.r.id + ":" + n + ":")));
+    const t = store.timers.find(t => t.fw && !t.paused && remainingOf(t) > 0 && x.needs.some(n => t.fw.startsWith(fw.r.id + ":" + n + ":")));
     if (t) { fw.hold = t.id; fw.run = false; }
   }
   fwRender();
   $("fw-main").scrollTop = 0;
 }
 const fwNext = opts => fwGo(fw.i + 1, opts);
+/* Moving on past a timer. If the next step can be done meanwhile, you're getting ahead and it
+   runs on; otherwise you've skipped it, and nothing should bring it up again. */
+function fwOn() {
+  const x = fwNow(), after = fw.list[fw.i + 1], t = fw.hold ? findTimer(fw.hold) : x.wait && fwTimer(x.key);
+  if (!after) return;
+  if (t && (fw.hold || t.paused || after.k === "end" || after.needs.includes(x.i))) fwSkip(t);
+  fwNext();
+}
+function fwSkip(t) {
+  const r = fw.r;
+  dropTimer(t.id);
+  if (remainingOf(t)) toast("Timer skipped", "Undo", () => {
+    store.timers.push(t); save(); renderTimers();
+    if (fw && fw.r === r) fwGo(fw.list.findIndex(x => x.wait && x.key === t.fw));
+  });
+}
 function fwPause() {
   const x = fwNow();
   if (x.k !== "step") return;
+  if (fw.hold && findTimer(fw.hold)) fwSkip(findTimer(fw.hold));   // starting anyway
   if (!x.wait) { fw.run = !fw.run; fw.hold = null; fw.say = ""; fw.at = Date.now(); }
   else if (fwTimer(x.key)) toggleTimer(fwTimer(x.key).id);
   else return;
@@ -7417,8 +7451,13 @@ function fwRender() {
         (t && ahead ? '<div class="fw-say">You can get on with the next step while this runs.</div>' : "") : "") +
       '<div class="fw-say" id="fw-say"></div>';
   } else {
-    html = '<div class="fw-mid"><h2>🍽 That’s everything</h2><div class="fw-say">' + esc(r.title) + " is done. Enjoy.</div>" +
-      '<div class="fw-acts"><button class="go" data-fw="exit">Back to the recipe</button></div></div>';
+    const [emoji, title, line] = fw.cheer, mins = Math.round((Date.now() - fw.began) / 60000);
+    html = '<div class="fw-party" aria-hidden="true">' + Array.from({ length: 28 }, (_, i) =>
+        '<i style="left:' + (i * 37 % 100) + "%;animation-delay:" + (i * 53 % 30) / 10 + "s;animation-duration:" + (3.5 + i % 5 * .5) + 's">' + CONFETTI[i % CONFETTI.length] + "</i>").join("") + "</div>" +
+      '<div class="fw-mid fw-done"><div class="fw-emoji" aria-hidden="true">' + emoji + "</div><h2>" + esc(title) + "</h2>" +
+      '<div class="fw-text">' + esc(line.replace("{dish}", splitTitle(r.title)[0])) + "</div>" +
+      (mins >= 2 ? '<div class="fw-say">You were at it for ' + fmtMins(mins) + ".</div>" : "") +
+      '<div class="fw-acts"><button class="go" data-fw="exit">Time to eat</button></div></div>';
   }
   $("fw-body").innerHTML = html;
   fwPaint();
@@ -7435,7 +7474,7 @@ function fwPaint() {
     const say = h ? "Wait for “" + esc(h.label) + "”: <b>" + clockText(remainingOf(h)) + "</b> to go." : fw.say ? "<b>" + esc(fw.say) + "</b>" : "";
     if ($("fw-say").innerHTML !== say) $("fw-say").innerHTML = say;
   }
-  const pills = store.timers.filter(y => y !== t).map(y => {
+  const pills = store.timers.filter(y => y !== t && !(y.fw && y.paused)).map(y => {   // one you left paused isn't news
     const n = remainingOf(y);
     return '<button class="fw-pill' + (n ? "" : " rang") + '" data-pill="' + esc(y.id) + '"><span>⏱ ' + esc(y.label) + "</span><b>" +
       (n ? clockText(n) + (y.paused ? " paused" : "") : "Done ×") + "</b></button>";
@@ -7471,7 +7510,7 @@ setInterval(fwTick, 200);
 $("d-follow").addEventListener("click", () => openFollow(current));
 $("fw-exit").addEventListener("click", closeFollow);
 $("fw-prev").addEventListener("click", () => fwGo(fw.i - 1, { paused: true }));
-$("fw-next").addEventListener("click", () => fwNext());
+$("fw-next").addEventListener("click", fwOn);
 $("fw-pause").addEventListener("click", fwPause);
 $("fw-tip-ok").addEventListener("click", () => { store.followSeen = true; save(); fwRender(); });
 $("d-notes").addEventListener("click", e => {
@@ -7498,7 +7537,7 @@ $("fw-main").addEventListener("click", e => {
 /* Scrolling: a long step scrolls as usual, and only a fresh push past its end moves on.
    One gesture does one thing, or a trackpad's glide would skip three steps. */
 const fwEdge = dir => { const m = $("fw-main"); return dir > 0 ? m.scrollTop + m.clientHeight >= m.scrollHeight - 2 : m.scrollTop <= 1; };
-const fwScroll = dir => dir > 0 ? fwNext() : fwGo(fw.i - 1, { paused: true });
+const fwScroll = dir => dir > 0 ? fwOn() : fwGo(fw.i - 1, { paused: true });
 let wheelAt = 0, wheelSum = 0, wheelUsed = false;
 $("follow").addEventListener("wheel", e => {
   if (e.ctrlKey || !e.deltaY) return;

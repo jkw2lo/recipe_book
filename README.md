@@ -82,7 +82,7 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
   counting down its estimate plus some time to read and fetch things, and moves on by itself when the bar runs out.
   Scroll down (or swipe up) to move on early, up to go back, tap to pause. A step with waiting, baking or pan time has a timer
   instead, which starts only when you press it, and beeps when it's done. You can scroll on while it runs: a step
-  that needs it holds until it's done. After a wait of more than 5 minutes the next step stays paused until
+  that needs it holds until it's done. Move on to a step that needs it straight away and the timer is skipped, with an Undo. After a wait of more than 5 minutes the next step stays paused until
   you're back. Turning the oven on isn't a step: it's a line on whichever step leaves it time to heat. Steps done in batches
   go round together, batch by batch. It keeps the screen awake.
 - **Step timers.** The time badge on any step starts a countdown in a floating dock. Several run at
