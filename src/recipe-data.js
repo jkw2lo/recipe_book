@@ -2907,4 +2907,72 @@ const RECIPES = [
     "Leftovers keep 3 days in the fridge or a month in the freezer; take the tofu out before freezing. Leftover dashi keeps 4–5 days in the fridge (use it for miso soup), and the sauce a month."
   ]
 }
+,
+{
+  id: "imagawayaki-justonecookbook",
+  title: "Imagawayaki / Obanyaki (今川焼き)",
+  source: { site: "Just One Cookbook", url: "https://www.justonecookbook.com/imagawayaki-obanyaki/", author: "Namiko Hirasawa Chen" },
+  cuisine: "Japanese", tags: ["dessert", "snack", "wagashi", "stuffed pancake", "red bean", "street food", "freezer-friendly"],
+  servings: { base: 8, unit: "pieces", min: 2, max: 24 },
+  time: { active: 18, passive: 7, cook: 28 },
+  claimed: 50,
+  components: [
+    { id: "batter",  label: "Batter" },
+    { id: "filling", label: "Filling" },
+    { id: "cook",    label: "Cook" }
+  ],
+  ingredients: [
+    { key: "eggs",   comp: "batter", name: "Large eggs",        us: { qty: 2, unit: "" },       metric: { qty: 2, unit: "" }, note: "about 50 g each without shell" },
+    { key: "sugar",  comp: "batter", name: "Sugar",             us: { qty: 2, unit: "Tbsp" },   metric: { qty: 25, unit: "g" } },
+    { key: "honey",  comp: "batter", name: "Honey",             us: { qty: 2, unit: "Tbsp" },   metric: { qty: 42, unit: "g" } },
+    { key: "milk",   comp: "batter", name: "Whole milk",        us: { qty: 1.25, unit: "cups" },metric: { qty: 300, unit: "ml" } },
+    { key: "flour",  comp: "batter", name: "All-purpose flour", us: { qty: 2, unit: "cups" },   metric: { qty: 240, unit: "g" } },
+    { key: "bp",     comp: "batter", name: "Baking powder",     us: { qty: 2, unit: "tsp" },    metric: { qty: 8, unit: "g" } },
+
+    { key: "anko",   comp: "filling", name: "Sweet red bean paste (anko)", us: { qty: 14, unit: "oz" }, metric: { qty: 400, unit: "g" }, note: "chunky (tsubuan) or smooth (koshian); or custard, see notes" },
+
+    { key: "oil",    comp: "cook",   name: "Neutral oil",       us: { qty: 1, unit: "Tbsp" },   metric: { qty: 15, unit: "ml" }, note: "for greasing the pan" }
+  ],
+  steps: [
+    { comp: "batter", text: "Whisk the eggs and sugar in a large bowl, then whisk in the honey and milk.",
+      detail: "In a large bowl, mix the eggs with the sugar. Add the honey and milk and whisk everything together.",
+      uses: ["eggs","sugar","honey","milk"], mins: 4 },
+    { comp: "batter", text: "Sift in the flour and baking powder; mix until well combined.",
+      detail: "Sift the flour and baking powder together, add them to the egg mixture, and mix until well combined.",
+      uses: ["flour","bp"], mins: 4, ahead: false },
+    { comp: "batter", text: "Rest the batter at least 15 min.",
+      detail: "Leave the batter to rest for at least 15 minutes so the gluten relaxes.",
+      tip: "Shape the filling and start heating the pan while it rests.",
+      uses: [], mins: 15, passive: true },
+
+    { comp: "filling", text: "Shape the red bean paste into discs, 2 Tbsp / 50 g each, one per piece.",
+      detail: "Scoop 2 Tbsp (50 g) of red bean paste per piece and shape it into a round disc that fits in the centre of a well with batter around it. The base recipe makes 8.",
+      uses: ["anko"], mins: 8, after: [], ahead: true },
+
+    { comp: "cook", text: "Heat the imagawayaki pan slowly over low heat to 350°F / 175°C.",
+      detail: "Set the imagawayaki pan over low heat and let it come up to 350°F (175°C) slowly.",
+      tip: "Don't rush it on high: the pan gets hot spots and the pancakes colour unevenly.",
+      uses: [], mins: 8, free: 7, after: [2] },
+    { comp: "cook", text: "Grease the wells with an oiled paper towel, then wipe off the excess. Pour the batter into a jug.",
+      detail: "Dip a small piece of paper towel in the oil and grease the wells, then wipe away the excess with a clean one. Pour the batter into a liquid measuring cup so it's easy to pour; the base recipe makes about 2¼ cups (530 ml).",
+      tip: "Wiping off the excess oil is what gives an even colour.",
+      uses: ["oil"], mins: 2, after: [3, 5] },
+    { comp: "cook", text: "Fill half the wells halfway with batter; cook 2 min.",
+      detail: "Pour batter into half of the pan's wells (2 of 4), filling them halfway. Cook for 2 minutes. These are the sides that will hold the filling.",
+      uses: [], mins: 2, rounds: 4, after: [4, 6] },
+    { comp: "cook", text: "Set a disc of filling in each and cook 3 min; after the first minute, fill the empty wells one-third full.",
+      detail: "Put a portion of red bean paste in the middle of each cooking pancake and set a timer for 3 minutes. After 1 minute, pour batter into the empty wells, about one-third full, and cook for the remaining 2 minutes.",
+      uses: [], mins: 3, rounds: 4 },
+    { comp: "cook", text: "Flip the filled halves onto the plain ones, press gently, and cook 2 min. Cool on a rack; repeat.",
+      detail: "With a small metal spatula or skewer, lift the filled pancakes and set them filling side down on the plain ones. Press down gently and cook for 2 minutes. Loosen the edges, take them out, and cool on a wire rack. Repeat with the rest of the batter and filling, and serve hot or warm.",
+      uses: [], mins: 2, rounds: 4 }
+  ],
+  notes: [
+    "The source's 50 minutes holds up, as long as you shape the filling and heat the pan while the batter rests. Cooking is about 7 minutes a batch, and a 4-well pan makes 2 at a time, so 8 pieces take 4 batches. A bigger pan is quicker.",
+    "You need an imagawayaki (obanyaki) pan; cast iron gives the crispest shell. Without one, the site suggests English muffin rings on a flat non-stick skillet. A muffin tin in the oven gives something more like a cupcake.",
+    "Custard instead of red bean: drop it in with an ice cream scoop, and cook a few minutes longer because it's usually chilled. Two batches of the site's homemade custard fill 8, with some left over.",
+    "Leftovers keep 2 days in the fridge or a month in the freezer, airtight. Thaw overnight in the fridge or microwave from frozen on reduced power (so the filling doesn't burst), then crisp at 350°F / 175°C in a toaster oven or oven.",
+    "Same snack, two names: imagawayaki around Tokyo, obanyaki around Osaka and Kyoto."
+  ]
+}
 ];

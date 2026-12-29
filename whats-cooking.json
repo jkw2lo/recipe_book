@@ -577,6 +577,59 @@
       ]
     },
     {
+      "name": "Imagawayaki / Obanyaki (今川焼き)",
+      "mealType": "dessert",
+      "difficulty": "easy",
+      "time": 53,
+      "perishables": [
+        {
+          "id": "eggs",
+          "mandatory": true
+        }
+      ],
+      "pantry": [
+        {
+          "id": "sugar",
+          "mandatory": true
+        },
+        {
+          "id": "honey",
+          "mandatory": true
+        },
+        {
+          "id": "milk",
+          "mandatory": true
+        },
+        {
+          "id": "flour",
+          "mandatory": true
+        },
+        {
+          "id": "baking_powder",
+          "mandatory": true
+        },
+        {
+          "id": "red_bean_paste",
+          "mandatory": true
+        },
+        {
+          "id": "cooking_oil",
+          "mandatory": true
+        }
+      ],
+      "instructions": [
+        "Whisk the eggs and sugar in a large bowl, then whisk in the honey and milk.",
+        "Sift in the flour and baking powder; mix until well combined.",
+        "Rest the batter at least 15 min.",
+        "Shape the red bean paste into discs, 2 Tbsp / 50 g each, one per piece.",
+        "Heat the imagawayaki pan slowly over low heat to 350°F / 175°C.",
+        "Grease the wells with an oiled paper towel, then wipe off the excess. Pour the batter into a jug.",
+        "Fill half the wells halfway with batter; cook 2 min.",
+        "Set a disc of filling in each and cook 3 min; after the first minute, fill the empty wells one-third full.",
+        "Flip the filled halves onto the plain ones, press gently, and cook 2 min. Cool on a rack; repeat."
+      ]
+    },
+    {
       "name": "Japanese Cake Roll",
       "mealType": "dessert",
       "difficulty": "medium",
@@ -2792,6 +2845,13 @@
       "name": "Powdered Sugar",
       "category": "Baking",
       "subcategory": "Sweeteners & Flavor",
+      "list": "pantry"
+    },
+    {
+      "id": "red_bean_paste",
+      "name": "Sweet Red Bean Paste (Anko)",
+      "category": "Japanese",
+      "subcategory": "Sauces & Seasoning",
       "list": "pantry"
     },
     {
