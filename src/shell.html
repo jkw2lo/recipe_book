@@ -1217,6 +1217,7 @@ function amount(ing, factor, units) {
   return (txt ? txt + (u ? " " : "") : "") + u;
 }
 function fmtMins(m) {
+  if (m > 0 && m < 1 && m !== .5) return Math.round(m * 60) + " sec";
   if (m < 5 && m % 1 === .5) return (m > 1 ? Math.floor(m) : "") + "½ min";
   m = Math.round(m);
   if (m < 60) return m + " min";
@@ -4341,7 +4342,7 @@ function followScreens(r) {
     while (at > 0 && got < lead) got += out[--at].secs / 60;
     const own = then ? out.findIndex(x => x.i === then.i) : first, x = out[Math.min(at, own)];
     const left = at < own && x.wait && got - lead > 5 ? Math.round(x.wait - (got - lead)) : 0;
-    (x.heat = x.heat || []).push({ s: k.s, lead, left });
+    (x.heat = x.heat || []).push({ s: k.s, lead, left, hot: x === out[first] });   // hot: this very step needs it
   });
   return (followNotes(r).length ? [{ k: "notes" }] : []).concat(out, { k: "end" });
 }
@@ -4461,7 +4462,7 @@ function fwRender() {
   } else if (x.k === "step") {
     const after = fw.list[fw.i + 1], ahead = after.k === "step" && !after.needs.includes(x.i);
     html = (x.heat || []).map(h => '<div class="fw-heat">🔥 ' + (h.left ? "<b>With " + fmtMins(h.left) + " left on this timer:</b> " : "<b>First:</b> ") +
-        esc(h.s.text) + (h.s.mins >= 10 ? " It takes about " + fmtMins(h.lead) + " to heat; carry on meanwhile." : "") + stepAmounts(r, h.s) + "</div>").join("") +
+        esc(h.s.text) + (h.s.mins >= 10 ? " It takes about " + fmtMins(h.lead) + " to heat" + (h.hot ? ", and this step needs it hot." : "; carry on meanwhile.") : "") + stepAmounts(r, h.s) + "</div>").join("") +
       (x.comp.label ? '<div class="fw-comp">' + esc(x.comp.label) + (x.comp.optional ? " (optional)" : "") + "</div>" : "") +
       '<div class="fw-text">' + esc(stepText(r, x.s, store.mode === "full")) + "</div>" + stepAmounts(r, x.s) +
       (x.s.tip ? '<div class="fw-tip">' + esc(x.s.tip) + "</div>" : "") +

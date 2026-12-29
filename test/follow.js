@@ -144,6 +144,10 @@ t.eq($(".fw-heat").textContent.includes("heat oven to 350"), true, "it's a line 
 click($("#fw-exit"));
 t.eq(ev(`(() => { const x = followScreens(RECIPES.find(r => r.id === "shokupan-justonecookbook")).find(x => x.heat); return x.s.mins + " " + x.heat[0].left; })()`),
   "60 15", "during an hour's rise: when 15 min are left");
+t.eq(ev(`RECIPES.filter(r => followScreens(r).some(x => (x.heat || []).some(h => h.hot))).map(r => r.id).join()`), "oxtailstew-jamieoliver", "only one starts with the hot oven");
+ev(`openFollow(RECIPES.find(r => r.id === "oxtailstew-jamieoliver")); fwGo(fw.list.findIndex(x => x.heat))`);
+t.eq($(".fw-heat").textContent.includes("this step needs it hot"), true, "and doesn't say to carry on meanwhile");
+click($("#fw-exit"));
 
 t.section("text size");
 const sizes = []; for (let i = 0; i < 4; i++) { click($("#detail .asize")); sizes.push(ev("store.textSize")); }
@@ -158,5 +162,18 @@ t.section("compact header");
 t.eq($(".backbar #d-menu + #d-star") !== null, true, "the menu button is beside the star");
 click($("#d-menu"));
 t.eq($("#d-menu").textContent, "✓ On the menu", "and still works");
+
+t.section("every recipe");
+const eachStep = test => ev(`RECIPES.flatMap(r => { const L = followScreens(r).filter(x => x.k === "step"); return L.filter((x, n) => (${test})(x, n, L, r)).map(x => r.id + ": " + x.s.text); }).join("\\n")`);
+t.eq(eachStep(`(x, n, L) => x.needs.some(i => L.some(y => y.i === i) && !L.slice(0, n).some(y => y.i === i))`), "", "nothing comes before a step it needs");
+t.eq(eachStep(`(x, n, L) => /\\bbake\\b.*\\d+ ?min/i.test(x.s.text) && !L.slice(0, n + 1).some(y => y.heat)`), "", "the oven is on before anything bakes");
+t.eq(eachStep(`(x, n, L, r) => {
+  if (!x.wait || x.batch > 1) return false;
+  const said = [...x.s.text.replace(/½/g, ".5").matchAll(/(\\d+(?:\\.\\d+)?)(?:\\s*[–-]\\s*(\\d+))?\\s*(hr|hours?|min|sec)/gi)].map(m => { const k = /^h/i.test(m[3]) ? 60 : /^s/i.test(m[3]) ? 1 / 60 : 1; return [m[1] * k, (m[2] || m[1]) * k]; });
+  return said.length > 0 && !said.some(([a, b]) => x.wait >= a - 1 && x.wait <= b * 2 + 1);
+}`), ["vanillabeanscones-pioneerwoman: Cool 15 min on the sheet, then completely on a rack.",   // the whole cooling
+  "macaronisalad-mykoreankitchen: Boil the macaroni per the package, salting the water. Drain, cool 2 min."].join("\n"),   // the boiling
+  "a timer is for a time the step mentions, bar two that cover more");
+t.eq(ev("fmtMins(.75)"), "45 sec", "under a minute, in seconds");
 
 t.done();

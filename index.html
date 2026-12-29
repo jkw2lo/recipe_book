@@ -1251,8 +1251,8 @@ const RECIPES = [
       tip: "The slits stop the cutlet curling — meat and fat shrink at different rates.",
       uses: ["chops","salt","pepper"], mins: 6, after: [] },
 
-    { comp: "bread", text: "Dredge flour → egg → panko. Press panko on, rest 5–10 min.",
-      detail: "Dredge the pork in flour and dust off the excess, then dip into the egg mixture and coat well. Finally press into the panko to adhere, shake off the excess, and set the breaded cutlets on a tray for 5–10 minutes to set the breading.",
+    { comp: "bread", text: "Dredge flour → egg → panko. Press the panko on.",
+      detail: "Dredge the pork in flour and dust off the excess, then dip into the egg mixture and coat well. Finally press into the panko to adhere, shake off the excess, and set the breaded cutlets on a tray.",
       tip: "Shake off excess flour or it falls into the oil and darkens it. The panko puffs during frying — it needn't look fluffy now.",
       uses: [], mins: 4, after: [3, 4, 5] },
     { comp: "bread", text: "Rest the breaded cutlets 5–10 min.",
@@ -1263,19 +1263,19 @@ const RECIPES = [
       detail: "Add the oil to a pot to a depth of 1¾–2 inches (5 cm). Preheat on medium to 340ºF (170ºC).",
       tip: "No thermometer? Dip a chopstick tip — tiny bubbles means ready. Or drop in a piece of panko: it should sink then pop straight back up.",
       uses: ["fryoil"], mins: 8 },
-    { comp: "fry", text: "First fry: one cutlet, 1 min per side. Rest 4 min on a rack.",
-      detail: "Gently lower one cutlet into the oil and cook 1 minute — don't flip or touch it for the first 30 seconds. Flip and cook the other side 1 minute. Remove, let the oil drip off, and rest on a wire rack for 4 minutes while residual heat finishes the inside.",
+    { comp: "fry", text: "First fry: one cutlet at a time, 1 min per side, then onto a rack. Skim the oil between.",
+      detail: "Gently lower one cutlet into the oil and cook 1 minute — don't flip or touch it for the first 30 seconds. Flip and cook the other side 1 minute. Remove, let the oil drip off, and set it on a wire rack. Before the next cutlet, turn off the heat, scoop out loose crumbs with a fine-mesh strainer, and bring the oil back to 340ºF (170ºC).",
       tip: "One at a time. Two cutlets drop the oil temperature and the breading soaks up oil.",
-      uses: [], mins: 2, rounds: 1 },
-    { comp: "fry", text: "Fry the second cutlet the same way while the first rests. Skim the oil between.",
-      detail: "Turn off the heat, scoop out loose crumbs with a fine-mesh strainer, then bring the oil back to 340ºF (170ºC) and fry the second cutlet 1 minute per side. Drain and rest it 4 minutes as before.",
-      uses: [], mins: 4, rounds: 1 },
-    { comp: "fry", text: "Second fry: raise to 355°F / 180°C, 30 sec per side each. Drain 2 min.",
-      detail: "Raise the oil to 355ºF (180ºC). After its 4-minute rest, fry each cutlet again for 30 seconds a side. Remove, drain on the rack for 2 minutes, propped on its side so the breading doesn't go soggy. Clean the crumbs from the oil between cutlets.",
-      uses: [], mins: 5, rounds: 1 },
-    { comp: "fry", text: "Slice crosswise into ¾ in / 2 cm strips. Serve with salad and dipping sauce.",
-      detail: "Cut the tonkatsu crosswise into slices about ¾ inch (2 cm) wide, transfer to a plate, and serve with the shredded cabbage, the sesame dressing in small cups, and the sesame dipping sauce alongside.",
-      uses: [], mins: 2, after: [11, 1, 2] }
+      uses: [], mins: 2, rounds: 2 },
+    { comp: "fry", text: "Rest the cutlets 4 min on the rack. Raise the oil to 355°F / 180°C meanwhile.",
+      detail: "Rest each cutlet 4 minutes while residual heat finishes the inside. Meanwhile, skim the crumbs and raise the oil to 355ºF (180ºC).",
+      uses: [], mins: 4 },
+    { comp: "fry", text: "Second fry: one cutlet at a time, 30 sec per side.",
+      detail: "Fry each cutlet again for 30 seconds a side, cleaning the crumbs from the oil between cutlets. Stand it on its side on the rack to drain, so the breading doesn't go soggy.",
+      uses: [], mins: 1, rounds: 2 },
+    { comp: "fry", text: "Drain 2 min, then slice crosswise into ¾ in / 2 cm strips. Serve with salad and dipping sauce.",
+      detail: "Let the last cutlet drain for 2 minutes. Cut the tonkatsu crosswise into slices about ¾ inch (2 cm) wide, transfer to a plate, and serve with the shredded cabbage, the sesame dressing in small cups, and the sesame dipping sauce alongside.",
+      uses: [], mins: 4, after: [11, 1, 2] }
   ],
   notes: [
     "The source claims 30 minutes total. The panko soak (15 min) and breading rest (5–10 min) alone exceed that — budget about an hour.",
@@ -1340,18 +1340,18 @@ const RECIPES = [
     { comp: "coat", text: "Dredge flour first, then potato starch, shaking off excess each time.",
       detail: "Prepare separate piles of the flour and potato starch on a tray. Lightly coat each marinated piece in flour and dust off the excess, then dredge in the potato starch and shake off the excess. Set on a separate tray.",
       tip: "Excess coating clouds the oil and softens the crust.",
-      uses: ["flour","starch"], mins: 6 },
+      uses: ["flour","starch"], mins: 6, after: [3] },
 
     { comp: "fry", text: "First fry: 3–5 pieces at a time, 90 sec, to light golden. Rest on a rack.",
-      detail: "Add 3 to 5 pieces at a time to the hot oil and deep-fry for 90 seconds, until light golden. Transfer to a wire rack to drain — residual heat keeps cooking the inside. Repeat with the remaining chicken.",
+      detail: "Add 3 to 5 pieces at a time to the hot oil and deep-fry for 90 seconds, until light golden. Transfer to a wire rack to drain — residual heat keeps cooking the inside. Scoop out the crumbs with a fine-mesh sieve between batches, and repeat with the remaining chicken.",
       tip: "Never more than 3–5 at once. Crowding drops the oil temperature and the chicken soaks up oil. Browning too fast means the oil is too hot.",
-      uses: [], mins: 1.5, rounds: 5 },
-    { comp: "fry", text: "Skim crumbs from the oil between batches.",
-      detail: "Between batches, scoop out and discard the crumbs with a fine-mesh sieve to keep the oil clean and stop it darkening.",
+      uses: [], mins: 1.5, rounds: 5, after: [4, 5] },
+    { comp: "fry", text: "Skim the crumbs from the oil, then raise it to 350°F / 180°C.",
+      detail: "Scoop out and discard the crumbs with a fine-mesh sieve to keep the oil clean and stop it darkening, then raise the oil to 350ºF (180ºC).",
       uses: [], mins: 2 },
     { comp: "fry", text: "Second fry at 350°F / 180°C, 45 sec, until golden and crisp.",
-      detail: "Raise the oil to 350ºF (180ºC). Return the rested pieces and fry for 45 seconds, until the skin is golden brown and crispy. Drain on the wire rack and repeat.",
-      uses: [], mins: 1, rounds: 5 },
+      detail: "Return the rested pieces to the oil in batches and fry for 45 seconds, until the skin is golden brown and crispy. Drain on the wire rack and repeat.",
+      uses: [], mins: 0.75, rounds: 5 },
 
     { comp: "serve", text: "Serve hot with lemon, Kewpie mayo and shichimi.",
       detail: "Serve the chicken hot with lemon wedges and a dish of Kewpie mayonnaise, sprinkled with shichimi togarashi if you like a little heat.",
@@ -2654,10 +2654,17 @@ const RECIPES = [
       detail: "Unwrap and roll each chilled log in granulated sugar to coat the outside.",
       tip: "The sugar coating gives the crisp, sparkling edge that makes these sablés rather than plain shortbread.",
       uses: ["gsugar"], mins: 6 },
-    { comp: "finish", text: "Cut each log into 12; bake at 165°C / 330°F for 20 min.",
-      detail: "Slice each log into 12 rounds, place them on a lined baking tray, and bake at 165ºC (330ºF) for 20 minutes.",
-      tip: "12 per log across four logs is the 48 total. The low temperature keeps them pale — they shouldn't brown.",
-      uses: [], mins: 30 },
+    { comp: "finish", text: "Heat oven to 330°F / 165°C; line the baking trays.",
+      detail: "Preheat the oven to 330ºF (165ºC) and line the baking trays.",
+      uses: [], mins: 10 },
+    { comp: "finish", text: "Cut each log into 12 rounds; set them on the trays.",
+      detail: "Slice each log into 12 rounds and place them on the lined baking trays.",
+      tip: "12 per log across four logs is the 48 total.",
+      uses: [], mins: 10 },
+    { comp: "finish", text: "Bake at 330°F / 165°C for 20 min.",
+      detail: "Bake at 165ºC (330ºF) for 20 minutes.",
+      tip: "The low temperature keeps them pale — they shouldn't brown.",
+      uses: [], mins: 20 },
     { comp: "finish", text: "Cool on the tray before moving them.",
       detail: "Let the sablés cool before transferring — they firm up as they cool.",
       uses: [], mins: 15, passive: true }
@@ -2795,9 +2802,12 @@ const RECIPES = [
       detail: "Once the oven is at 170ºC, pour roughly 60ºC (140ºF) hot water into the heated tray to a depth of about 2 cm. Lower the oven to 160ºC (320ºF) and carefully lower the cake pan into the water.",
       tip: "Keep water in the tray the whole time — top it up with more hot water if it runs low.",
       uses: [], mins: 5 },
-    { comp: "bake", text: "Bake 40 min at 320°F / 160°C, then foil the top and bake 15 min at 285°F / 140°C.",
-      detail: "Bake for 40 minutes at 160ºC (320ºF). Open the oven, cover the top with aluminium foil to stop it browning, then bake another 15 minutes at 140ºC (285ºF).",
-      uses: [], mins: 55, free: 53 },
+    { comp: "bake", text: "Bake 40 min at 320°F / 160°C.",
+      detail: "Bake for 40 minutes at 160ºC (320ºF).",
+      uses: [], mins: 40, free: 39 },
+    { comp: "bake", text: "Foil the top, drop the oven to 285°F / 140°C, and bake 15 min more.",
+      detail: "Open the oven, cover the top with aluminium foil to stop it browning, then bake another 15 minutes at 140ºC (285ºF).",
+      uses: [], mins: 15, free: 14 },
     { comp: "bake", text: "Turn the oven off and leave the cake inside 20 min.",
       detail: "Turn off the oven and let the cheesecake sit inside for 20 minutes before removing it.",
       tip: "The gradual cool-down is what stops the surface cracking.",
@@ -3383,8 +3393,8 @@ const RECIPES = [
     { comp: "wrappers", text: "Press each piece into a small disc with your palm.",
       detail: "Press each piece into a small disc with the palm of your hand.",
       uses: [], mins: 5 },
-    { comp: "wrappers", text: "Roll each into a thin wrapper, thicker in the middle than at the edge.",
-      detail: "Use a rolling pin to flatten each piece into a thin disc — roll, turn, roll, turn — so it's thicker in the middle and thinner round the edge. Dust with flour if it sticks.",
+    { comp: "wrappers", text: "Roll each into a thin wrapper, thicker in the middle than at the edge. Repeat with the other parts.",
+      detail: "Use a rolling pin to flatten each piece into a thin disc — roll, turn, roll, turn — so it's thicker in the middle and thinner round the edge. Dust with flour if it sticks. Then cut, press and roll the other three parts of the dough the same way.",
       uses: ["dusting"], mins: 5 }
   ],
   notes: [
@@ -4198,6 +4208,7 @@ function amount(ing, factor, units) {
   return (txt ? txt + (u ? " " : "") : "") + u;
 }
 function fmtMins(m) {
+  if (m > 0 && m < 1 && m !== .5) return Math.round(m * 60) + " sec";
   if (m < 5 && m % 1 === .5) return (m > 1 ? Math.floor(m) : "") + "½ min";
   m = Math.round(m);
   if (m < 60) return m + " min";
@@ -7322,7 +7333,7 @@ function followScreens(r) {
     while (at > 0 && got < lead) got += out[--at].secs / 60;
     const own = then ? out.findIndex(x => x.i === then.i) : first, x = out[Math.min(at, own)];
     const left = at < own && x.wait && got - lead > 5 ? Math.round(x.wait - (got - lead)) : 0;
-    (x.heat = x.heat || []).push({ s: k.s, lead, left });
+    (x.heat = x.heat || []).push({ s: k.s, lead, left, hot: x === out[first] });   // hot: this very step needs it
   });
   return (followNotes(r).length ? [{ k: "notes" }] : []).concat(out, { k: "end" });
 }
@@ -7442,7 +7453,7 @@ function fwRender() {
   } else if (x.k === "step") {
     const after = fw.list[fw.i + 1], ahead = after.k === "step" && !after.needs.includes(x.i);
     html = (x.heat || []).map(h => '<div class="fw-heat">🔥 ' + (h.left ? "<b>With " + fmtMins(h.left) + " left on this timer:</b> " : "<b>First:</b> ") +
-        esc(h.s.text) + (h.s.mins >= 10 ? " It takes about " + fmtMins(h.lead) + " to heat; carry on meanwhile." : "") + stepAmounts(r, h.s) + "</div>").join("") +
+        esc(h.s.text) + (h.s.mins >= 10 ? " It takes about " + fmtMins(h.lead) + " to heat" + (h.hot ? ", and this step needs it hot." : "; carry on meanwhile.") : "") + stepAmounts(r, h.s) + "</div>").join("") +
       (x.comp.label ? '<div class="fw-comp">' + esc(x.comp.label) + (x.comp.optional ? " (optional)" : "") + "</div>" : "") +
       '<div class="fw-text">' + esc(stepText(r, x.s, store.mode === "full")) + "</div>" + stepAmounts(r, x.s) +
       (x.s.tip ? '<div class="fw-tip">' + esc(x.s.tip) + "</div>" : "") +
