@@ -90,7 +90,16 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
 - **Cook mode.** A *Keep screen awake* toggle (☼) on each recipe holds the screen on while your hands are
   covered in flour. It re-acquires the lock when you come back from another app (browsers drop it when
   the tab is hidden), releases when you leave the recipe, and hides itself where the API doesn't exist.
-- **Add recipes with any AI.** Generate a prompt, paste the JSON back, import.
+- **Your recipes or a head start.** A new visitor chooses between Jen's selection and an empty book, and can switch
+  later with the button at the bottom of the list; their own recipes stay either way. Starting fresh leads into a
+  walkthrough of the ways to add recipes, which is also behind *Show me how to add recipes*.
+- **Friends' books.** Open a friend's book from a file or from the web address of a copy they've published, search and
+  read it apart from your own, and add the recipes you like. They keep the credit to the original site and say whose
+  book they came from. *Share my recipes* saves yours as a file: recipes only, never notes, favourites or activity.
+  Published books are checked for changes each time you open them. Books on the shelf aren't in the backup; recipes
+  you added from them are.
+- **Add recipes with any AI.** Generate a prompt, paste the JSON back, import. Or save an Anthropic or OpenAI API key
+  and *Add it for me* looks the recipe up and adds it in one go.
 - **Exports.** PDF (per recipe or whole book), a full JSON catalogue, and a fridge-oriented
   meal-picker format with canonical ingredient ids.
 - **Backup and restore.** Favourites, your notes, servings, crossed-off steps, removals, imported
@@ -102,9 +111,12 @@ turn out to be accurate. The ones reporting a single "Total" are where the time 
 ```
 src/shell.html       markup, styles and all behaviour; contains the /*__RECIPE_DATA__*/ marker
 src/recipe-data.js   the recipes — the only file you edit to add one by hand
-build.mjs            inlines the data into the shell
+build.mjs            checks the recipes and inlines them into the shell
+recipes.json         built output: the same recipes as data, read when someone opens this book by its address
+fresh.mjs            empties the book, for a copy that holds only your own recipes
+AGENTS.md            how an AI agent (Claude Code, Codex) should add a recipe; CLAUDE.md points to it
 index.html           built output, committed so GitHub Pages can serve it directly
-test/                jsdom tests: render + search + export, timers, import, backup + wake lock, activity, menu, step by step
+test/                jsdom tests: render + search + export, timers, import, backup + wake lock, activity, menu, step by step, getting started, friends' books
 ```
 
 ## Build and test
@@ -112,7 +124,7 @@ test/                jsdom tests: render + search + export, timers, import, back
 ```bash
 npm install     # jsdom, for tests only
 npm run build   # src/ -> index.html
-npm test        # seven suites
+npm test        # nine suites
 npm run check   # build then test
 ```
 
@@ -131,6 +143,20 @@ any AI tool, paste the JSON back. Imported recipes are stored in your browser, n
 
 **In the repo** — append an object to `src/recipe-data.js` and run `npm run build`. This is the route
 to take if you want the recipe committed and shared.
+
+**With an API key** — the walkthrough's *Add an API key* stores a key in this browser (`recipebook.ai` in
+`localStorage`, never in backups or exports) and calls Anthropic or OpenAI straight from the page, which looks the
+recipe up with its own web tools. The default models are in `AI` in `src/shell.html`.
+
+**With an AI agent** — open the project in Claude Code or Codex and ask, e.g. *add pork katsu from justonecookbook*.
+`AGENTS.md` tells it how.
+
+### Making your own copy
+
+Fork or download the project and run `npm run fresh`. That empties `src/recipe-data.js`, sets `STARTER = null` so
+visitors aren't offered a selection to start from, and keeps the original recipes in `src/starter-recipes.js`.
+Put your name in `OWNER` there: friends who open your book by its address see it. Commit `recipes.json` along with
+`index.html`, or they'll get the previous version.
 
 ### Schema
 
@@ -204,10 +230,10 @@ review's numbers against a fixed history.
 
 | `e` | fields | logged when |
 |---|---|---|
-| `open` | `id`, `via` (list, search, idea, surprise, stats, menu), `q` if found by search | a recipe opens; not again for the same recipe within 30 min |
+| `open` | `id`, `via` (list, search, idea, surprise, stats, menu, book), `q` if found by search | a recipe opens; not again for the same recipe within 30 min |
 | `search` | `q`, `n` (results) | you pause on a search for 1.5 s, or open a result |
 | `filter` | `k` (cuisine, cat, tab, sort), `v` | a quick filter, tab or sort is chosen |
-| `use` | `f`, `id`, sometimes `mins` / `n` / `v` | a feature is used: `timer`, `step`, `scale`, `pan`, `units-metric`, `view-eff`, `note`, `fav`, `wake`, `pdf-recipe`, `pdf-book`, `export-json`, `export-picker`, `backup`, `import`, `remove`, `restore`, `shuffle`, `textsize`, `tablet`, `follow`, `menu-add`, `menu-cook`, `menu-card`, `menu-print`, `menu-share`, `stats` |
+| `use` | `f`, `id`, sometimes `mins` / `n` / `v` | a feature is used: `timer`, `step`, `scale`, `pan`, `units-metric`, `view-eff`, `note`, `fav`, `wake`, `pdf-recipe`, `pdf-book`, `export-json`, `export-picker`, `backup`, `import`, `remove`, `restore`, `shuffle`, `textsize`, `tablet`, `follow`, `menu-add`, `menu-cook`, `menu-card`, `menu-print`, `menu-share`, `stats`, `book`, `guide`, `ask-ai`, `book-open`, `book-add`, `book-share` |
 
 *Export activity (JSON)* writes the log with a title for every recipe id, ready to analyse elsewhere.
 

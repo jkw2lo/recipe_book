@@ -321,7 +321,7 @@ html.split:not(.collapsed) #detail .asize { display:none; }   /* the library's c
   .wrap { max-width:none; padding:0; }
   .toolbar, .top .sub, .controls, .back, .foot, .acts, .star, .rm, .dl, .dl-row,
   .danger, .wake, .unquiet, textarea, .saved, #toast-slot, .claimnote, #d-star, #timers, #welcome,
-  #export-panel, #backup-panel, #stats, #menu, #guest, #follow, .qf, .modebtn, .addm { display:none !important; }
+  #export-panel, #backup-panel, #stats, #menu, #guest, #follow, #start, #shelf, .qf, .modebtn, .addm { display:none !important; }
   /* the timer trigger prints as plain text */
   button.tbtn { border:0; background:none; padding:0; color:inherit; }
   h4 { margin:14px 0 6px; }
@@ -846,6 +846,79 @@ html.guesting :is(#timers, .expand) { display:none !important; }
   html.tablet .toast button { min-height:2.75rem; padding:0 .5rem; }
 }
 
+/* ---------- welcome + walkthrough ---------- */
+#start { position:fixed; inset:0; z-index:95; overflow-y:auto; background:var(--bg); padding:1rem 1.375rem 0; }
+#start-body { padding-bottom:3rem; }
+#start > div { max-width:38rem; margin-inline:auto; }
+#start-top { display:flex; justify-content:space-between; min-height:2.75rem; margin-bottom:clamp(0rem, 5vh, 3rem) !important; }
+#start-top .back { margin:0; min-height:2.75rem; }
+html.starting, html.starting body { overflow:hidden; }
+html.starting :is(#timers, .expand) { display:none !important; }
+html.starting .toast { z-index:110; }
+#start h2 { font-size:1.75rem; margin-bottom:.5rem; outline:0; overflow-wrap:anywhere; }
+#start p { color:var(--ink-2); margin:0 0 1rem; }
+#start h4 { margin:1.5rem 0 .625rem; }
+#start :is(.dl, .search) { min-height:2.75rem; font-size:.9375rem; }
+#start .search { width:100%; font-size:1rem; flex:none; }
+#start textarea { font-size:1rem; }
+#start a.dl { text-decoration:none; display:inline-flex; align-items:center; }
+#start .seg button { min-height:2.5rem; padding-inline:1.25rem; font-size:.9375rem; }
+.gs-two { display:grid; grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr)); gap:.75rem; margin-top:1.5rem; }
+.gs-pick { display:block; width:100%; text-align:left; border:1px solid var(--line-2); border-radius:.75rem; background:var(--card);
+  color:var(--ink); font:inherit; padding:1rem 1.125rem; margin-bottom:.625rem; cursor:pointer; }
+.gs-two .gs-pick { padding:1.375rem 1.25rem; margin:0; display:flex; flex-direction:column; justify-content:flex-start; }
+.gs-pick:hover { border-color:var(--accent); }
+.gs-pick:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.gs-pick b { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.125rem .75rem; font-size:1.0625rem; font-weight:600; margin-bottom:.25rem; }
+.gs-pick small { font-size:.8125rem; font-weight:400; color:var(--accent); }
+.gs-pick span { color:var(--ink-2); }
+.gs-steps { list-style:none; counter-reset:st; margin:1.25rem 0; padding:0; }
+.gs-steps > li { counter-increment:st; position:relative; padding:0 0 1.5rem 2.5rem; }
+.gs-steps > li::before { content:counter(st); position:absolute; left:0; top:-.0625rem; width:1.625rem; height:1.625rem; border-radius:50%;
+  background:var(--accent-soft); color:var(--accent); font-size:.8125rem; font-weight:650; display:grid; place-items:center; }
+.gs-steps b { display:block; font-weight:600; margin-bottom:.25rem; }
+#start .gs-steps p { margin-bottom:.5rem; }
+.gs-steps details { margin-top:.5rem; font-size:.875rem; color:var(--ink-2); }
+.gs-steps summary { cursor:pointer; padding:.375rem 0; }
+.gs-say { display:flex; align-items:center; justify-content:space-between; gap:.75rem; border:1px solid var(--line); border-radius:.625rem;
+  background:var(--card); padding:.5rem .5rem .5rem .875rem; margin-top:.375rem; }
+.gs-say code { background:none; color:var(--ink); padding:0; font-size:.875rem; overflow-wrap:anywhere; }
+#start .gs-fine { font-size:.8438rem; color:var(--ink-2); margin-top:1.25rem; }
+.gs-fine .linkish { margin:0; }
+#start .gs-msg { position:sticky; bottom:0; margin:0; padding:.75rem 0; background:var(--bg); color:var(--ink); }   /* in view wherever you've scrolled to */
+#start .gs-msg:empty { display:none; }
+#start .gs-msg.err { color:#a33f22; }
+
+/* ---------- friends' books ---------- */
+#shelf h2 { overflow-wrap:anywhere; }
+#shelf .linkish { margin:0; }
+#shelf .bk-up { padding-left:0; margin-bottom:.375rem; }
+#shelf .stepbox { padding:1rem 1.125rem; margin-top:.875rem; }
+#shelf .stepbox .search { margin:0; }
+.bk-url { display:flex; gap:.5rem; margin-top:.625rem; }
+.bk-url .search { flex:1 1 auto; min-width:0; }
+.bk-field { display:flex; align-items:center; gap:.625rem; font-size:.8438rem; }
+.bk-field span { flex:none; }
+#shelf .bk-field .search { flex:0 1 16rem; min-width:0; }
+.bk-check { display:flex; align-items:center; gap:.5rem; font-size:.8438rem; margin-top:.625rem; }
+#shelf .bk-after { margin:.75rem 0 0; }
+#shelf #bk-shared { height:auto; align-self:center; margin:0; }
+.bk-msg { margin:.625rem 0 0; font-size:.8438rem; }
+.bk-msg:empty { display:none; }
+.bk-msg.err { color:#a33f22; }
+#bk-q { width:100%; }
+.bk-n { margin:.75rem 0 .375rem; font-size:.7813rem; color:var(--ink-3); }
+.bk-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+.bk-list > li { border-bottom:1px solid var(--line); }
+.bk-row { display:flex; align-items:center; gap:.75rem; }
+.bk-t { flex:1 1 auto; min-width:0; min-height:2.75rem; border:0; background:none; font:inherit; color:var(--ink); text-align:left; padding:.625rem 0; cursor:pointer; }
+.bk-t b { display:block; font-weight:600; overflow-wrap:anywhere; }
+.bk-t:hover b { color:var(--accent); }
+.bk-t span { font-size:.7813rem; color:var(--ink-3); }
+.bk-read { padding:.25rem 0 1.25rem; }
+.bk-read .pr-head h2 { display:none; }
+.bk-read .pr-meta { overflow-wrap:anywhere; }
+
 /* ---------- activity ---------- */
 .linkish { border:0; background:none; color:var(--accent); font:inherit; font-size:.8125rem; cursor:pointer;
   margin-top:.875rem; padding:.25rem .375rem; }
@@ -918,8 +991,8 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
     <div class="fbar" id="fbar"></div>
     <div class="grid" id="grid"></div>
     <div class="empty hidden" id="empty"></div>
-    <p class="foot">Add a recipe yourself with the two steps below, or ask in chat —
-      e.g. <code>add taro bun from rasa malaysia</code>.</p>
+    <p class="foot">Paste recipes in from any AI chat, connect Claude or ChatGPT, or ask an AI to work on the book itself.
+      <button class="linkish" id="guide-open" style="margin:0">Show me how to add recipes</button></p>
     <div class="dl-row">
       <button class="dl" id="add-toggle">＋ Add a recipe</button>
       <button class="dl" id="dl-book">⤓ Download whole book (PDF)</button>
@@ -927,6 +1000,8 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
       <button class="dl" id="dl-picker">⤓ Export for meal picker (JSON)</button>
       <button class="dl" id="backup-toggle">⛨ Back up my data</button>
       <button class="dl" id="stats-toggle">📊 My activity</button>
+      <button class="dl" id="shelf-toggle">📚 Friends’ books</button>
+      <button class="dl hidden" id="book-toggle"></button>
     </div>
 
     <section id="add-panel" class="hidden">
@@ -937,6 +1012,7 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
         <input class="search" id="add-src" type="text" autocomplete="off"
                placeholder="https://…  or  &quot;taro bun from rasa malaysia&quot;">
         <div class="dl-row">
+          <button class="dl go hidden" id="add-ask"></button>
           <button class="dl" id="add-copy">Copy prompt</button>
           <button class="dl" id="add-show">Show prompt</button>
           <span class="saved" id="add-msg"></span>
@@ -1001,9 +1077,9 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
     <div class="hello">
       <div class="hello-greet" id="greet">Hello</div>
       <h2><span class="h-emo" aria-hidden="true">🍳</span> What's cooking today? <span class="h-emo" aria-hidden="true">🥕</span></h2>
-      <p>Pick something from the book, or let one of these tempt you.</p>
+      <p id="w-pick"></p>
       <div class="ideas" id="ideas"></div>
-      <div class="hello-acts">
+      <div class="hello-acts" id="w-acts">
         <button class="dl" id="shuffle">↻ Other ideas</button>
         <button class="dl" id="surprise">🎲 Surprise me</button>
       </div>
@@ -1078,6 +1154,12 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
     <div id="m-body"></div>
   </section>
 
+  <!-- other people's recipes, from a file or a web address -->
+  <section id="shelf" class="hidden">
+    <div class="backbar"><button class="back" id="shelf-back"><span class="m-only">← All recipes</span><span class="d-only">✕ Close</span></button></div>
+    <div id="bk-body"></div>
+  </section>
+
   <!-- what you've opened and used, by month / year; all of it stays in this browser -->
   <section id="stats" class="hidden">
     <div class="backbar"><button class="back" id="stats-back"><span class="m-only">← All recipes</span><span class="d-only">✕ Close</span></button></div>
@@ -1125,6 +1207,11 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
     <button class="fw-btn" id="fw-next"></button>
   </div>
 </div>
+<!-- first visit: whose recipes to begin with; after that, how to add your own -->
+<div id="start" class="hidden" role="dialog" aria-modal="true" aria-label="Getting started">
+  <div id="start-top"></div>
+  <div id="start-body"></div>
+</div>
 <div id="toast-slot"></div>
 <div id="timers"></div>
 
@@ -1132,6 +1219,12 @@ button.rk-l:hover { color:var(--accent); text-decoration:underline; }
 "use strict";
 
 /* Recipe data — normalized. Kept separate for readability; inlined into the artifact. */
+
+// Whose selection this is. New visitors choose between starting with it and starting with an
+// empty book. null = these recipes simply are the book, so nobody is asked (`npm run fresh`).
+const OWNER = "Jen";   // shown when someone opens this book from its web address
+const STARTER = { by: OWNER };
+
 const RECIPES = [
 
 /* ============================== 1. MANTOU ============================== */
@@ -4121,12 +4214,125 @@ const RECIPES = [
     "Same snack, two names: imagawayaki around Tokyo, obanyaki around Osaka and Kyoto."
   ]
 }
+,
+/* ============================== PINWHEEL COOKIES ============================== */
+{
+  id: "pinwheelcookies-sallysbaking",
+  title: "Pinwheel Cookies",
+  source: { site: "Sally's Baking Addiction", url: "https://sallysbakingaddiction.com/pinwheel-cookies/", author: "Sally McKenney" },
+  cuisine: "American", tags: ["dessert", "cookies", "baking", "chocolate", "slice-and-bake", "make-ahead", "freezer-friendly"],
+  servings: { base: 28, unit: "cookies", min: 14, max: 56 },
+  time: { active: 59, passive: 230, cook: 25 },
+  claimed: 275,
+  components: [
+    { id: "dough", label: "Base dough" },
+    { id: "choc",  label: "Chocolate half" },
+    { id: "roll",  label: "Shape, chill & roll" },
+    { id: "bake",  label: "Slice & bake" },
+    { id: "dip",   label: "Chocolate dip", optional: true }
+  ],
+  ingredients: [
+    { key: "flour",   comp: "dough", name: "All-purpose flour", us: { qty: 2.67, unit: "cups" }, metric: { qty: 333, unit: "g" }, note: "spooned and levelled; plus more for rolling" },
+    { key: "bpowder", comp: "dough", name: "Baking powder",     us: { qty: 0.75, unit: "tsp" },  metric: { qty: 3, unit: "g" } },
+    { key: "salt",    comp: "dough", name: "Salt",              us: { qty: 0.5, unit: "tsp" },   metric: { qty: 3, unit: "g" } },
+    { key: "butter",  comp: "dough", name: "Unsalted butter",   us: { qty: 1, unit: "cup" },     metric: { qty: 226, unit: "g" }, note: "softened to room temperature" },
+    { key: "sugar",   comp: "dough", name: "Granulated sugar",  us: { qty: 1, unit: "cup" },     metric: { qty: 200, unit: "g" } },
+    { key: "egg",     comp: "dough", name: "Large egg",         us: { qty: 1, unit: "" },        metric: { qty: 1, unit: "" }, note: "room temperature" },
+    { key: "yolk",    comp: "dough", name: "Egg yolk",          us: { qty: 1, unit: "" },        metric: { qty: 1, unit: "" }, note: "room temperature" },
+    { key: "vanilla", comp: "dough", name: "Pure vanilla extract", us: { qty: 1.5, unit: "tsp" }, metric: { qty: 7.5, unit: "ml" } },
+    { key: "cocoa",   comp: "choc",  name: "Cocoa powder", us: { qty: 2, unit: "Tbsp" }, metric: { qty: 10, unit: "g" }, note: "unsweetened, natural or Dutch-process; plus more for rolling, if you like" },
+    { key: "milk",    comp: "choc",  name: "Milk",              us: { qty: 1, unit: "Tbsp" },    metric: { qty: 15, unit: "ml" } },
+    { key: "espresso",comp: "choc",  name: "Espresso powder",   optional: true, us: { qty: 0.5, unit: "tsp" }, metric: { qty: 1, unit: "g" } },
+    { key: "dipchoc", comp: "dip",   name: "Dark chocolate", optional: true, us: { qty: 6, unit: "oz" }, metric: { qty: 170, unit: "g" }, note: "or semi-sweet or white; a baking bar, not chips. Sprinkles too, if you like" }
+  ],
+  steps: [
+    { comp: "dough", text: "Whisk flour, baking powder and salt.",
+      detail: "In a medium bowl, whisk together the flour, baking powder and salt. Set it aside.",
+      uses: ["flour","bpowder","salt"], mins: 3, after: [] },
+    { comp: "dough", text: "Cream butter and sugar 3 min on medium-high.",
+      detail: "With a hand mixer, or a stand mixer and its paddle, beat the butter and sugar on medium-high for about 3 minutes until creamed, scraping the bowl when it needs it.",
+      uses: ["butter","sugar"], mins: 3, after: [] },
+    { comp: "dough", text: "Beat in the egg, yolk and vanilla on high, about 1 min.",
+      detail: "Add the whole egg, the extra yolk and the vanilla. Beat on high for about 1 minute, scrape down the bowl, and beat briefly again if it isn't even.",
+      uses: ["egg","yolk","vanilla"], mins: 2 },
+    { comp: "dough", text: "Mix in the dry ingredients on low.",
+      detail: "Add the flour mixture and mix on low just until it comes together. The dough will be thick and sticky.",
+      uses: [], mins: 3, after: [3, 1] },
+    { comp: "dough", text: "Take the dough out and divide it in half.",
+      detail: "Turn the dough out of the bowl (no need to wash it) and split it in two. The whole batch weighs 800–900 g, so each half is a bit over 400 g.",
+      tip: "If the halves aren't quite even, use the smaller one for the chocolate.",
+      uses: [], mins: 2 },
+
+    { comp: "choc", text: "Beat cocoa, milk and espresso powder into one half on low.",
+      detail: "Put one half back in the mixing bowl with the cocoa, the milk and the espresso powder, if using. Beat on low until it's evenly brown.",
+      uses: ["cocoa","milk","espresso"], mins: 2 },
+
+    { comp: "roll", text: "Shape each dough into a 4×5 in block, 1 in thick; wrap.",
+      detail: "On a lightly floured surface with floured hands, pat each dough into a rectangular block about 4×5 inches (10×13 cm) and 1 inch (2.5 cm) thick. Wrap both.",
+      tip: "Both are sticky, the chocolate more so. Dust that one with cocoa instead of flour and it won't show.",
+      uses: [], mins: 8 },
+    { comp: "roll", text: "Chill both blocks 60–90 min.",
+      detail: "Refrigerate for 60–90 minutes: long enough to be less sticky, short enough that the dough still bends.",
+      tip: "Don't go past 90 minutes, or it cracks when you roll it up. If you do, let it stand at room temperature 15–30 minutes first.",
+      uses: [], mins: 75, passive: true },
+    { comp: "roll", text: "Roll the vanilla dough to 8×14 in on floured parchment; put it back in the fridge.",
+      detail: "Leave the chocolate dough in the fridge. On lightly floured parchment, roll the vanilla dough into an 8×14-inch (20×36 cm) rectangle, turning it over now and then so it doesn't stick, and square up the sides with your hands. Lift it on its parchment into the fridge.",
+      tip: "Roll on parchment, not the counter, or you won't be able to lift it. A silicone mat or some tape underneath stops it sliding.",
+      uses: [], mins: 10 },
+    { comp: "roll", text: "Roll the chocolate dough to the same size, or slightly smaller.",
+      detail: "Dust a second sheet of parchment and the rolling pin with flour or cocoa, and roll the chocolate dough to 8×14 inches (20×36 cm) or a touch under.",
+      uses: [], mins: 10 },
+    { comp: "roll", text: "Lay the chocolate on the vanilla; pat out any air bubbles and trim the edges.",
+      detail: "Peel the chocolate dough off its parchment and line it up on top of the vanilla. Pat it down gently to press out trapped air, patch any tears, and straighten the edges with a pizza cutter or knife.",
+      tip: "Air bubbles, or too much flour between the layers, are what make the swirls come apart in the oven. Keep the vanilla on the outside: cookies with chocolate outside spread more.",
+      uses: [], mins: 4 },
+    { comp: "roll", text: "From a long side, roll up tightly into a log. Cut it in half.",
+      detail: "Starting at a long side, roll the two doughs up together slowly and as tightly as you can, using the parchment to help. Pinch the first turn together to get it going and patch cracks with your fingers. Cut the log into two 7-inch (18 cm) pieces.",
+      uses: [], mins: 6 },
+    { comp: "roll", text: "Wrap the logs and chill 2 hr, or up to 4 days.",
+      detail: "Wrap each log and refrigerate for at least 2 hours and up to 4 days.",
+      tip: "Don't cut this one short. Cold dough is what keeps the cookies from spreading.",
+      uses: [], mins: 120, passive: true },
+
+    { comp: "bake", text: "Heat oven to 350°F / 177°C; line 2 baking sheets.",
+      detail: "Preheat the oven to 350°F (177°C) and line two baking sheets with parchment or silicone mats.",
+      uses: [], mins: 10 },
+    { comp: "bake", text: "Slice each log into 14 cookies, ½ in thick; space them 2 in apart.",
+      detail: "With a sharp knife, cut each log into 14 slices about ½ inch (1.3 cm) thick. Nudge any squashed ones back to round and set them about 2 inches (5 cm) apart, because they spread a lot.",
+      tip: "If the slices have gone soft, chill them on the sheet for 10 minutes before baking.",
+      uses: [], mins: 6, after: [13] },
+    { comp: "bake", text: "Bake 14–15 min until the edges just start to brown.",
+      detail: "Bake for 14–15 minutes, until very lightly browned around the edges.",
+      uses: [], mins: 15, after: [14, 15] },
+    { comp: "bake", text: "Cool 5 min on the sheet.",
+      detail: "Leave the cookies on the baking sheet for 5 minutes to firm up.",
+      uses: [], mins: 5, passive: true },
+    { comp: "bake", text: "Cool completely on a rack.",
+      detail: "Move the cookies to a wire rack and let them cool all the way, about 30 minutes.",
+      uses: [], mins: 30, passive: true },
+
+    { comp: "dip", text: "Chop and melt the chocolate; half-dip the cooled cookies. Add sprinkles.",
+      detail: "Chop the chocolate and melt it in a double boiler, or in the microwave, stirring every 20 seconds until smooth. Dip half of each cooled cookie, scatter on sprinkles if you like, and leave until the chocolate sets, at room temperature or in the fridge.",
+      tip: "Use a baking bar. Chips have stabilisers that keep them from melting smooth.",
+      uses: ["dipchoc"], mins: 10 }
+  ],
+  notes: [
+    "The site's 4 hr 35 min includes the chilling, so it's close. Counting the cooling and a realistic pace for the rolling, plan on a bit over 5 hours, about 1 hour of it hands-on. The optional dip is extra.",
+    "Two chills with different rules: the first has a ceiling (90 minutes, so the dough still bends), the second only a floor (2 hours).",
+    "Easy to split over two days: make the logs, keep them in the fridge up to 4 days, then slice and bake. The logs also freeze for 3 months; thaw them overnight in the fridge.",
+    "No chocolate? Tint half the dough with a few drops of gel colouring instead, and beat ½ tsp of peppermint or coconut extract into that half if you want it flavoured.",
+    "For a sparkly edge, roll the chilled logs in about ½ cup (100 g) of sprinkles or coarse sugar before slicing. Brush them with a little water if it won't stick.",
+    "Keeps a week, covered, at room temperature; move dipped ones to the fridge after a few days. Baked cookies freeze for 3 months."
+  ]
+}
 ];
 
 
 /* ---------------- storage ---------------- */
 const LS = "recipebook.v2";
 let store = { units:"us", mode:"full", sort:"name", textSize:1, split:0.5, collapsed:false, hideHello:false, tablet:null, favs:[], hidden:[], servings:{}, pans:{}, mynotes:{}, done:{}, timers:[], custom:[], menus:[], menuId:null, menuView:null, log:[] };
+let isNew = false;   // nothing saved in this browser yet. If storage is blocked we can't tell, so don't ask every time.
+try { isNew = localStorage.getItem(LS) === null; } catch (e) {}
 try { Object.assign(store, JSON.parse(localStorage.getItem(LS) || "{}")); } catch(e) { console.warn("prefs read failed", e); }
 const save = () => {
   try { localStorage.setItem(LS, JSON.stringify(store)); } catch(e) { console.warn("prefs write failed", e); }
@@ -4507,7 +4713,7 @@ function renderLibrary() {
           (raw && filtered ? " with these filters" : filtered ? "these filters" : "") + ".</p>" +
           (filtered ? '<p><button class="restore" data-qclear="1">Clear filters</button></p>' : "")
       : filter === "fav" ? "<p>No favorites yet — tap ★ on a recipe.</p>"
-      : "<p>Your book is empty.</p><p>Ask in chat: <code>add pork katsu from justonecookbook</code></p>";
+      : '<p>Your book is empty.</p><p><button class="dl go" data-guide="1">Add your first recipe</button></p>';
   } else e.classList.add("hidden");
 }
 
@@ -4554,7 +4760,7 @@ function renderDetail() {
   $("d-by").innerHTML = esc(r.cuisine) + " · " +
     (webUrl(r.source.url) ? '<a href="'+esc(webUrl(r.source.url))+'" target="_blank" rel="noopener">'+esc(r.source.site)+"</a>"
                   : esc(r.source.site)) +
-    (r.source.author ? " · "+esc(r.source.author) : "");
+    (r.source.author ? " · "+esc(r.source.author) : "") + (r.via ? " · from " + esc(r.via) : "");
   $("d-star").classList.toggle("on", store.favs.includes(r.id));
 
   const total = totalOf(r);
@@ -4649,7 +4855,7 @@ function openRecipe(id, via) {
   current = RECIPES.find(r=>r.id===id); if (!current) return;
   trackOpen(id, via || "list");
   $("library").classList.add("hidden"); $("detail").classList.remove("hidden");
-  showWelcome(false); $("stats").classList.add("hidden"); $("menu").classList.add("hidden");
+  showWelcome(false); ["stats", "menu", "shelf"].forEach(x => $(x).classList.add("hidden"));
   $("back").querySelector(".m-only").textContent = fromMenu ? "← Back to the menu" : "← All recipes";
   renderDetail(); renderLibrary(); syncMenuButtons();
   window.scrollTo(0,0); $("side").scrollTop = 0;
@@ -4681,7 +4887,8 @@ function renderWelcome() {
   while (picks.length < 4 && pool.length) picks.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
   $("ideas").innerHTML = picks.map(r =>
     '<button class="idea" data-open="'+esc(r.id)+'" title="'+esc(r.title)+'"><b>'+esc(r.title)+"</b><small>"+fmtMins(totalOf(r))+"</small></button>").join("");
-  $("surprise").disabled = $("shuffle").disabled = !live.length;
+  $("w-pick").textContent = live.length ? "Pick something from the book, or let one of these tempt you." : "Your book is empty. Add your first recipe below, and ideas will show up here.";
+  $("ideas").classList.toggle("hidden", !live.length); $("w-acts").classList.toggle("hidden", !live.length);
 
   const now = new Date(), opens = (store.log || []).filter(x => x.e === "open");
   const reviewYear = now.getMonth() === 11 ? now.getFullYear() : now.getMonth() === 0 && now.getDate() <= 15 ? now.getFullYear() - 1 : null;
@@ -4891,6 +5098,8 @@ function refreshPrompt() { $("add-prompt").value = buildPrompt($("add-src").valu
 // Only ever link to a web page: a pasted recipe could carry a javascript: address.
 const webUrl = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
 
+const slugOf = raw => String(raw.id || raw.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "recipe";
+
 /* Validate and normalise an incoming recipe. Returns {ok, recipe} or {ok:false, why}. */
 function normaliseImported(raw) {
   const why = [];
@@ -4912,7 +5121,7 @@ function normaliseImported(raw) {
       key: String(i.key || ("i" + n)), comp: i.comp || undefined,
       name: String(i.name || "Ingredient " + (n + 1)),
       us: side(i.us || i.metric), metric: side(i.metric || i.us),
-      note: i.note || undefined,
+      note: i.note ? String(i.note) : undefined,
       optional: i.optional === true || undefined,
       scalable: i.scalable === false ? false : undefined
     };
@@ -4923,10 +5132,11 @@ function normaliseImported(raw) {
     comp: s.comp || undefined,
     text: String(s.text || s.detail || "").slice(0, 300),
     detail: String(s.detail || s.text || ""),
-    tip: s.tip || undefined,
+    tip: s.tip ? String(s.tip) : undefined,
     uses: Array.isArray(s.uses) ? s.uses.filter(k => keys.has(k)) : [],
     mins: num(s.mins, 0) || undefined,
     passive: s.passive === true || undefined,
+    countsServings: s.countsServings === true || undefined,
     free: typeof s.free === "number" && s.free >= 0 ? s.free : undefined,
     rounds: num(s.rounds, 0) > 1 ? num(s.rounds, 0) : undefined,
     ahead: typeof s.ahead === "boolean" ? s.ahead : undefined,
@@ -4943,15 +5153,19 @@ function normaliseImported(raw) {
   referenced.forEach(id => { if (!comps.some(c => c.id === id)) comps.push({ id, label:id }); });
   if (!comps.length) { ings.forEach(i => delete i.comp); steps.forEach(s => delete s.comp); }
 
-  const slug = String(raw.id || raw.title).toLowerCase().replace(/[^a-z0-9]+/g, "-")
-                 .replace(/^-|-$/g, "").slice(0, 48) || "recipe";
+  const sizes = (Array.isArray(raw.sizes) ? raw.sizes : []).filter(z => z && num(z.factor, 0) > 0)
+    .map((z, n) => ({ id: String(z.id || "size" + n), label: String(z.label || z.id || "Size " + (n + 1)), factor: z.factor, note: z.note ? String(z.note) : undefined }));
+
+  // A starter recipe you picked out of the selection keeps its id, so bringing the rest in doesn't double it.
+  const slug = slugOf(raw), url = webUrl(raw.source && raw.source.url);
+  const taken = id => RECIPES.some(r => r.id === id) || STARTERS.some(r => r.id === id && !(r.title === raw.title && r.source.url === url));
   let id = slug, n = 2;
-  while (RECIPES.some(r => r.id === id)) id = slug + "-" + n++;
+  while (taken(id)) id = slug + "-" + n++;
 
   return { ok:true, recipe: {
     id, title: String(raw.title),
     source: { site: String((raw.source && raw.source.site) || "Imported"),
-              url: webUrl(raw.source && raw.source.url),
+              url,
               author: String((raw.source && raw.source.author) || "") },
     cuisine: String(raw.cuisine || "Other"),
     tags: Array.isArray(raw.tags) ? raw.tags.map(String) : [],
@@ -4960,9 +5174,11 @@ function normaliseImported(raw) {
                 max: num(sv.max, base * 3) },
     time: { active: num(t.active, 0), passive: num(t.passive, 0), cook: num(t.cook, 0) },
     claimed: typeof raw.claimed === "number" ? raw.claimed : undefined,
+    sizes: sizes.length ? sizes : undefined,
     components: comps.length ? comps : undefined,
     ingredients: ings, steps,
     notes: Array.isArray(raw.notes) ? raw.notes.map(String) : [],
+    via: typeof raw.via === "string" && raw.via ? raw.via.slice(0, 60) : undefined,   // whose book it came from
     imported: true
   }};
 }
@@ -4978,14 +5194,14 @@ function importRecipes(text) {
     catch (e2) { return { added:0, why:"That isn't valid JSON — " + e2.message }; }
   }
   const list = Array.isArray(data) ? data : (Array.isArray(data.recipes) ? data.recipes : [data]);
-  const added = [], failed = [];
+  const added = [], failed = [], ids = [], wasEmpty = !RECIPES.some(r => !isGone(r.id));
   list.forEach(raw => {
     const res = normaliseImported(raw);
-    if (res.ok) { RECIPES.push(res.recipe); store.custom.push(res.recipe); added.push(res.recipe.title); }
+    if (res.ok) { RECIPES.push(res.recipe); store.custom.push(res.recipe); added.push(res.recipe.title); ids.push(res.recipe.id); }
     else failed.push(res.why);
   });
-  if (added.length) { save(); renderLibrary(); }
-  return { added: added.length, titles: added, why: failed.join(" ") };
+  if (added.length) { save(); renderLibrary(); if (wasEmpty) renderWelcome(); }
+  return { added: added.length, titles: added, ids, why: failed.join(" ") };
 }
 
 /* ---------------- timers ----------------
@@ -5113,7 +5329,7 @@ function printableRecipe(r) {
     (r.source.author ? " · " + esc(r.source.author) : "") + " · " + esc(r.source.url) + "</div></div>" +
     '<div class="pr-times"><b>' + fmtMins(r.time.active) + "</b> hands-on · <b>" +
     fmtMins(r.time.passive) + "</b> waiting · <b>" + fmtMins(r.time.cook) + "</b> cooking · <b>" +
-    fmtMins(total) + "</b> total · makes " + servings + " " + r.servings.unit +
+    fmtMins(total) + "</b> total · makes " + servings + " " + esc(r.servings.unit) +
     (pan ? " (" + esc(pan.label) + ")" : "") +
     " · " + (units === "metric" ? "metric" : "US") + "</div>" +
     "<h4>Ingredients</h4>" + ings + "<h4>Method</h4>" + steps +
@@ -5213,6 +5429,7 @@ document.addEventListener("keydown", e => {
   if (!isDesk() && current) closeRecipe();   // on a phone the list is a different screen
   if (!isDesk() && !$("stats").classList.contains("hidden")) closeStats();
   if (!isDesk() && menuOpen()) closeMenu();
+  if (!isDesk() && shelfOpen()) closeShelf();
   setCollapsed(false); showSearch(true);
   $("q").focus(); $("q").select();
 });
@@ -5333,7 +5550,7 @@ const CANON = {
   'narutomaki slices':'narutomaki','udon noodles':'udon_noodles','lemon wedges':'lemon',
   'chicken thigh':'chicken_thigh','egg white':'eggs','shaoxing wine':'shaoxing_wine',
   'five spice powder':'five_spice','coarse sweet potato flour':'sweet_potato_flour','basil':'basil',
-  'egg yolks':'eggs','egg whites':'eggs','granulated sugar':'sugar','matcha':'matcha',
+  'egg yolks':'eggs','egg yolk':'eggs','egg whites':'eggs','granulated sugar':'sugar','matcha':'matcha',
   "confectioners sugar":'powdered_sugar','powdered sugar':'powdered_sugar',
   'white chocolate baking chips':'white_chocolate','cake flour':'cake_flour',
   'cream of tartar':'cream_of_tartar','heavy whipping cream':'heavy_cream',
@@ -5597,7 +5814,7 @@ $("export-copy").addEventListener("click", async () => {
    Timers are deliberately left out. A countdown restored next week would come
    back already expired; it's session state, not data worth keeping.            */
 const BACKUP_KIND = "recipebook-backup";
-const BACKUP_FIELDS = ["units","mode","sort","favs","hidden","servings","pans","mynotes","done","custom","menus","log","quiet"];
+const BACKUP_FIELDS = ["units","mode","sort","favs","hidden","servings","pans","mynotes","done","custom","menus","log","quiet","book"];
 
 function backupPayload() {
   const data = {};
@@ -5696,7 +5913,9 @@ function restoreFrom(text) {
   if (typeof src.mode  === "string") store.mode  = src.mode;
   if (typeof src.sort  === "string" && SORTS[src.sort]) { store.sort = src.sort; $("sort").value = src.sort; }
 
-  save(); renderLibrary(); refreshBackup(); syncMenuButtons();
+  if (STARTER && (src.book === "fresh" || src.book === "starter")) { store.book = src.book; applyBook(); }
+
+  save(); refreshBook(); refreshBackup();
 
   const parts = [];
   if (changed.recipes)  parts.push(plural(changed.recipes,  "recipe", "recipes"));
@@ -5767,7 +5986,7 @@ function periodRange(span, y, m) {
   if (span === "year")  return { from: new Date(y, 0, 1).getTime(), to: new Date(y + 1, 0, 1).getTime(), label: String(y) };
   return { from: -Infinity, to: Infinity, label: "All time" };
 }
-const recipeTitle = id => { const r = RECIPES.find(x => x.id === id); return r ? r.title : id + " (no longer in the book)"; };
+const recipeTitle = id => { const r = RECIPES.concat(STARTERS).find(x => x.id === id); return r ? r.title : id + " (no longer in the book)"; };
 const dayKey = t => { const d = new Date(t); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); };
 function tally(items, keyOf) {
   const m = new Map();
@@ -5952,7 +6171,7 @@ function chipsFor(ids, limit) {
 function openStats(opts) {
   if (current) { current = null; setWake(false); $("detail").classList.add("hidden"); }
   if (opts && opts.span) { stSpan = opts.span; if (opts.y != null) stY = opts.y; if (opts.m != null) stM = opts.m; }
-  showWelcome(false); $("library").classList.add("hidden"); $("menu").classList.add("hidden");
+  showWelcome(false); ["library", "menu", "shelf"].forEach(x => $(x).classList.add("hidden"));
   $("stats").classList.remove("hidden");
   use("stats");
   renderStats(); renderLibrary();
@@ -6456,7 +6675,7 @@ function openMenu(tab) {
   if (current) { current = null; $("detail").classList.add("hidden"); }
   if (tab) menuTab = tab;
   theMenu();
-  showWelcome(false); $("library").classList.add("hidden"); $("stats").classList.add("hidden");
+  showWelcome(false); ["library", "stats", "shelf"].forEach(x => $(x).classList.add("hidden"));
   $("menu").classList.remove("hidden");
   renderMenu(); renderLibrary(); syncMenuButtons();
   window.scrollTo(0, 0); $("side").scrollTop = 0;
@@ -6972,9 +7191,11 @@ function unpackCard(s) {
   } catch (e) { console.warn("menu link unreadable", e); return null; }
 }
 const menuLink = m => location.href.split("#")[0] + "#menu=" + packCard(cardData(m));
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) { console.warn("copy failed", e); return false; }
+}
 async function copyList(text) {
-  let ok = false;
-  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { console.warn("copy failed", e); }
+  const ok = await copyText(text);
   const msg = $("m-copied");
   if (msg) msg.textContent = !text ? "Nothing left to copy." : ok ? "Copied." : "Couldn’t copy here.";
 }
@@ -6999,6 +7220,7 @@ function closeGuest() {
   $("guest").classList.add("hidden"); $("guest").innerHTML = "";
   document.documentElement.classList.remove("guesting");
   if (location.hash.startsWith("#menu=")) history.replaceState(null, "", location.href.split("#")[0]);
+  greetNewcomer();
 }
 function guestFromLink() {
   if (!location.hash.startsWith("#menu=")) return;
@@ -7586,11 +7808,543 @@ $("d-mynotes").addEventListener("input", e => {
   }, 500);
 });
 
+/* ---------------- whose recipes, and how to add your own ----------------
+   STARTER (top of recipe-data.js) says the built-in recipes are someone's selection
+   to start from. A new visitor picks: begin with them, or with an empty book.
+   store.book is "starter" or "fresh"; fresh takes them out of RECIPES altogether, so
+   counts, search, exports and activity all follow without knowing about it.
+   STARTER = null (a copy of the project made with `npm run fresh`) means the
+   built-in recipes are simply the book, and there's nothing to ask. */
+const STARTERS = STARTER ? RECIPES.slice() : [];
+const starterName = STARTER ? STARTER.by + "’s" : "";
+function applyBook() {
+  const own = RECIPES.filter(r => !STARTERS.includes(r));
+  const base = store.book === "fresh" ? [] : STARTERS.filter(s => !own.some(o => o.id === s.id));
+  RECIPES.splice(0, RECIPES.length, ...base, ...own);
+}
+function setBook(v) {
+  store.book = v; applyBook(); save();
+  filter = "all"; qf = { cuisine:null, cat:null }; syncFilterButtons();
+  if (current && !RECIPES.includes(current)) { fromMenu = false; closeRecipe(); }
+  refreshBook();
+}
+// Everything on screen that depends on which recipes are in the book.
+function refreshBook() {
+  renderLibrary(); renderWelcome(); syncMenuButtons(); syncBookButton();
+  if (menuOpen()) renderMenu();
+  if (!$("stats").classList.contains("hidden")) renderStats();
+  if (shelfOpen()) renderShelf();
+}
+function syncBookButton() {
+  const b = $("book-toggle");
+  b.classList.toggle("hidden", !STARTERS.length);
+  b.textContent = store.book === "fresh" ? "＋ Bring in " + starterName + " recipes" : "Start fresh (hide " + starterName + " recipes)";
+}
+$("book-toggle").addEventListener("click", () => {
+  const was = store.book, fresh = was !== "fresh";
+  setBook(fresh ? "fresh" : "starter"); use("book", { v: store.book });
+  if (fresh && !RECIPES.length) { openStart("how"); return; }
+  toast(fresh ? "Hid " + starterName + " recipes. Yours are still here." : starterName + " recipes are in your book.", "Undo", () => setBook(was));
+});
+
+/* ---- your own AI key ----
+   Kept under its own localStorage key, NOT in `store`: everything in there can end up
+   in a backup file or an export, and a key must never. It's only ever sent to the
+   company it belongs to. */
+const AI_LS = "recipebook.ai";
+const AI = {
+  claude: { name: "Claude", maker: "Anthropic", model: "claude-opus-5-6", keys: "https://platform.claude.com/settings/keys", hint: "sk-ant-…" },
+  openai: { name: "ChatGPT", maker: "OpenAI", model: "gpt-6.2-sol", keys: "https://platform.openai.com/api-keys", hint: "sk-…" }
+};
+let ai = null, asking = null;
+try { ai = JSON.parse(localStorage.getItem(AI_LS) || "null"); } catch (e) { console.warn("AI key read failed", e); }
+if (!ai || !AI[ai.who] || !ai.key) ai = null;
+function setAI(v) {
+  ai = v;
+  try { v ? localStorage.setItem(AI_LS, JSON.stringify(v)) : localStorage.removeItem(AI_LS); }
+  catch (e) { console.warn("AI key write failed", e); }
+  syncAskButton();
+}
+function syncAskButton() {
+  $("add-ask").classList.toggle("hidden", !ai);
+  $("add-ask").textContent = asking ? "Cancel" : "✨ Add it for me";
+}
+async function aiPost(url, headers, body) {
+  let res;
+  try { res = await fetch(url, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body), signal: asking.signal }); }
+  catch (e) {
+    if (e && e.name === "AbortError") throw new Error("Cancelled.");
+    throw new Error("Couldn’t reach " + AI[ai.who].maker + ". Check your connection and try again.");
+  }
+  const data = await res.json().catch(() => null);
+  if (res.ok && data) return data;
+  const said = data && data.error && data.error.message ? " " + AI[ai.who].maker + " says: " + data.error.message : "";
+  throw new Error((res.status === 401 ? "That API key wasn’t accepted." :
+    res.status === 429 ? "Out of credit, or too many requests at once." :
+    "That didn’t work (error " + res.status + ").") + said);
+}
+/* Both look the recipe up themselves with their maker's web tools: this page can't read
+   other sites. Each returns the text of the final answer. */
+const askWith = {
+  async claude(prompt) {
+    const messages = [{ role: "user", content: prompt }];
+    for (let turn = 0; turn < 6; turn++) {
+      const d = await aiPost("https://api.anthropic.com/v1/messages",
+        { "x-api-key": ai.key, "anthropic-version": "2026-10-21", "anthropic-dangerous-direct-browser-access": "true" },
+        { model: ai.model, max_tokens: 16000, output_config: { effort: "medium" }, messages, tools: [
+          { type: "web_search_20260318", name: "web_search", max_uses: 3, allowed_callers: ["direct"] },
+          { type: "web_fetch_20260318", name: "web_fetch", max_uses: 4, max_content_tokens: 50000, allowed_callers: ["direct"] }] });
+      if (d.stop_reason === "pause_turn") { messages.push({ role: "assistant", content: d.content }); continue; }
+      if (d.stop_reason === "refusal") throw new Error("Claude declined that one. Try another link.");
+      if (d.stop_reason === "max_tokens") throw new Error("That recipe was too long to finish.");
+      const from = d.content.map(b => b.type.endsWith("_tool_result")).lastIndexOf(true) + 1;   // skip "I'll look that up"
+      return d.content.slice(from).filter(b => b.type === "text").map(b => b.text).join("");
+    }
+    throw new Error("Claude took too long over that one. Try again.");
+  },
+  async openai(prompt) {
+    const d = await aiPost("https://api.openai.com/v1/responses", { authorization: "Bearer " + ai.key },
+      { model: ai.model, tools: [{ type: "web_search" }], input: prompt });
+    if (d.status === "incomplete") throw new Error("That recipe was too long to finish.");
+    const parts = (d.output || []).filter(x => x.type === "message").slice(-1).flatMap(x => x.content || []);
+    if (parts.some(p => p.type === "refusal")) throw new Error("ChatGPT declined that one. Try another link.");
+    return parts.filter(p => p.type === "output_text").map(p => p.text).join("");
+  }
+};
+// Look up `src` and add it to the book. Throws an Error whose message can be shown as is.
+async function askForRecipe(src) {
+  asking = new AbortController(); syncAskButton();
+  try {
+    const text = await askWith[ai.who](buildPrompt(src) +
+      "\n\nRead the recipe on the web first; if SOURCE isn't a link, search for it. If you can't read the actual page," +
+      ' don\'t fill the gaps from memory: return {"error": "one plain sentence saying why"} instead.');
+    let err;
+    try { err = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)).error; } catch (e) { /* importRecipes explains bad JSON */ }
+    if (err) throw new Error(String(err));
+    const res = importRecipes(text);
+    if (!res.added) throw new Error("The answer wasn’t a usable recipe. Try again. " + (res.why || ""));
+    use("ask-ai", { v: ai.who });
+    return res;
+  } finally { asking = null; syncAskButton(); }
+}
+$("add-ask").addEventListener("click", async () => {
+  if (asking) { asking.abort(); return; }
+  const src = $("add-src").value.trim(), msg = $("add-msg");
+  const say = (t, c) => { msg.textContent = t; msg.className = "saved " + (c || ""); };
+  if (!src) { say("Paste a link or name a dish first.", "err"); $("add-src").focus(); return; }
+  say("Reading the recipe. This can take a minute or two…");
+  try {
+    const res = await askForRecipe(src);
+    say("Added " + res.titles.join(", ") + ". Check the amounts against the original.", "ok");
+    $("add-src").value = ""; refreshPrompt(); toast("Added " + res.titles.join(", "));
+  } catch (e) { say(e.message, "err"); }
+});
+
+/* ---- the welcome and the walkthrough: one full-screen panel, one screen at a time ---- */
+const REPO = "https://github.com/jkw2lo/recipe_book";
+let start = null;   // { at, who, src, added } while it's open
+const out = (url, label) => '<a class="dl" href="' + url + '" target="_blank" rel="noopener">' + label + " ↗</a>";
+const say = text => '<div class="gs-say"><code>' + esc(text) + '</code><button class="dl" data-copy="' + esc(text) + '">Copy</button></div>';
+const choice = (go, title, text, tag) => '<button class="gs-pick" data-go="' + go + '"><b>' + title + (tag ? " <small>" + tag + "</small>" : "") + "</b><span>" + text + "</span></button>";
+const START = {
+  welcome: () => {
+    const cuisines = [...new Set(STARTERS.map(r => r.cuisine))].length;
+    return "<h2>Welcome to your recipe book</h2><p>How would you like to begin? You can change your mind later.</p>" +
+      '<div class="gs-two">' +
+      choice("starter", "Start with " + esc(starterName) + " selection", STARTERS.length + " recipes from " + cuisines + " cuisines, ready to cook. Add your own as you go.") +
+      choice("fresh", "Start fresh", "An empty book for your own recipes. We’ll show you how to add the first one.") + "</div>";
+  },
+  how: () => "<h2>How do you want to add recipes?</h2><p>An AI reads the recipe and turns it into the format this book uses. Pick how you’d like to work with it.</p>" +
+    choice("paste", "Copy and paste", "Copy a prompt into Claude, ChatGPT or any AI chat, then paste its answer back here.", "Nothing to set up") +
+    "<h4>Or connect Claude or ChatGPT</h4>" +
+    choice("key", "Add an API key", "Type a dish or paste a link, and the book does the rest. You pay the AI company for what you use.", ai ? "✓ " + AI[ai.who].name + " connected" : "Easiest day to day") +
+    choice("agent", "Ask an AI that works on the project", "Get your own copy of this book and tell Claude Code or Codex “add pork katsu from justonecookbook”.", "For your own website") +
+    "<h4>Or start from someone else’s</h4>" +
+    choice("shelf", "Open a friend’s book", "Read their recipes and add the ones you like. " + (STARTER && store.book === "fresh" ? esc(starterName) + " selection is in there too." : "From a file or a web address.")),
+  paste: () => "<h2>Copy and paste</h2><ol class=\"gs-steps\">" +
+    '<li><b>Which recipe?</b><input class="search" id="gs-src" type="text" autocomplete="off" placeholder="Paste a link, or name a dish" aria-label="Recipe link or dish name" value="' + esc(start.src || "") + '"></li>' +
+    '<li><b>Copy the prompt into an AI chat</b><p>Paste it as your message and send it.</p><div class="dl-row"><button class="dl go" data-do="prompt">Copy prompt</button>' +
+      out("https://claude.ai/new", "Open Claude") + out("https://chatgpt.com/", "Open ChatGPT") + '</div><textarea id="gs-prompt" class="hidden" readonly rows="6" aria-label="The prompt"></textarea></li>' +
+    '<li><b>Paste its answer here</b><p>It’s a block of code starting with <code>{</code>. Copy all of it.</p><textarea id="gs-json" rows="5" aria-label="The AI’s answer"></textarea>' +
+      '<div class="dl-row"><button class="dl go" data-do="import">Add to my book</button></div></li></ol>',
+  key: () => {
+    if (ai) return "<h2>Add a recipe with " + AI[ai.who].name + '</h2><p>Paste a link or name a dish. It usually takes a minute or two.</p>' +
+      '<input class="search" id="gs-src" type="text" autocomplete="off" aria-label="Recipe link or dish name" placeholder="https://…  or  taro bun from rasa malaysia" value="' + esc(start.src || "") + '">' +
+      '<div class="dl-row"><button class="dl go" data-do="ask">' + (asking ? "Cancel" : "Add it for me") + "</button></div>" +
+      '<p class="gs-fine">Using ' + esc(ai.model) + ', with a key ending ' + esc(ai.key.slice(-4)) + '. From now on this is also under “Add a recipe”. <button class="linkish" data-do="forget">Remove the key</button></p>';
+    const a = AI[start.who];
+    return "<h2>Add an API key</h2>" +
+      '<div class="seg" role="group" aria-label="Which AI">' + Object.keys(AI).map(k => '<button data-who="' + k + '" aria-pressed="' + (k === start.who) + '">' + AI[k].name + "</button>").join("") + "</div>" +
+      '<ol class="gs-steps"><li><b>Create a key at ' + a.maker + "</b><p>Sign in, add a little credit, and create a key. It’s billed separately from a " + a.name + " subscription. Set a monthly spending limit while you’re there.</p>" +
+        '<div class="dl-row">' + out(a.keys, "Get a key from " + a.maker) + "</div></li>" +
+      '<li><b>Paste it here</b><input class="search" id="gs-key" type="password" autocomplete="off" spellcheck="false" aria-label="API key" placeholder="' + a.hint + '">' +
+        '<details><summary>Use a different model</summary><input class="search" id="gs-model" type="text" autocomplete="off" spellcheck="false" aria-label="Model" value="' + a.model + '"></details>' +
+        '<div class="dl-row"><button class="dl go" data-do="savekey">Save key</button></div></li></ol>' +
+      '<p class="gs-fine">The key is saved in this browser and sent only to ' + a.maker + ". It’s left out of backups and exports. Don’t save one on a computer you share.</p>";
+  },
+  agent: () => "<h2>Ask an AI that works on the project</h2><p>This makes a separate book that’s all yours, with recipes saved in its files instead of this browser.</p>" +
+    '<ol class="gs-steps"><li><b>Get your own copy</b><p>Fork it on GitHub if you want it online, or just download it.</p><div class="dl-row">' + out(REPO + "/fork", "Fork on GitHub") + out(REPO + "/archive/refs/heads/main.zip", "Download") + "</div></li>" +
+    "<li><b>Open the folder in Claude Code or Codex</b><p>These can edit files on your computer. Codex is ChatGPT’s version. An ordinary chat window can’t do this.</p><div class=\"dl-row\">" + out("https://claude.com/product/claude-code", "Get Claude Code") + out("https://openai.com/codex/", "Get Codex") + "</div></li>" +
+    (STARTER ? "<li><b>Empty it</b><p>Skip this to keep " + esc(starterName) + " recipes.</p>" + say("Run npm run fresh so this recipe book starts empty, then open index.html") + "</li>" : "") +
+    "<li><b>Ask for recipes</b><p>A name and a site is enough, or paste a link.</p>" + say("Add pork katsu from justonecookbook") + "</li>" +
+    "<li><b>Put it online, if you like</b>" + say("Publish this recipe book with GitHub Pages") + "</li></ol>" +
+    '<p class="gs-fine">Already added recipes here? Use “Back up my data” in this book, then “Restore” in the new one.</p>',
+  done: () => "<h2>" + esc(start.added.titles.join(", ")) + (start.added.added > 1 ? " are" : " is") + " in your book</h2>" +
+    "<p>Check the amounts against the original before you cook: AI can misread a recipe.</p>" +
+    '<div class="dl-row"><button class="dl go" data-do="open">Open the recipe</button><button class="dl" data-go="' + start.via + '">Add another</button><button class="dl" data-do="close">Go to my book</button></div>' +
+    '<p class="gs-fine">Recipes you add are saved in this browser only. “Back up my data”, at the bottom of the list, saves a copy.</p>'
+};
+const START_BACK = { how: () => firstVisit && STARTER ? "welcome" : null, paste: () => "how", key: () => "how", agent: () => "how" };
+let firstVisit = false;   // the walkthrough opened by itself, for someone new
+function openStart(at) {
+  const box = $("start"), src = $("gs-src");
+  if (start && src) start.src = src.value;
+  start = Object.assign({ who: "claude" }, start, { at });
+  const back = START_BACK[at] && START_BACK[at]();
+  $("start-top").innerHTML = (back ? '<button class="back" data-go="' + back + '">← Back</button>' : "<span></span>") +
+    (at === "welcome" ? "" : '<button class="back" data-do="close">' + (RECIPES.length || at === "done" ? "Close" : "I’ll do this later") + " ✕</button>");
+  $("start-body").innerHTML = START[at]() + '<p class="gs-msg" id="gs-msg" role="status"></p>';
+  box.classList.remove("hidden"); box.scrollTop = 0;
+  document.documentElement.classList.add("starting");
+  document.querySelector(".wrap").inert = true;
+  if (asking && at === "key") startSay("Reading the recipe. This can take a minute or two…");
+  const h = box.querySelector("h2"); h.tabIndex = -1; h.focus();
+}
+function closeStart() {
+  start = null; firstVisit = false;
+  $("start").classList.add("hidden"); $("start-body").innerHTML = "";   // and with it anything typed into the key box
+  document.documentElement.classList.remove("starting");
+  document.querySelector(".wrap").inert = false;
+  save();   // so a new visitor isn't asked again
+}
+function startSay(text, cls) { const m = $("gs-msg"); if (m) { m.textContent = text; m.className = "gs-msg " + (cls || ""); } }
+function startDone(res, via) { start.added = res; start.via = via; start.src = ""; if ($("gs-src")) $("gs-src").value = ""; openStart("done"); }
+const START_DO = {
+  close: closeStart,
+  open() { const id = start.added.ids[0]; closeStart(); openRecipe(id, "list"); },
+  async prompt(b) {
+    const src = $("gs-src").value.trim(), ta = $("gs-prompt");
+    if (!src) { startSay("Paste a link or name a dish first.", "err"); $("gs-src").focus(); return; }
+    const text = ta.value = buildPrompt(src);
+    if (await copyText(text)) { b.textContent = "✓ Copied"; startSay(""); return; }
+    ta.classList.remove("hidden"); ta.select(); startSay("Press Ctrl/Cmd+C to copy the selected prompt.");
+  },
+  import() {
+    const text = $("gs-json").value;
+    if (!text.trim()) { startSay("Paste the AI’s answer first.", "err"); return; }
+    const res = importRecipes(text);
+    if (!res.added) { startSay(res.why || "Nothing could be added.", "err"); return; }
+    use("import", { n: res.added });
+    startDone(res, "paste");
+  },
+  savekey() {
+    const key = $("gs-key").value.trim(), anthropic = key.startsWith("sk-ant-");
+    if (!key) { startSay("Paste your key first.", "err"); return; }
+    if (/[^\x21-\x7e]/.test(key)) { startSay("That doesn’t look like a key: it has spaces or odd characters in it.", "err"); return; }
+    if (anthropic !== (start.who === "claude")) {
+      startSay(anthropic ? "That’s an Anthropic key. Choose Claude above." : "Anthropic keys start with sk-ant-. If yours is from OpenAI, choose ChatGPT above.", "err"); return; }
+    setAI({ who: start.who, key, model: $("gs-model").value.trim() || AI[start.who].model });
+    openStart("key"); $("gs-src").focus();
+  },
+  forget() { setAI(null); openStart("key"); startSay("Key removed from this browser. To cancel it for good, delete it at " + AI[start.who].maker + " too."); },
+  async ask(b) {
+    if (asking) { asking.abort(); return; }
+    const src = $("gs-src").value.trim();
+    if (!src) { startSay("Paste a link or name a dish first.", "err"); $("gs-src").focus(); return; }
+    b.textContent = "Cancel"; startSay("Reading the recipe. This can take a minute or two…");
+    let res, err;
+    try { res = await askForRecipe(src); } catch (e) { err = e.message; }
+    // You may have closed this or moved on while it was reading.
+    if (start && start.at === "key") {
+      if (res) startDone(res, "key"); else { openStart("key"); startSay(err, "err"); }
+    } else toast(res ? "Added " + res.titles.join(", ") : err);
+  }
+};
+$("start").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.go === "starter") { setBook("starter"); closeStart(); toast("Your book is ready. Add your own any time with “Add a recipe”."); }
+  else if (d.go === "fresh") { setBook("fresh"); openStart("how"); }
+  else if (d.go === "shelf") { closeStart(); openShelf(); }
+  else if (d.go) openStart(d.go);
+  else if (d.who) { start.who = d.who; openStart("key"); $("start").querySelector('[data-who="' + d.who + '"]').focus(); }
+  else if (d.copy) b.textContent = await copyText(d.copy) ? "✓ Copied" : "Couldn’t copy";
+  else if (d.do) START_DO[d.do](b);
+});
+$("start").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.id === "gs-src" && start.at === "key" && !asking) START_DO.ask($("start").querySelector('[data-do="ask"]'));
+  else if (e.key === "Enter" && e.target.id === "gs-key") START_DO.savekey();
+});
+document.addEventListener("keydown", e => {
+  if (!start) return;
+  if (e.key === "Escape" && start.at !== "welcome") closeStart();
+  else if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.stopPropagation();   // the search is behind this
+}, true);
+$("guide-open").addEventListener("click", () => { use("guide"); openStart("how"); });
+$("empty").addEventListener("click", e => { if (e.target.closest("[data-guide]")) openStart("how"); });
+// Someone new: ask how they want to begin. A shared menu link shows the menu first.
+function greetNewcomer() {
+  if (!isNew || store.book || start || !$("guest").classList.contains("hidden")) return;
+  if (!STARTER && RECIPES.length) return;
+  firstVisit = true;
+  openStart(STARTER ? "welcome" : "how");
+}
+
+/* ---------------- friends' books ----------------
+   Other people's recipes, kept apart from yours until you add one. A book arrives as a
+   shared file, or from the web address of someone's published copy: build.mjs writes
+   recipes.json beside index.html, in the same shape. Both are other people's data, so
+   every recipe goes through normaliseImported before anything here touches it.
+   Kept under its own key, not in `store`: that's rewritten on every tap and goes into
+   backups, and a few whole books would make both heavy. */
+const BOOK_KIND = "recipebook-book", SHELF_LS = "recipebook.shelf", BOOK_MAX = 8e6;
+let shelf = [], bk = { id: null, q: "", open: null, busy: false };   // the book and recipe being read
+const sameRecipe = (a, b) => fold(a.title) === fold(b.title) && a.source.url === b.source.url;
+const mineOf = r => RECIPES.find(x => sameRecipe(x, r));
+const bookName = b => b.by ? b.by + "’s recipes" : b.url ? new URL(b.url).host + new URL(b.url).pathname.replace(/\/?[^/]*$/, "") : "A friend’s recipes";
+function saveShelf() {
+  try { localStorage.setItem(SHELF_LS, JSON.stringify(shelf)); return true; } catch (e) { console.warn("shelf write failed", e); return false; }
+}
+// If you started fresh, the starter selection is a book you can pick from as well.
+function allBooks() {
+  return (STARTER && store.book === "fresh" ? [{ id: "starter", by: STARTER.by, builtin: true,
+    recipes: STARTERS.map(r => ({ ...r, id: "starter/" + r.id, rid: r.id })) }] : []).concat(shelf);
+}
+/* Turn what was opened into { by, uid, recipes }, or throw an Error that says what's wrong. */
+function readBook(text) {
+  if (text.length > BOOK_MAX) throw new Error("That file is too big to be a recipe book.");
+  let d;
+  try { d = JSON.parse(text); } catch (e) { throw new Error("That isn’t a shared recipe book."); }
+  if (d && d.kind === BACKUP_KIND) throw new Error("That’s a backup, which can hold private notes. Ask your friend for “Share my recipes” instead. If it’s your own, use Restore under “Back up my data”.");
+  const list = Array.isArray(d) ? d : d && Array.isArray(d.recipes) ? d.recipes : null;
+  if (!list) throw new Error("That isn’t a shared recipe book.");
+  const seen = new Set(), recipes = [];
+  list.forEach(raw => {
+    const res = normaliseImported(raw);
+    if (!res.ok) return;
+    let rid = slugOf(raw), n = 2; const base = rid;
+    while (seen.has(rid)) rid = base + "-" + n++;
+    seen.add(rid);
+    recipes.push({ ...res.recipe, rid });
+  });
+  if (!recipes.length) throw new Error(list.length ? "The recipes in there have no steps, so they can’t be cooked from. Ask for a file from “Share my recipes”." : "That book has no recipes in it yet.");
+  const str = (x, n) => typeof x === "string" ? x.trim().slice(0, n) : "";
+  return { by: str(d.by, 40), uid: str(d.id, 40), recipes };
+}
+// Put it on the shelf, in place of an older copy of the same book.
+function shelve(book, url) {
+  const old = shelf.find(b => url ? b.url === url : book.uid && b.uid === book.uid);
+  const b = old || { id: "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) };
+  Object.assign(b, { by: book.by, uid: book.uid, url: url || "", at: Date.now(),
+    recipes: book.recipes.map(r => ({ ...r, id: b.id + "/" + r.rid })) });   // never the id of one of yours
+  if (!old) shelf.push(b);
+  return { b, kept: saveShelf() };
+}
+/* "mina.github.io/recipe_book", with or without https:// or index.html, or the address of
+   the project on GitHub, all mean the recipes.json published there. */
+function bookAddress(text) {
+  let u;
+  try { u = new URL(/^[a-z]+:\/\//i.test(text) ? text : "https://" + text); } catch (e) { return null; }
+  if (u.protocol !== "https:" && !/^(localhost|127\.0\.0\.1)$/.test(u.hostname) || !/^https?:$/.test(u.protocol)) return null;
+  const gh = /^(www\.)?github\.com$/.test(u.hostname) && u.pathname.match(/^\/([\w-]+)\/([\w.-]+)/);
+  if (gh) return "https://" + gh[1].toLowerCase() + ".github.io/" + gh[2].replace(/\.git$/, "") + "/recipes.json";
+  if (!/\.json$/i.test(u.pathname)) u.pathname = u.pathname.replace(/[^/]*\.html?$/i, "").replace(/\/*$/, "/") + "recipes.json";
+  return u.origin + u.pathname;
+}
+async function fetchBook(url) {
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
+  try {
+    let res;
+    try { res = await fetch(url, { signal: stop.signal, cache: "no-cache", credentials: "omit", referrerPolicy: "no-referrer" }); }
+    catch (e) { throw new Error("Couldn’t open that address. Check it, and your connection."); }
+    if (!res.ok) throw new Error("There’s no recipe book to open at that address. If it’s an older copy, its owner needs to update and publish it again.");
+    return readBook(await res.text());
+  } finally { clearTimeout(t); }
+}
+
+/* ---- the page ---- */
+const shelfOpen = () => !$("shelf").classList.contains("hidden");
+function openShelf(id) {
+  if (!$("library").classList.contains("hidden")) listScroll = window.scrollY;
+  if (current) { current = null; setWake(false); $("detail").classList.add("hidden"); }
+  fromMenu = false;
+  showWelcome(false); ["library", "stats", "menu"].forEach(x => $(x).classList.add("hidden"));
+  $("shelf").classList.remove("hidden");
+  bk = { id: id || null, q: "", open: null, busy: false };
+  renderShelf(); renderLibrary();
+  window.scrollTo(0, 0); $("side").scrollTop = 0;
+}
+function closeShelf() {
+  $("shelf").classList.add("hidden"); $("library").classList.remove("hidden");
+  showWelcome(true); renderLibrary(); renderWelcome();
+  if (!isDesk()) window.scrollTo(0, listScroll);
+}
+function shelfSay(text, cls) { const m = $("bk-msg"); if (m) { m.textContent = text; m.className = "bk-msg " + (cls || ""); } }
+const shelfDay = t => new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+function renderShelf() {
+  const b = allBooks().find(x => x.id === bk.id);
+  if (!b) bk.id = null;
+  $("bk-body").innerHTML = b ? bookHTML(b) : shelfHTML();
+  if (b) renderBookList(b); else syncShare();
+}
+function shelfHTML() {
+  const books = allBooks();
+  return "<h2>Friends’ books</h2><p class=\"byline\">Read someone else’s recipes and add the ones you like to your own book.</p>" +
+    books.map(b => '<button class="gs-pick" data-bk="' + esc(b.id) + '"><b>' + esc(bookName(b)) + "</b><span>" + plural(b.recipes.length, "recipe", "recipes") +
+      (b.builtin ? "" : b.url ? " · from the web" : " · from a file, opened " + shelfDay(b.at)) + "</span></button>").join("") +
+    '<div class="stepbox"><h5>Open a book</h5>' +
+      '<p class="hint">Use a file a friend sent you, or the web address of a book they’ve published.</p>' +
+      '<div class="dl-row"><button class="dl go" data-bkdo="pick">Choose a file</button><input type="file" id="bk-file" class="hidden" accept=".json,application/json,text/plain" aria-label="Recipe book file"></div>' +
+      '<div class="bk-url"><input class="search" id="bk-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="mina.github.io/recipe_book" aria-label="Web address of a book">' +
+      '<button class="dl" data-bkdo="url">Open</button></div><p class="bk-msg" id="bk-msg" role="status"></p></div>' +
+    '<div class="stepbox"><h5>Share my recipes</h5>' +
+      '<p class="hint">Saves your recipes as a file to send to a friend, who opens it here in their own book. Your notes, favourites and activity stay private.</p>' +
+      '<label class="bk-field"><span>Your name</span><input class="search" id="bk-by" type="text" maxlength="40" autocomplete="given-name" value="' + esc(store.myName || "") + '"></label>' +
+      '<label class="bk-check" id="bk-withl"><input type="checkbox" id="bk-with"> Include ' + esc(starterName) + " recipes too</label>" +
+      '<div class="dl-row"><button class="dl go" data-bkdo="share" id="bk-share"></button><span class="saved" id="bk-shared" role="status"></span></div>' +
+      '<p class="hint bk-after">Published your own copy? Friends can open its web address instead, and always see your latest recipes.</p></div>';
+}
+function bookHTML(b) {
+  return '<button class="linkish bk-up" data-bkdo="up">← All books</button><h2>' + esc(bookName(b)) + "</h2>" +
+    '<p class="byline">' + (b.url ? "From " + esc(new URL(b.url).host) + ". Updated " + shelfDay(b.at) + "." : b.builtin ? "The selection this book comes with." : "From a file, opened " + shelfDay(b.at) + ".") +
+    (b.builtin ? "" : ' <button class="linkish" data-bkdo="drop">Take off my shelf</button>') + "</p>" +
+    '<input class="search" id="bk-q" type="search" autocomplete="off" placeholder="Search these recipes or their ingredients" aria-label="Search this book" value="' + esc(bk.q) + '">' +
+    '<p class="bk-msg" id="bk-msg" role="status"></p><p class="bk-n" id="bk-n"></p><ul class="bk-list" id="bk-list"></ul>';
+}
+function renderBookList(b) {
+  const terms = words(bk.q), hits = new Map();
+  const list = b.recipes.filter(r => { const m = matchRecipe(r, terms); if (m) hits.set(r, m.score); return !!m; })
+    .sort((x, y) => (terms.length ? hits.get(y) - hits.get(x) : 0) || byName(x, y));
+  $("bk-n").textContent = list.length ? (terms.length ? list.length + " of " : "") + plural(b.recipes.length, "recipe", "recipes") : "Nothing matches “" + bk.q.trim() + "”.";
+  $("bk-list").innerHTML = list.map(r => {
+    const mine = mineOf(r), have = mine && !isGone(mine.id), i = b.recipes.indexOf(r), open = bk.open === i;
+    return '<li><div class="bk-row"><button class="bk-t" data-read="' + i + '" aria-expanded="' + open + '"><b>' + esc(r.title) + "</b><span>" +
+      esc(r.cuisine) + " · " + fmtMins(totalOf(r)) + " · " + esc(r.source.site) + "</span></button>" +
+      (have ? '<button class="addm" data-mine="' + esc(mine.id) + '" aria-pressed="true" aria-label="In your book. Open ' + esc(r.title) + '">✓ In my book</button>'
+            : '<button class="addm" data-take="' + i + '" aria-label="Add to my book: ' + esc(r.title) + '">＋ Add</button>') + "</div>" +
+      (open ? '<div class="bk-read">' + printableRecipe(r) + "</div>" : "") + "</li>";
+  }).join("");
+}
+function takeRecipe(b, r) {
+  const mine = mineOf(r);
+  if (mine) { restoreRecipe(mine.id); return; }          // you had it and removed it: bring yours back, notes and all
+  const res = normaliseImported({ ...r, id: r.rid, via: b.by || bookName(b) });
+  if (!res.ok) return;
+  const wasEmpty = !RECIPES.some(x => !isGone(x.id)), id = res.recipe.id;
+  RECIPES.push(res.recipe); store.custom.push(res.recipe);
+  track("use", { f: "book-add", id });
+  renderLibrary(); if (wasEmpty) renderWelcome();
+  toast("Added " + r.title + ".", "Undo", () => {
+    [RECIPES, store.custom].forEach(a => { const i = a.findIndex(x => x.id === id); if (i >= 0) a.splice(i, 1); });
+    store.menus.forEach(m => { m.items = m.items.filter(x => x.id !== id); });
+    if (current && current.id === id) closeRecipe();
+    save(); refreshBook();
+  });
+}
+async function openAddress(text) {
+  if (!text.trim()) { shelfSay("Type or paste an address first.", "err"); $("bk-url").focus(); return; }
+  const url = bookAddress(text.trim());
+  if (!url) { shelfSay("That doesn’t look like a web address.", "err"); return; }
+  if (bk.busy) return;
+  const mine = bk; mine.busy = true; shelfSay("Opening…");
+  try { const got = shelve(await fetchBook(url), url); if (bk === mine && shelfOpen()) opened(got); }
+  catch (e) { if (bk === mine) shelfSay(e.message, "err"); }
+  finally { mine.busy = false; }
+}
+function opened({ b, kept }) {
+  use("book-open", { v: b.url ? "web" : "file" });
+  openShelf(b.id);
+  if (!kept) shelfSay("This browser is out of space, so the book will be gone when you close the page. Recipes you add may not be saved either.", "err");
+}
+// A published book may have changed since last time. Show the copy we have, then the new one.
+async function refreshFromWeb(b) {
+  if (!b.url) return;
+  try {
+    const book = await fetchBook(b.url);
+    if (!shelf.includes(b)) return;                       // taken off the shelf meanwhile
+    const reading = bk.id === b.id && bk.open != null ? b.recipes[bk.open].rid : null;
+    shelve(book, b.url);
+    if (!shelfOpen() || bk.id !== b.id) return;
+    const i = reading ? b.recipes.findIndex(r => r.rid === reading) : -1;
+    bk.open = i < 0 ? null : i;
+    renderBookList(b);
+  } catch (e) { if (shelfOpen() && bk.id === b.id) shelfSay("Couldn’t check for changes, so this is the copy from " + shelfDay(b.at) + "."); }
+}
+
+/* ---- sharing yours ---- */
+function shareable() {
+  const live = RECIPES.filter(r => !isGone(r.id)), own = live.filter(r => !STARTERS.includes(r));
+  return { live, own, choice: own.length > 0 && own.length < live.length };
+}
+function shareList() { const s = shareable(); return s.choice && !$("bk-with").checked ? s.own : s.live; }
+function syncShare() {
+  $("bk-withl").classList.toggle("hidden", !shareable().choice);
+  const n = shareList().length;
+  $("bk-share").disabled = !n;
+  $("bk-share").textContent = n ? "Save " + plural(n, "recipe", "recipes") + " to a file" : "No recipes to share yet";
+}
+function sharePayload(list, by) {
+  if (!store.bookId) store.bookId = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);   // lets a newer file replace the older one
+  return { kind: BOOK_KIND, version: 1, id: store.bookId, by, sharedAt: new Date().toISOString(),
+    recipes: list.map(({ imported, via, ...r }) => r) };
+}
+async function shareBook() {
+  const by = store.myName = $("bk-by").value.trim(), list = shareList(), say = t => { if ($("bk-shared")) $("bk-shared").textContent = t; };
+  const text = JSON.stringify(sharePayload(list, by));
+  use("book-share", { n: list.length });
+  const name = (fold(by).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my") + "-recipes.json";
+  try {
+    const file = typeof File === "function" && new File([text], name, { type: "application/json" });
+    if (file && navigator.canShare && navigator.canShare({ files: [file] }) && window.matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ files: [file], title: by ? by + "’s recipes" : "My recipes" }); return; }
+      catch (e) { if (e && e.name === "AbortError") return; console.warn("share failed", e); }
+    }
+    const url = URL.createObjectURL(new Blob([text], { type: "application/json" })), a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    say("Saved as " + name + ".");
+  } catch (e) { console.warn("book download failed", e); say("This browser blocked the download."); }
+}
+
+$("shelf-toggle").addEventListener("click", () => openShelf());
+$("shelf-back").addEventListener("click", closeShelf);
+$("shelf").addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  const d = t.dataset, b = allBooks().find(x => x.id === bk.id);
+  if (d.bk) { openShelf(d.bk); refreshFromWeb(allBooks().find(x => x.id === d.bk)); }
+  else if (d.read) { bk.open = bk.open === +d.read ? null : +d.read; renderBookList(b); $("bk-list").querySelector('[data-read="' + d.read + '"]').focus(); }
+  else if (d.take) { takeRecipe(b, b.recipes[+d.take]); renderBookList(b); }
+  else if (d.mine) openRecipe(d.mine, "book");
+  else if (d.bkdo === "up") openShelf();
+  else if (d.bkdo === "pick") $("bk-file").click();
+  else if (d.bkdo === "url") openAddress($("bk-url").value);
+  else if (d.bkdo === "share") shareBook();
+  else if (d.bkdo === "drop") {
+    const i = shelf.indexOf(b); shelf.splice(i, 1); saveShelf(); openShelf();
+    toast("Took " + bookName(b) + " off your shelf. Recipes you added are still yours.", "Undo", () => { shelf.splice(i, 0, b); saveShelf(); if (shelfOpen()) renderShelf(); });
+  }
+});
+$("shelf").addEventListener("input", e => {
+  if (e.target.id === "bk-q") { bk.q = e.target.value; bk.open = null; renderBookList(allBooks().find(x => x.id === bk.id)); }
+  else if (e.target.id === "bk-by") { store.myName = e.target.value.trim(); save(); }
+});
+$("shelf").addEventListener("change", async e => {
+  if (e.target.id === "bk-with") syncShare();
+  if (e.target.id !== "bk-file" || !e.target.files[0]) return;
+  const f = e.target.files[0];
+  try { if (f.size > BOOK_MAX) throw new Error("That file is too big to be a recipe book."); opened(shelve(readBook(await f.text()))); }
+  catch (x) { shelfSay(x.message, "err"); }
+  e.target.value = "";                                     // so choosing the same file again still counts
+});
+$("shelf").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "bk-url") openAddress(e.target.value); });
+
 $("sort").value = SORTS[store.sort] ? store.sort : "name";   // restore saved sort
+try { shelf = JSON.parse(localStorage.getItem(SHELF_LS) || "[]").filter(b => b && b.id && Array.isArray(b.recipes)); } catch (e) { console.warn("shelf read failed", e); }
 if (!Array.isArray(store.timers)) store.timers = [];         // older saved prefs
 if (!Array.isArray(store.custom)) store.custom = [];
 if (!Array.isArray(store.log)) store.log = [];
 store.menus = (Array.isArray(store.menus) ? store.menus : []).map(cleanMenu).filter(Boolean);
+applyBook();
 // Merge previously imported recipes so they behave like the built-in ones.
 store.custom.forEach(r => { if (r && r.id && !RECIPES.some(x => x.id === r.id)) RECIPES.push(r); });
 refreshPrompt();
@@ -7600,7 +8354,10 @@ renderWelcome();
 applyPanes();
 applyTextSize();
 syncMenuButtons();
+syncBookButton();
+syncAskButton();
 guestFromLink();                                             // opened from a shared menu link
+greetNewcomer();
 console.log("Recipe Book ready —", RECIPES.length, "recipes:", RECIPES.map(r=>r.id).join(", "));
 try { localStorage.removeItem("recipebook.shared.probe"); } catch (e) {}
 publishCatalog();

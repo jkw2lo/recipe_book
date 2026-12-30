@@ -12,6 +12,8 @@ function open(opts = {}) {
     pretendToBeVisual: true, ...opts
   });
   const w = dom.window, d = w.document;
+  // Someone new is asked how to begin; answer it, except where that's what is being tested.
+  if (!opts.newcomer) w.eval('if (start) { store.book = "starter"; closeStart(); }');
   return {
     dom, w, d,
     $: s => d.querySelector(s),

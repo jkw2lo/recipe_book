@@ -1,4 +1,10 @@
 /* Recipe data — normalized. Kept separate for readability; inlined into the artifact. */
+
+// Whose selection this is. New visitors choose between starting with it and starting with an
+// empty book. null = these recipes simply are the book, so nobody is asked (`npm run fresh`).
+const OWNER = "Jen";   // shown when someone opens this book from its web address
+const STARTER = { by: OWNER };
+
 const RECIPES = [
 
 /* ============================== 1. MANTOU ============================== */
@@ -2986,6 +2992,117 @@ const RECIPES = [
     "Custard instead of red bean: drop it in with an ice cream scoop, and cook a few minutes longer because it's usually chilled. Two batches of the site's homemade custard fill 8, with some left over.",
     "Leftovers keep 2 days in the fridge or a month in the freezer, airtight. Thaw overnight in the fridge or microwave from frozen on reduced power (so the filling doesn't burst), then crisp at 350°F / 175°C in a toaster oven or oven.",
     "Same snack, two names: imagawayaki around Tokyo, obanyaki around Osaka and Kyoto."
+  ]
+}
+,
+/* ============================== PINWHEEL COOKIES ============================== */
+{
+  id: "pinwheelcookies-sallysbaking",
+  title: "Pinwheel Cookies",
+  source: { site: "Sally's Baking Addiction", url: "https://sallysbakingaddiction.com/pinwheel-cookies/", author: "Sally McKenney" },
+  cuisine: "American", tags: ["dessert", "cookies", "baking", "chocolate", "slice-and-bake", "make-ahead", "freezer-friendly"],
+  servings: { base: 28, unit: "cookies", min: 14, max: 56 },
+  time: { active: 59, passive: 230, cook: 25 },
+  claimed: 275,
+  components: [
+    { id: "dough", label: "Base dough" },
+    { id: "choc",  label: "Chocolate half" },
+    { id: "roll",  label: "Shape, chill & roll" },
+    { id: "bake",  label: "Slice & bake" },
+    { id: "dip",   label: "Chocolate dip", optional: true }
+  ],
+  ingredients: [
+    { key: "flour",   comp: "dough", name: "All-purpose flour", us: { qty: 2.67, unit: "cups" }, metric: { qty: 333, unit: "g" }, note: "spooned and levelled; plus more for rolling" },
+    { key: "bpowder", comp: "dough", name: "Baking powder",     us: { qty: 0.75, unit: "tsp" },  metric: { qty: 3, unit: "g" } },
+    { key: "salt",    comp: "dough", name: "Salt",              us: { qty: 0.5, unit: "tsp" },   metric: { qty: 3, unit: "g" } },
+    { key: "butter",  comp: "dough", name: "Unsalted butter",   us: { qty: 1, unit: "cup" },     metric: { qty: 226, unit: "g" }, note: "softened to room temperature" },
+    { key: "sugar",   comp: "dough", name: "Granulated sugar",  us: { qty: 1, unit: "cup" },     metric: { qty: 200, unit: "g" } },
+    { key: "egg",     comp: "dough", name: "Large egg",         us: { qty: 1, unit: "" },        metric: { qty: 1, unit: "" }, note: "room temperature" },
+    { key: "yolk",    comp: "dough", name: "Egg yolk",          us: { qty: 1, unit: "" },        metric: { qty: 1, unit: "" }, note: "room temperature" },
+    { key: "vanilla", comp: "dough", name: "Pure vanilla extract", us: { qty: 1.5, unit: "tsp" }, metric: { qty: 7.5, unit: "ml" } },
+    { key: "cocoa",   comp: "choc",  name: "Cocoa powder", us: { qty: 2, unit: "Tbsp" }, metric: { qty: 10, unit: "g" }, note: "unsweetened, natural or Dutch-process; plus more for rolling, if you like" },
+    { key: "milk",    comp: "choc",  name: "Milk",              us: { qty: 1, unit: "Tbsp" },    metric: { qty: 15, unit: "ml" } },
+    { key: "espresso",comp: "choc",  name: "Espresso powder",   optional: true, us: { qty: 0.5, unit: "tsp" }, metric: { qty: 1, unit: "g" } },
+    { key: "dipchoc", comp: "dip",   name: "Dark chocolate", optional: true, us: { qty: 6, unit: "oz" }, metric: { qty: 170, unit: "g" }, note: "or semi-sweet or white; a baking bar, not chips. Sprinkles too, if you like" }
+  ],
+  steps: [
+    { comp: "dough", text: "Whisk flour, baking powder and salt.",
+      detail: "In a medium bowl, whisk together the flour, baking powder and salt. Set it aside.",
+      uses: ["flour","bpowder","salt"], mins: 3, after: [] },
+    { comp: "dough", text: "Cream butter and sugar 3 min on medium-high.",
+      detail: "With a hand mixer, or a stand mixer and its paddle, beat the butter and sugar on medium-high for about 3 minutes until creamed, scraping the bowl when it needs it.",
+      uses: ["butter","sugar"], mins: 3, after: [] },
+    { comp: "dough", text: "Beat in the egg, yolk and vanilla on high, about 1 min.",
+      detail: "Add the whole egg, the extra yolk and the vanilla. Beat on high for about 1 minute, scrape down the bowl, and beat briefly again if it isn't even.",
+      uses: ["egg","yolk","vanilla"], mins: 2 },
+    { comp: "dough", text: "Mix in the dry ingredients on low.",
+      detail: "Add the flour mixture and mix on low just until it comes together. The dough will be thick and sticky.",
+      uses: [], mins: 3, after: [3, 1] },
+    { comp: "dough", text: "Take the dough out and divide it in half.",
+      detail: "Turn the dough out of the bowl (no need to wash it) and split it in two. The whole batch weighs 800–900 g, so each half is a bit over 400 g.",
+      tip: "If the halves aren't quite even, use the smaller one for the chocolate.",
+      uses: [], mins: 2 },
+
+    { comp: "choc", text: "Beat cocoa, milk and espresso powder into one half on low.",
+      detail: "Put one half back in the mixing bowl with the cocoa, the milk and the espresso powder, if using. Beat on low until it's evenly brown.",
+      uses: ["cocoa","milk","espresso"], mins: 2 },
+
+    { comp: "roll", text: "Shape each dough into a 4×5 in block, 1 in thick; wrap.",
+      detail: "On a lightly floured surface with floured hands, pat each dough into a rectangular block about 4×5 inches (10×13 cm) and 1 inch (2.5 cm) thick. Wrap both.",
+      tip: "Both are sticky, the chocolate more so. Dust that one with cocoa instead of flour and it won't show.",
+      uses: [], mins: 8 },
+    { comp: "roll", text: "Chill both blocks 60–90 min.",
+      detail: "Refrigerate for 60–90 minutes: long enough to be less sticky, short enough that the dough still bends.",
+      tip: "Don't go past 90 minutes, or it cracks when you roll it up. If you do, let it stand at room temperature 15–30 minutes first.",
+      uses: [], mins: 75, passive: true },
+    { comp: "roll", text: "Roll the vanilla dough to 8×14 in on floured parchment; put it back in the fridge.",
+      detail: "Leave the chocolate dough in the fridge. On lightly floured parchment, roll the vanilla dough into an 8×14-inch (20×36 cm) rectangle, turning it over now and then so it doesn't stick, and square up the sides with your hands. Lift it on its parchment into the fridge.",
+      tip: "Roll on parchment, not the counter, or you won't be able to lift it. A silicone mat or some tape underneath stops it sliding.",
+      uses: [], mins: 10 },
+    { comp: "roll", text: "Roll the chocolate dough to the same size, or slightly smaller.",
+      detail: "Dust a second sheet of parchment and the rolling pin with flour or cocoa, and roll the chocolate dough to 8×14 inches (20×36 cm) or a touch under.",
+      uses: [], mins: 10 },
+    { comp: "roll", text: "Lay the chocolate on the vanilla; pat out any air bubbles and trim the edges.",
+      detail: "Peel the chocolate dough off its parchment and line it up on top of the vanilla. Pat it down gently to press out trapped air, patch any tears, and straighten the edges with a pizza cutter or knife.",
+      tip: "Air bubbles, or too much flour between the layers, are what make the swirls come apart in the oven. Keep the vanilla on the outside: cookies with chocolate outside spread more.",
+      uses: [], mins: 4 },
+    { comp: "roll", text: "From a long side, roll up tightly into a log. Cut it in half.",
+      detail: "Starting at a long side, roll the two doughs up together slowly and as tightly as you can, using the parchment to help. Pinch the first turn together to get it going and patch cracks with your fingers. Cut the log into two 7-inch (18 cm) pieces.",
+      uses: [], mins: 6 },
+    { comp: "roll", text: "Wrap the logs and chill 2 hr, or up to 4 days.",
+      detail: "Wrap each log and refrigerate for at least 2 hours and up to 4 days.",
+      tip: "Don't cut this one short. Cold dough is what keeps the cookies from spreading.",
+      uses: [], mins: 120, passive: true },
+
+    { comp: "bake", text: "Heat oven to 350°F / 177°C; line 2 baking sheets.",
+      detail: "Preheat the oven to 350°F (177°C) and line two baking sheets with parchment or silicone mats.",
+      uses: [], mins: 10 },
+    { comp: "bake", text: "Slice each log into 14 cookies, ½ in thick; space them 2 in apart.",
+      detail: "With a sharp knife, cut each log into 14 slices about ½ inch (1.3 cm) thick. Nudge any squashed ones back to round and set them about 2 inches (5 cm) apart, because they spread a lot.",
+      tip: "If the slices have gone soft, chill them on the sheet for 10 minutes before baking.",
+      uses: [], mins: 6, after: [13] },
+    { comp: "bake", text: "Bake 14–15 min until the edges just start to brown.",
+      detail: "Bake for 14–15 minutes, until very lightly browned around the edges.",
+      uses: [], mins: 15, after: [14, 15] },
+    { comp: "bake", text: "Cool 5 min on the sheet.",
+      detail: "Leave the cookies on the baking sheet for 5 minutes to firm up.",
+      uses: [], mins: 5, passive: true },
+    { comp: "bake", text: "Cool completely on a rack.",
+      detail: "Move the cookies to a wire rack and let them cool all the way, about 30 minutes.",
+      uses: [], mins: 30, passive: true },
+
+    { comp: "dip", text: "Chop and melt the chocolate; half-dip the cooled cookies. Add sprinkles.",
+      detail: "Chop the chocolate and melt it in a double boiler, or in the microwave, stirring every 20 seconds until smooth. Dip half of each cooled cookie, scatter on sprinkles if you like, and leave until the chocolate sets, at room temperature or in the fridge.",
+      tip: "Use a baking bar. Chips have stabilisers that keep them from melting smooth.",
+      uses: ["dipchoc"], mins: 10 }
+  ],
+  notes: [
+    "The site's 4 hr 35 min includes the chilling, so it's close. Counting the cooling and a realistic pace for the rolling, plan on a bit over 5 hours, about 1 hour of it hands-on. The optional dip is extra.",
+    "Two chills with different rules: the first has a ceiling (90 minutes, so the dough still bends), the second only a floor (2 hours).",
+    "Easy to split over two days: make the logs, keep them in the fridge up to 4 days, then slice and bake. The logs also freeze for 3 months; thaw them overnight in the fridge.",
+    "No chocolate? Tint half the dough with a few drops of gel colouring instead, and beat ½ tsp of peppermint or coconut extract into that half if you want it flavoured.",
+    "For a sparkly edge, roll the chilled logs in about ½ cup (100 g) of sprinkles or coarse sugar before slicing. Brush them with a little water if it won't stick.",
+    "Keeps a week, covered, at room temperature; move dipped ones to the fridge after a few days. Baked cookies freeze for 3 months."
   ]
 }
 ];

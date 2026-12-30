@@ -1284,6 +1284,85 @@
       ]
     },
     {
+      "name": "Pinwheel Cookies",
+      "mealType": "dessert",
+      "difficulty": "hard",
+      "time": 314,
+      "perishables": [
+        {
+          "id": "eggs",
+          "mandatory": true
+        }
+      ],
+      "pantry": [
+        {
+          "id": "flour",
+          "mandatory": true
+        },
+        {
+          "id": "baking_powder",
+          "mandatory": true
+        },
+        {
+          "id": "salt",
+          "mandatory": true
+        },
+        {
+          "id": "butter",
+          "mandatory": true
+        },
+        {
+          "id": "sugar",
+          "mandatory": true
+        },
+        {
+          "id": "vanilla_extract",
+          "mandatory": true
+        },
+        {
+          "id": "cocoa_powder",
+          "mandatory": true
+        },
+        {
+          "id": "milk",
+          "mandatory": true
+        },
+        {
+          "id": "espresso_powder",
+          "optional": true
+        },
+        {
+          "id": "dark_chocolate",
+          "optional": true,
+          "substitutes": [
+            "milk_chocolate",
+            "white_chocolate"
+          ]
+        }
+      ],
+      "instructions": [
+        "Whisk flour, baking powder and salt.",
+        "Cream butter and sugar 3 min on medium-high.",
+        "Beat in the egg, yolk and vanilla on high, about 1 min.",
+        "Mix in the dry ingredients on low.",
+        "Take the dough out and divide it in half.",
+        "Beat cocoa, milk and espresso powder into one half on low.",
+        "Shape each dough into a 4×5 in block, 1 in thick; wrap.",
+        "Chill both blocks 60–90 min.",
+        "Roll the vanilla dough to 8×14 in on floured parchment; put it back in the fridge.",
+        "Roll the chocolate dough to the same size, or slightly smaller.",
+        "Lay the chocolate on the vanilla; pat out any air bubbles and trim the edges.",
+        "From a long side, roll up tightly into a log. Cut it in half.",
+        "Wrap the logs and chill 2 hr, or up to 4 days.",
+        "Heat oven to 350°F / 177°C; line 2 baking sheets.",
+        "Slice each log into 14 cookies, ½ in thick; space them 2 in apart.",
+        "Bake 14–15 min until the edges just start to brown.",
+        "Cool 5 min on the sheet.",
+        "Cool completely on a rack.",
+        "Chop and melt the chocolate; half-dip the cooled cookies. Add sprinkles."
+      ]
+    },
+    {
       "name": "Ridiculously Good Oxtail Stew",
       "mealType": "meal",
       "difficulty": "medium",
