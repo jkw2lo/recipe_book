@@ -2468,6 +2468,7 @@ const CANON = {
   'maitake mushrooms':'maitake','broiled tofu':'tofu','shirataki noodles':'shirataki',
   'thinly sliced beef':'sliced_beef','dry fettuccine':'dried_pasta','romano cheese':'romano','parmesan cheese':'parmesan','minced garlic':'garlic','green chili peppers':'green_chili','corn syrup':'corn_syrup',
   'korean rice cakes':'rice_cake','korean fish cakes':'eomuk','korean soup stock':'dashi','raw sugar':'sugar',
+  'skirt steak':'beef_steak','white onion':'onion','corn tortillas':'corn_tortilla',
   'english cucumber':'cucumber','sweet red bean paste':'red_bean_paste'
 };
 /* What's Cooking? vocabulary. An id it doesn't know rejects the ENTIRE recipe on
@@ -2509,6 +2510,7 @@ const TO_VOCAB = {
 const NEW_INGREDIENTS = {
   // fresh
   chicken_thigh:  { name:"Chicken Thigh", category:"Protein", subcategory:"Chicken", side:"fresh", substitutes:["chicken_breast"] },
+  orange:         { name:"Orange", category:"Produce", subcategory:"Fruit", side:"fresh" },
   chicken_wings:  { name:"Chicken Wings", category:"Protein", subcategory:"Chicken", side:"fresh", substitutes:["chicken_thigh"] },
   napa_cabbage:   { name:"Napa Cabbage", category:"Produce", subcategory:"Leafy Greens", side:"fresh", substitutes:["cabbage"] },
   shungiku:       { name:"Shungiku (Chrysanthemum Greens)", category:"Produce", subcategory:"Leafy Greens", side:"fresh", substitutes:["spinach"] },
@@ -2530,6 +2532,7 @@ const NEW_INGREDIENTS = {
   // pantry
   glutinous_rice_flour:{ name:"Glutinous Rice Flour", category:"Baking", subcategory:"Flours & Starches", side:"pantry" },
   sweet_potato_flour:{ name:"Coarse Sweet Potato Flour", category:"General Asian", subcategory:"Rice, Noodles & Cans", side:"pantry", substitutes:["cornstarch"] },
+  corn_tortilla:  { name:"Corn Tortillas", category:"Baking", subcategory:"Bakery", side:"pantry" },
   cake_flour:     { name:"Cake Flour", category:"Baking", subcategory:"Flours & Starches", side:"pantry", substitutes:["flour"] },
   powdered_sugar: { name:"Powdered Sugar", category:"Baking", subcategory:"Sweeteners & Flavor", side:"pantry" },
   barley_malt_syrup: { name:"Barley Malt Syrup", category:"Baking", subcategory:"Sweeteners & Flavor", side:"pantry", substitutes:["honey","brown_sugar"] },
@@ -3702,7 +3705,7 @@ const NAMES = { eggs: "Eggs", scallion: "Green onions", garlic: "Garlic", potato
   sesame_seeds: "Sesame seeds", vanilla_extract: "Vanilla extract", black_pepper: "Black pepper", heavy_cream: "Heavy cream", chicken_thigh: "Chicken thighs",
   soy_sauce: "Soy sauce", yogurt: "Yogurt", chinese_sausage: "Chinese sausage", shiitake: "Shiitake mushrooms", gochugaru: "Gochugaru (Korean pepper flakes)", glutinous_rice_flour: "Glutinous rice flour" };
 const SHELVES = [
-  { id: "veg",    label: "Vegetables, fruit & herbs", test: /onion|garlic|shallot|scallion|negi|leek|chive|ginger|galangal|lemon|lime|carrot|potato(?!_starch)|daikon|radish|burdock|cabbage|spinach|shungiku|lettuce|celery|cucumber|pepper(?!corn|_flake)(?<!black_pepper|white_pepper)|chili(?<!dried_chili)|tomato|shiitake|enoki|maitake|mushroom|corn$|banana|grape|apple|berr|basil|thyme|rosemary|cilantro|parsley|mint|bay_lea|broccoli|bean_sprout|zucchini|eggplant|okra|pumpkin|squash|avocado|bok_choy/ },
+  { id: "veg",    label: "Vegetables, fruit & herbs", test: /onion|garlic|shallot|scallion|negi|leek|chive|ginger|galangal|lemon|lime|carrot|potato(?!_starch)|daikon|radish|burdock|cabbage|spinach|shungiku|lettuce|celery|cucumber|pepper(?!corn|_flake)(?<!black_pepper|white_pepper)|chili(?<!dried_chili)|tomato|shiitake|enoki|maitake|mushroom|corn$|banana|grape|apple|berr|basil|thyme|rosemary|cilantro|parsley|mint|bay_lea|broccoli|bean_sprout|zucchini|eggplant|okra|pumpkin|squash|avocado|^orange$|bok_choy/ },
   { id: "meat",   label: "Meat & fish", test: /beef|pork|chicken|oxtail|ox_tail|wings|sausage|char_siu|bacon|ham$|lamb|duck|turkey|fish|salmon|tuna|shrimp|prawn|squid|scallop|clam|mussel|crab|narutomaki|eomuk/ },
   { id: "fridge", label: "Fridge", test: /^eggs$|milk|butter|cream|cheese|parmesan|romano|yogurt|tofu|inari_age|half_and_half|kimchi|rice_cake|shirataki|mayo|miso/ },
   { id: "dry",    label: "Cupboard", test: /./ }

@@ -3105,4 +3105,89 @@ const RECIPES = [
     "Keeps a week, covered, at room temperature; move dipped ones to the fridge after a few days. Baked cookies freeze for 3 months."
   ]
 }
+,
+/* ============================== CARNE ASADA TACOS ============================== */
+{
+  id: "carneasadatacos-vindulge",
+  title: "Carne Asada Skirt Steak Tacos",
+  source: { site: "Vindulge", url: "https://www.vindulge.com/carne-asada-skirt-steak-tacos-recipe-and-video/", author: "Mary Cressler" },
+  cuisine: "Mexican", tags: ["dinner", "main", "beef", "steak", "tacos", "grilling", "marinated"],
+  servings: { base: 6, unit: "servings", min: 2, max: 18 },
+  time: { active: 34, passive: 120, cook: 26 },
+  claimed: 130,
+  components: [
+    { id: "marinade", label: "Marinate the steak" },
+    { id: "toppings", label: "Taco toppings" },
+    { id: "grill",    label: "Season & grill" },
+    { id: "serve",    label: "Slice & serve" }
+  ],
+  ingredients: [
+    { key: "steak",   comp: "marinade", name: "Skirt steak",          us: { qty: 2, unit: "lb" },     metric: { qty: 900, unit: "g" }, note: "flank, hanger or flat iron also work" },
+    { key: "worc",    comp: "marinade", name: "Worcestershire sauce", us: { qty: 0.5, unit: "cup" },  metric: { qty: 120, unit: "ml" } },
+    { key: "orange",  comp: "marinade", name: "Orange",               us: { qty: 1, unit: "" },       metric: { qty: 1, unit: "" }, note: "juiced, about ½ cup (120 ml)" },
+    { key: "lime",    comp: "marinade", name: "Lime",                 us: { qty: 1, unit: "" },       metric: { qty: 1, unit: "" }, note: "zest and juice, about ¼ cup (60 ml) juice" },
+    { key: "onion",   comp: "marinade", name: "Onion",                us: { qty: 0.25, unit: "cup" }, metric: { qty: 40, unit: "g" }, note: "chopped" },
+    { key: "garlic",  comp: "marinade", name: "Garlic cloves",        us: { qty: 2, unit: "" },       metric: { qty: 2, unit: "" }, note: "crushed" },
+    { key: "flakes",  comp: "marinade", name: "Red pepper flakes",    us: { qty: 1, unit: "tsp" },    metric: { qty: 2, unit: "g" } },
+
+    { key: "tortillas", comp: "toppings", name: "Corn tortillas",     scalable: false, us: { qty: 0, unit: "to serve" }, metric: { qty: 0, unit: "to serve" } },
+    { key: "avocado", comp: "toppings", name: "Avocado",              optional: true, scalable: false, us: { qty: 0, unit: "to serve" }, metric: { qty: 0, unit: "to serve" }, note: "sliced" },
+    { key: "tomato",  comp: "toppings", name: "Tomato",               optional: true, scalable: false, us: { qty: 0, unit: "to serve" }, metric: { qty: 0, unit: "to serve" }, note: "diced" },
+    { key: "wonion",  comp: "toppings", name: "White onion",          optional: true, scalable: false, us: { qty: 0, unit: "to serve" }, metric: { qty: 0, unit: "to serve" }, note: "diced" },
+    { key: "cilantro",comp: "toppings", name: "Cilantro",             optional: true, scalable: false, us: { qty: 0, unit: "to serve" }, metric: { qty: 0, unit: "to serve" } },
+    { key: "limes",   comp: "toppings", name: "Lime",                 optional: true, scalable: false, us: { qty: 0, unit: "to serve" }, metric: { qty: 0, unit: "to serve" }, note: "halved, for grilling" },
+
+    { key: "salt",    comp: "grill", name: "Kosher salt",             us: { qty: 1, unit: "Tbsp" },   metric: { qty: 10, unit: "g" }, note: "or swap the salt, pepper and garlic powder for 3 Tbsp of any beef rub" },
+    { key: "pepper",  comp: "grill", name: "Black pepper",            us: { qty: 1, unit: "Tbsp" },   metric: { qty: 7, unit: "g" }, note: "coarsely ground" },
+    { key: "gpowder", comp: "grill", name: "Garlic powder",           us: { qty: 1, unit: "Tbsp" },   metric: { qty: 10, unit: "g" }, note: "granulated, if you have it" }
+  ],
+  steps: [
+    { comp: "marinade", text: "Zest and juice the lime, juice the orange, chop the onion, crush the garlic.",
+      detail: "Zest the lime before you cut it, then juice the lime and the orange. Chop the onion and crush the garlic cloves.",
+      uses: [], mins: 6 },
+    { comp: "marinade", text: "Mix the marinade in a large zip-top bag.",
+      detail: "Put the Worcestershire, orange juice, lime zest and juice, onion, garlic and red pepper flakes in a gallon (4-litre) zip-top bag and mix.",
+      uses: ["worc","orange","lime","onion","garlic","flakes"], mins: 2 },
+    { comp: "marinade", text: "Trim the steak and cut it into thirds. Seal it in the bag, air pressed out.",
+      detail: "Trim off any silver skin and large pockets of fat, then cut the steak into three pieces so it's easier to handle on the grill. Add it to the marinade, turn to coat, press out the air and seal. Set the bag in a bowl in case it leaks.",
+      uses: ["steak"], mins: 7 },
+    { comp: "marinade", text: "Marinate in the fridge 2 hr, 6 hr at most.",
+      detail: "Refrigerate for at least 2 hours and no more than 6.",
+      tip: "Longer isn't better here: past a few hours the marinade starts to cover up the flavour of the beef.",
+      uses: [], mins: 120, passive: true },
+
+    { comp: "toppings", text: "Dice the tomato and onion, pick the cilantro, halve the limes.",
+      detail: "While the steak marinates, dice the tomato and white onion, pick the cilantro and halve the limes. Leave the avocado until you're about to eat, so it doesn't brown.",
+      tip: "Have everything ready before the steak goes on. It cooks in under 10 minutes and is best eaten hot.",
+      uses: ["tomato","wonion","cilantro","limes"], mins: 8, after: [] },
+
+    { comp: "grill", text: "Heat the grill to 450–500°F / 230–260°C for direct cooking.",
+      detail: "Get the grill hot, 450–500°F (230–260°C), with the heat directly under where the steak will go. Allow about 15 minutes for gas and longer for charcoal.",
+      uses: [], mins: 15, after: [] },
+    { comp: "grill", text: "Take the steak out, pat it dry, and season both sides well.",
+      detail: "Mix the salt, pepper and garlic powder. Lift the steak out of the bag and pat it dry; a few bits of onion and garlic left on are fine. Throw the marinade away. Season both sides generously with the rub.",
+      tip: "Season after marinating, not before. The rub stays on the meat, and a dry surface chars instead of steaming.",
+      uses: ["salt","pepper","gpowder"], mins: 5, after: [4] },
+    { comp: "grill", text: "Grill 3–4 min per side: 125°F / 52°C rare, 135°F / 57°C medium-rare.",
+      detail: "Grill over direct heat for about 3–4 minutes per side, going by a thermometer more than the clock: 125°F (52°C) for rare, 135°F (57°C) for medium-rare. Grill the lime halves cut side down next to it, if you like.",
+      tip: "The thin pieces finish first. If the steak will sit before you slice it, take it off about 5°F (3°C) early, because it keeps cooking.",
+      uses: [], mins: 8, after: [5, 6, 7] },
+
+    { comp: "serve", text: "Warm the tortillas on the grill.",
+      detail: "Warm the tortillas on the grill, or over a gas flame with tongs, turning once.",
+      uses: ["tortillas"], mins: 3 },
+    { comp: "serve", text: "Slice the steak thinly across the grain; slice the avocado. Fill the tacos.",
+      detail: "Look for the lines of muscle running through the steak and cut thin slices straight across them. Slice the avocado, fill the tortillas and squeeze over the grilled lime.",
+      tip: "Skirt steak has a long, obvious grain. Cut along it instead of across and it will be chewy however well you cooked it.",
+      uses: ["avocado"], mins: 6 }
+  ],
+  notes: [
+    "The site says 2 hr 10 min, which is only the marinating and the grilling. Juicing, trimming, toppings and heating the grill bring it to about 3 hours one after another, but the toppings and the grill fit inside the 2-hour wait, so it's nearer 2½ hours in practice.",
+    "The site is of two minds on marinating: the article says up to 2 hours, the recipe says at least 2 and at most 6. Two hours suits both.",
+    "The recipe calls for 3 Tbsp of beef rub. The authors' own is equal parts kosher salt, coarse pepper and granulated garlic, so that's what is listed here. If you use a bought rub, leave out the salt.",
+    "The site gives no amounts for the tortillas and toppings, so buy to suit your crowd.",
+    "Handy for a mixed table: with the steak in three pieces, you can take one off rare and leave another on longer. The temperatures are the site's; US food-safety advice for steak is 145°F (63°C) and a 3-minute rest.",
+    "The same steak works in burritos and bowls."
+  ]
+}
 ];

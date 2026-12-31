@@ -252,6 +252,84 @@
       ]
     },
     {
+      "name": "Carne Asada Skirt Steak Tacos",
+      "mealType": "meal",
+      "difficulty": "medium",
+      "time": 180,
+      "perishables": [
+        {
+          "id": "beef_steak",
+          "mandatory": true
+        },
+        {
+          "id": "orange",
+          "mandatory": true
+        },
+        {
+          "id": "lime",
+          "mandatory": true
+        },
+        {
+          "id": "avocado",
+          "optional": true
+        },
+        {
+          "id": "tomato",
+          "optional": true
+        },
+        {
+          "id": "cilantro",
+          "optional": true
+        }
+      ],
+      "pantry": [
+        {
+          "id": "worcestershire",
+          "mandatory": true
+        },
+        {
+          "id": "onion",
+          "mandatory": true
+        },
+        {
+          "id": "garlic",
+          "mandatory": true
+        },
+        {
+          "id": "red_pepper_flakes",
+          "mandatory": true
+        },
+        {
+          "id": "corn_tortilla",
+          "mandatory": true
+        },
+        {
+          "id": "salt",
+          "mandatory": true
+        },
+        {
+          "id": "black_pepper",
+          "mandatory": true
+        },
+        {
+          "id": "garlic_powder",
+          "mandatory": true
+        }
+      ],
+      "instructions": [
+        "Zest and juice the lime, juice the orange, chop the onion, crush the garlic.",
+        "Mix the marinade in a large zip-top bag.",
+        "Trim the steak and cut it into thirds. Seal it in the bag, air pressed out.",
+        "Marinate in the fridge 2 hr, 6 hr at most.",
+        "Dice the tomato and onion, pick the cilantro, halve the limes.",
+        "Heat the grill to 450–500°F / 230–260°C for direct cooking.",
+        "Take the steak out, pat it dry, and season both sides well.",
+        "Grill 3–4 min per side: 125°F / 52°C rare, 135°F / 57°C medium-rare.",
+        "Warm the tortillas on the grill.",
+        "Slice the steak thinly across the grain; slice the avocado. Fill the tacos."
+      ]
+    },
+    {
       "name": "Chewy Chocolate Chip Cookies",
       "mealType": "dessert",
       "difficulty": "easy",
@@ -2639,6 +2717,13 @@
       ]
     },
     {
+      "id": "corn_tortilla",
+      "name": "Corn Tortillas",
+      "category": "Baking",
+      "subcategory": "Bakery",
+      "list": "pantry"
+    },
+    {
       "id": "cream_cheese",
       "name": "Cream Cheese",
       "category": "Dairy & Eggs",
@@ -2891,6 +2976,13 @@
       "category": "Japanese",
       "subcategory": "Broths & Seaweed",
       "list": "pantry"
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "category": "Produce",
+      "subcategory": "Fruit",
+      "list": "fresh"
     },
     {
       "id": "parmesan",
